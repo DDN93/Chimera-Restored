@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "project": "Halo Custom Edition Restored — Text Calibration + Map Fallback",
+  "package_version": "0.2.0-text-candidate",
+  "observed_utc": "2026-11-09",
+  "architecture": "B: modular native integration in one x86 strings.dll; guarded CE dispatcher/textbox/spinner/input adapters; no standalone mods API or external runtime process",
+  "in_game_validation": "NOT_PERFORMED",
+  "repositories": [
+    {
+      "repository": "https://github.com/SnowyMouse/chimera",
+      "license": "GPL-3.0-only",
+      "default_branch": "master",
+      "latest_stable": {
+        "tag": "1.0.0r1326",
+        "published_utc": "2026-11-01T00:12:45Z",
+        "sha": "f8859e01e6f4608a5138b20299dea064038a7473",
+        "commit_date": "2026-10-27T17:51:57+08:00",
+        "subject": "Fix lens flare regression"
+      },
+      "latest_head": {
+        "sha": "2f3e8f7964273e1d8ee6f0a82745b27b55387c0d",
+        "commit_date": "2026-11-02T19:40:25+13:00",
+        "subject": "Change the custom bitmap HUD scale flags"
+      },
+      "selected_base": "f8859e01e6f4608a5138b20299dea064038a7473",
+      "selection_reason": "Pinned stable r1326, required by the preserved 0.1.0 candidate; latest observed master remains 2f3e8f7964273e1d8ee6f0a82745b27b55387c0d. No automatic base migration. New runtime bridge reviewed against this base and the pinned CE 1.0.10 executable."
+    },
+    {
+      "repository": "https://github.com/markfmyt/chimera-custom-map-downloader",
+      "license": "MIT",
+      "authors": [
+        "Mark",
+        "Dark"
+      ],
+      "default_branch": "main",
+      "latest_stable": {
+        "tag": "v3.5.2",
+        "published_utc": "2026-09-06T19:07:57Z",
+        "sha": "e4cc0e2d36719996dc8000e7e594935d39166d95",
+        "commit_date": "2026-09-06T15:03:21-04:00",
+        "subject": "Downloader relays bytes to halo in the event that halonet map directory works"
+      },
+      "latest_head": {
+        "sha": "f874e8c05226d5524ad895085b47ea903335a5d4",
+        "commit_date": "2026-09-06T15:12:14-04:00",
+        "subject": "updated download links to point to latest release"
+      },
+      "reviewed_reference": "f874e8c05226d5524ad895085b47ea903335a5d4",
+      "selection_reason": "Latest public main, two documentation-link commits after stable v3.5.2; Python is reference only, never executed by the game."
+    }
+  ],
+  "external_index": {
+    "path": "config/halonet_map_index.json",
+    "upstream_path": "halonet_map_index.json",
+    "upstream_sha": "f874e8c05226d5524ad895085b47ea903335a5d4",
+    "sha256": "3a3c61faaac6d3d565fecc58832c31f892a9bee60cce40d1f343578e7c8fc318",
+    "format_version": 1,
+    "generated_utc": "2026-08-29T03:12:59Z",
+    "map_count": 7124,
+    "key_count": 7123,
+    "reload": "Read for each new download request; restart game after updating recommended.",
+    "packaging_note": "Included in config as a regular file copied byte-for-byte from reference/hybrid; previous package only carried it under reference."
+  },
+  "build_dependencies": [
+    {
+      "name": "curl",
+      "version": "8.23.0",
+      "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
+      "linkage": "static; Windows Schannel TLS backend"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7",
+      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+      "linkage": "static"
+    },
+    {
+      "name": "zlib",
+      "version": "1.4",
+      "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+      "linkage": "static"
+    },
+    {
+      "name": "nlohmann/json",
+      "version": "3.12.0",
+      "source_url": "https://github.com/nlohmann/json/blob/v3.12.0/single_include/nlohmann/json.hpp",
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+      "source_path": "source/chimera/src/map_downloader/fallback/vendor/json.hpp",
+      "license": "MIT",
+      "linkage": "header-only"
+    }
+  ],
+  "components": {
+    "text_calibration": "0.2.0-candidate",
+    "map_fallback": "0.1.0"
+  },
+  "previous_package": {
+    "name": "Halo_CE_Restored_Chimera_Map_Fallback_0_1_0_Candidate.zip",
+    "sha256": "a37d8c6c70a2c71687792ade91dbd85a31b9de5c83c11d9690028da4023278b2",
+    "preserved": true
+  },
+  "binary": {
+    "path": "bin/strings.dll",
+    "version": "1.0.0.r1326.f8859e0-cmf0.1.0-text0.2.0-candidate",
+    "sha256": "bccd317f8fd67485b49bb35a7c2d34621f7a59fee863a17351d900d5bd6c1a69",
+    "bytes": 10229010,
+    "windows_executed": false,
+    "halo_executed": false,
+    "selected_wrapper_machine_code_emulated": true
+  },
+  "source_asset_omissions": {
+    "reason": "Optional proprietary Interstate OTF assets omitted; upstream personal-use notice retained. Not DLL build inputs.",
+    "paths": [
+      "fonts/Interstate-Bold.otf",
+      "fonts/InterstateCompressed-Bold.otf"
+    ],
+    "existing_game_fonts_untouched": true
+  },
+  "mandatory_inputs": [
+    {
+      "name": "Halo_CE_Restored_Chimera_Text_Calibration_0_1_0_Candidate.zip",
+      "bytes": 15753901,
+      "sha256": "56c0700f82bd9cd091425c2fac19719a68910f37394dccbef042306e58e7cb79",
+      "preserved": true
+    },
+    {
+      "name": "Halo_CE_Restored_UI_Map_Audit_r220.zip",
+      "bytes": 2473048,
+      "sha256": "cfe111e7d1ba90579b48597d44997e354a4eeffe5d3809f6c1d51e72e631962c",
+      "preserved": true
+    }
+  ],
+  "previous_text_package": {
+    "name": "Halo_CE_Restored_Chimera_Text_Calibration_0_1_0_Candidate.zip",
+    "bytes": 15753901,
+    "sha256": "56c0700f82bd9cd091425c2fac19719a68910f37394dccbef042306e58e7cb79",
+    "preserved": true
+  },
+  "reference_sources": [
+    {
+      "repository": "https://github.com/MangoFizz/balltze",
+      "revision": "eaaa83191a725e861ec77b347096d04412cd6f02",
+      "license": "GPL-3.0",
+      "use": "Cross-check native widget layouts and signatures only; not a runtime dependency"
+    }
+  ],
+  "reference_executable": {
+    "name": "Halo CE 1.0.10 English haloce.exe",
+    "sha256": "1d8b83e33c23e1929ff1afa0f6e8b21f71152b7b19042f27b16f1e932d17391f",
+    "redistributed": false,
+    "use": "ABI/signature inspection and emulated CE instruction fixtures; no Windows/Halo process execution"
+  }
+}

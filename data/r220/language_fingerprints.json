@@ -1,0 +1,133 @@
+{
+  "scope": "r220 only; unknown hash must not imply a language",
+  "fingerprints": [
+    {
+      "language": "de",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "ZURÜCK",
+        "OK",
+        "ABBRECHEN",
+        "STANDARD",
+        "NEU ERSTELLEN",
+        "LÖSCHEN",
+        "WEITERE",
+        "Profil:"
+      ],
+      "sha256": "83e126ad896ccd31253ca3a11b3cfceed2ab22b70cdf011212d4ab4647176b08"
+    },
+    {
+      "language": "en",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "BACK",
+        "OK",
+        "CANCEL",
+        "DEFAULTS",
+        "CREATE NEW",
+        "DELETE",
+        "ADVANCED",
+        "Profile:"
+      ],
+      "sha256": "4a9c98cc2687d6e73c0da16081fa609a233959bf6278dae5e66c5ae8e64aac8d"
+    },
+    {
+      "language": "es",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "VOLVER",
+        "ACEPTAR",
+        "CANCELAR",
+        "Predeterminado",
+        "CREAR NUEVO",
+        "ELIMINAR",
+        "AVANZADO",
+        "Perfil:"
+      ],
+      "sha256": "fe568815448e4163a456fa0256343b07a9390fe8c8c611c7442e323703e77689"
+    },
+    {
+      "language": "fr",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "RETOUR",
+        "OK",
+        "ANNULER",
+        "PAR DÉFAUT",
+        "CRÉER NOUVEAU",
+        "SUPPRIMER",
+        "AVANCÉES",
+        "Profil :"
+      ],
+      "sha256": "33bf90598ccf6fa5e7c51c3aca76d4c878fe067be626b7155b58b80ecd3801eb"
+    },
+    {
+      "language": "it",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "INDIETRO",
+        "OK",
+        "ANNULLA",
+        "PREDEFINITO",
+        "CREA NUOVO",
+        "ELIMINA",
+        "AVANZATE",
+        "Profilo:"
+      ],
+      "sha256": "ee4d9e45bc03d157d728ea7c3fda94d70fd087ac387b58565a81cfd35087c619"
+    },
+    {
+      "language": "jp",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "戻る",
+        "OK",
+        "キャンセル",
+        "初期設定に戻す",
+        "新規作成",
+        "削除",
+        "詳細",
+        "プロフィール:"
+      ],
+      "sha256": "d4cf6369c7f32ad3c7bf970a3be4c03d465492d9f582a55b1f6ae62877ed0df6"
+    },
+    {
+      "language": "kr",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "뒤로",
+        "확인",
+        "취소",
+        "원래대로",
+        "새로 만들기",
+        "삭제",
+        "고급 설정",
+        "프로필:"
+      ],
+      "sha256": "bf1b475cef4be44870d87749a5782367b30ff0c296c7a628a6a720b1657d0930"
+    },
+    {
+      "language": "tw",
+      "tag_path": "ui\\shell\\strings\\common_button_captions",
+      "encoding": "u32 little-endian byte length + UTF-16LE, no null, repeated for each entry in tag order",
+      "strings": [
+        "返回",
+        "確定",
+        "取消",
+        "預設值",
+        "新增",
+        "刪除",
+        "進階",
+        "玩家資料："
+      ],
+      "sha256": "22317904fca7efb85366d9a955500321b7bd822b1de6c19ab973a06c3993ae69"
+    }
+  ]
+}

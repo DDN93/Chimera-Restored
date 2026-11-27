@@ -1,0 +1,513 @@
+{
+  "collections": [
+    {
+      "id": "halo-covert-ops",
+      "title": "Halo Covert Ops",
+      "kind": "campaign",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5345",
+      "order_evidence": "The six publications number the episodes. The original readme specifies e10 as the first mission.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5345",
+          "member": "readme.txt",
+          "sha256": "7acb5a860f845218c68f3f3d6e733c5102184218d4e263727afa01b7ee252afd"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5344",
+          "member": "readme.txt",
+          "sha256": "7acb5a860f845218c68f3f3d6e733c5102184218d4e263727afa01b7ee252afd"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5343",
+          "member": "readme.txt",
+          "sha256": "7acb5a860f845218c68f3f3d6e733c5102184218d4e263727afa01b7ee252afd"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5342",
+          "member": "readme.txt",
+          "sha256": "7acb5a860f845218c68f3f3d6e733c5102184218d4e263727afa01b7ee252afd"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5341",
+          "member": "readme.txt",
+          "sha256": "7acb5a860f845218c68f3f3d6e733c5102184218d4e263727afa01b7ee252afd"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5340",
+          "member": "readme.txt",
+          "sha256": "7acb5a860f845218c68f3f3d6e733c5102184218d4e263727afa01b7ee252afd"
+        }
+      ],
+      "maps": [
+        {
+          "name": "e10",
+          "source": "halomaps:5345",
+          "blake2b": "dd60622df0557b77b549b0902688c0c00106fd3f09e04222ee5ac36c2890d912"
+        },
+        {
+          "name": "e20",
+          "source": "halomaps:5344",
+          "blake2b": "170bd95e5cd3a11e760e55462320c0555f0cc381463cb453b1846feb31ab0435"
+        },
+        {
+          "name": "e30",
+          "source": "halomaps:5343",
+          "blake2b": "ac31a8026e229d70228b8eba3d727c1f188166f6d750aacddc80f64c27335ab8"
+        },
+        {
+          "name": "e40",
+          "source": "halomaps:5342",
+          "blake2b": "44873f863da1e2c84fb80b89b255df3799c3d02f7f8d5fe8a732e180a24a50d1"
+        },
+        {
+          "name": "e50",
+          "source": "halomaps:5341",
+          "blake2b": "3ffc2135edfa48b6f65d022b08e3791d629f5d9a67b7aee39a71f62129b0dcc3"
+        },
+        {
+          "name": "e60",
+          "source": "halomaps:5340",
+          "blake2b": "416f4d2d49967921ac59a5f074e60bb78a5f9b807648329c0a068c4a3583e8dc"
+        }
+      ]
+    },
+    {
+      "id": "takedown-lawson",
+      "title": "Takedown: Project Lawson (Version 1.2)",
+      "kind": "campaign",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=7089",
+      "order_evidence": "The v1.2 readme gives the entry map. The author identifies part II as the continuation in release 6788.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=7089",
+          "member": "Readme.txt",
+          "sha256": "7ce7d858e22b39cfdf71945e0cc3cbaed98e0dba4e615a16cbd1d8270b7383d9"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=6788",
+          "role": "Author's description of the transition to part II"
+        }
+      ],
+      "maps": [
+        {
+          "name": "takedown_projectlawson",
+          "source": "halomaps:7089",
+          "blake2b": "5d559c61db496533c314b27f987055911937085da51cf602f29f21880dff2e2a",
+          "title": "Part 1"
+        },
+        {
+          "name": "takedown_projectlawson_p2",
+          "source": "halomaps:7089",
+          "blake2b": "89c2a54f828dae5c806dac7032f35d2097c9aa7aca039c4c9f294e04315a5756",
+          "title": "Part 2"
+        }
+      ]
+    },
+    {
+      "id": "rpsp",
+      "title": "RPSP",
+      "kind": "campaign",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5904",
+      "order_evidence": "The readme lists the three scenario names explicitly in play order.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5904",
+          "member": "RPSP Readme.txt",
+          "sha256": "51efddf06332dbc7ae60f2569de3ac684a489beeff59c1bf4819e5e427919332"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5905",
+          "member": "RPSP Readme.txt",
+          "sha256": "51efddf06332dbc7ae60f2569de3ac684a489beeff59c1bf4819e5e427919332"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5902",
+          "member": "RPSP Readme.txt",
+          "sha256": "51efddf06332dbc7ae60f2569de3ac684a489beeff59c1bf4819e5e427919332"
+        }
+      ],
+      "maps": [
+        {
+          "name": "rpsp_s10",
+          "source": "halomaps:5904",
+          "blake2b": "07f39ec1eb5c4ab56da6085a64d3f8345dbbb6bdb7ba66b0e09030eda4bbb318"
+        },
+        {
+          "name": "rpsp_s30",
+          "source": "halomaps:5905",
+          "blake2b": "baafe9486792807c858bdbd5e85a93dc3946c72c4558cbec0ddb92412662609a"
+        },
+        {
+          "name": "rpsp_s50",
+          "source": "halomaps:5902",
+          "blake2b": "8386031797bf5c10d899b998f6b55e8cd4d012317c36431e34178fffa261305e"
+        }
+      ]
+    },
+    {
+      "id": "truth-island",
+      "title": "Truth Island",
+      "kind": "campaign",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=2452",
+      "order_evidence": "The two author readmes name their scenarios and the second release identifies the sequel.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=2452",
+          "member": "truthislandsp_partone readme.txt",
+          "sha256": "3ab8a71232e40f5fe2eccdd6c5ab722c9930ea4028153d85bff6d63e5ea84f85"
+        },
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=2453",
+          "member": "truthislandsp_parttwo readme.txt",
+          "sha256": "0b564f94e6358f1dd525341f6ac30d764534c07e21b1e8c16400047dda46d9f9"
+        }
+      ],
+      "maps": [
+        {
+          "name": "truthislandsp_partone",
+          "source": "halomaps:2452",
+          "blake2b": "b72c3346c392fcb26ce40ca44c8951ea790ca9ac671b7397dc8cd3456424d53c",
+          "title": "Part 1"
+        },
+        {
+          "name": "truthislandsp_parttwo",
+          "source": "halomaps:2453",
+          "blake2b": "70691e23eafc70fc48af09ac5d395875edee1d57d3aa2a7d1a54ab4ac088f062",
+          "title": "Part 2"
+        }
+      ]
+    },
+    {
+      "id": "wintersmith",
+      "title": "Wintersmith Campaign",
+      "kind": "campaign",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=7013",
+      "order_evidence": "The readme and ZIP identify the eight members. Jobalisk gives the play order in the linked HaloMaps forum post, including the position of the two Trench maps.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=7013",
+          "member": "ReadMe.txt",
+          "sha256": "51350fcd8823d4c807e4e89d88a20973c1bb5fa6bc08cee380412718100bb720"
+        },
+        {
+          "url": "https://forum.halomaps.org/index6ab8.html",
+          "role": "Play order given by the author"
+        }
+      ],
+      "maps": [
+        {
+          "name": "wintersmith",
+          "source": "halomaps:7013",
+          "blake2b": "6d0f7785128bbad867949471b8fc24d238d117e10798b4522d08277fc7b8485d",
+          "title": "Wintersmith"
+        },
+        {
+          "name": "trench",
+          "source": "halomaps:7013",
+          "blake2b": "260a4f8b6d6ef459efd295c3de823faa5f461c704da570e846af28f2ac548723",
+          "title": "Trench"
+        },
+        {
+          "name": "trenchpart2",
+          "source": "halomaps:7013",
+          "blake2b": "6b2fe0776e392aa118a860e0191ccab6f7d52bc1c42fd10764a74402264b8cc3",
+          "title": "Trench Part 2"
+        },
+        {
+          "name": "wintersmith3",
+          "source": "halomaps:7013",
+          "blake2b": "4dde0351b283f55a88087d20942e0ab0e38d50eb4c06200a34fa76430ba98f95",
+          "title": "Wintersmith 3"
+        },
+        {
+          "name": "wintersmith4",
+          "source": "halomaps:7013",
+          "blake2b": "b3931528159a04068cd95acf37675af9f6ca11d946a311124a9d6f8b0faae0a4",
+          "title": "Wintersmith 4"
+        },
+        {
+          "name": "wintersmith5",
+          "source": "halomaps:7013",
+          "blake2b": "dcc69403125400fca2749308d85c169194d9298a50233eca60e3d28e0a7c50b5",
+          "title": "Wintersmith 5"
+        },
+        {
+          "name": "wintersmith6",
+          "source": "halomaps:7013",
+          "blake2b": "852a972d4834a39776fc95619975bc0a1a0e0930e48bd419aa186ebf7546a255",
+          "title": "Wintersmith 6"
+        },
+        {
+          "name": "wintersmith7",
+          "source": "halomaps:7013",
+          "blake2b": "36ce4025b1ff647ffb7dadec42fb2553451b0e28e4aac7ea64fbd83a6c588224",
+          "title": "Wintersmith 7"
+        }
+      ]
+    },
+    {
+      "id": "firefight-portent",
+      "title": "Firefight Portent",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5336",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5336",
+          "member": "readme.txt",
+          "sha256": "0f84415d05fe84c4a02bb386b58166a24cb0b7a4ce69a8050210685fe619972f"
+        }
+      ],
+      "maps": [
+        {
+          "name": "firefight-portent",
+          "source": "halomaps:5336",
+          "blake2b": "fd9ed582af93a461a02b35ace1fe314060125f7694df2bd7736bd2751198c6a0",
+          "title": "Firefight Portent"
+        }
+      ]
+    },
+    {
+      "id": "firefight-airlock",
+      "title": "Firefight Airlock",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5170",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5170",
+          "member": "readme.txt",
+          "sha256": "f10332200dba408f4a4c9b759991b9544d01a663a1050512195b8ec243c3267c"
+        }
+      ],
+      "maps": [
+        {
+          "name": "firefight-airlock",
+          "source": "halomaps:5170",
+          "blake2b": "ebb80e3a1bc9c449870712bc3d6e035069e40bb9cffb44eb95ba9b43824a5dd8",
+          "title": "Firefight Airlock"
+        }
+      ]
+    },
+    {
+      "id": "solitude-firefight",
+      "title": "Solitude Firefight",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5564",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5564",
+          "member": "readme.txt",
+          "sha256": "d1a05a2de0be67d852fac50d5b66fc2e6cf549344fb5f6d21a4ca889d5446b81"
+        }
+      ],
+      "maps": [
+        {
+          "name": "solitude-firefight",
+          "source": "halomaps:5564",
+          "blake2b": "f99df2c6dfec3a8cddb7338e1a2d1be2644d733b8ad4eba10c2db3f39949ef8a",
+          "title": "Solitude Firefight"
+        }
+      ]
+    },
+    {
+      "id": "ascension-firefight-beta",
+      "title": "Ascension Firefight Beta",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=4796",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=4796",
+          "member": "readme.txt",
+          "sha256": "8aabbaeb3d3f2eeb39258fd5bef1f5957fd395c9f5bbd6c30124862f48ac06c8"
+        }
+      ],
+      "maps": [
+        {
+          "name": "ascension_firefight_beta",
+          "source": "halomaps:4796",
+          "blake2b": "66344bc30e326c22727ebbd40593686399cf1b70af072663928db57724ef041b",
+          "title": "Ascension Firefight Beta"
+        }
+      ]
+    },
+    {
+      "id": "firefight-fissurefall",
+      "title": "Firefight Fissurefall",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5704",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5704",
+          "member": "readme.txt",
+          "sha256": "f88bf83e1f18377557b74ebc92adcf0094326464a7cdee28fb9c35ebf462ef30"
+        }
+      ],
+      "maps": [
+        {
+          "name": "firefight-fissurefall",
+          "source": "halomaps:5704",
+          "blake2b": "fd94d1d5301419450a483ba051ce3f668bf7516f3cd82d7b04d2a080fa20bce1",
+          "title": "Firefight Fissurefall"
+        }
+      ]
+    },
+    {
+      "id": "rio-firefight",
+      "title": "Rio Firefight",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=4693",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=4693",
+          "member": "read me.txt",
+          "sha256": "463d093ccba295f1d594db1bf0dea0d2ea88b46463df1e521b9176b894d3c769"
+        }
+      ],
+      "maps": [
+        {
+          "name": "rio_firefight",
+          "source": "halomaps:4693",
+          "blake2b": "213e0d6d5e84744691e351446e49cad11f59f42b5dd4e178ed95daca1ff47633",
+          "title": "Rio Firefight"
+        }
+      ]
+    },
+    {
+      "id": "firefight-relic",
+      "title": "Firefight Relic",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=6925",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=6925",
+          "member": "readme.txt",
+          "sha256": "2606d5a999be27e88de8c80a0f420a9872ad8e2657cc5fcf6b560d84aa2ff953"
+        }
+      ],
+      "maps": [
+        {
+          "name": "firefight-relic",
+          "source": "halomaps:6925",
+          "blake2b": "9494881d4b7e40dc250c27c67bbe5f38a85d6ee9debf769399cd42adcff94f51",
+          "title": "Firefight Relic"
+        }
+      ]
+    },
+    {
+      "id": "chronopolis-firefight",
+      "title": "Chronopolis Firefight",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=6861",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=6861",
+          "member": "fiefight-readme.txt",
+          "sha256": "46ee491ede0e5b8552890bdb6ce685f91944e9d8b7c948b63df9349c65fb3e32"
+        }
+      ],
+      "maps": [
+        {
+          "name": "chronopolis-firefight",
+          "source": "halomaps:6861",
+          "blake2b": "6901e3361aa44dead4f3d5f749e465aa4a5c5de9d6ff03228d32e58e94d9f25d",
+          "title": "Chronopolis Firefight"
+        }
+      ]
+    },
+    {
+      "id": "repression-firefight",
+      "title": "Repression Firefight",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=6931",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=6931",
+          "member": "readme.txt",
+          "sha256": "dcc79566a17d9dc1e298e7ca628d23772022bde311fc598d480aeb664a9c90ed"
+        }
+      ],
+      "maps": [
+        {
+          "name": "repression-firefight",
+          "source": "halomaps:6931",
+          "blake2b": "0171dd0d3c7bdd2d860bd370c35abb6b09594da591c61829405800b4fc0284e9",
+          "title": "Repression Firefight"
+        }
+      ]
+    },
+    {
+      "id": "firefight-amnesia-demo",
+      "title": "Firefight Amnesia Demo",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=6747",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=6747",
+          "member": "Readme.txt",
+          "sha256": "75145c8a78b1038d01577025de2bef6ce87657d0961eb7df9e935c9a61d05cd0"
+        }
+      ],
+      "maps": [
+        {
+          "name": "firefight-amnesia-demo",
+          "source": "halomaps:6747",
+          "blake2b": "f46fc2dd9f9281203ab1cb32f0fef05fb3f9ed604748c2493c4e46ffcb7c56df",
+          "title": "Firefight Amnesia Demo"
+        }
+      ]
+    },
+    {
+      "id": "timberland-firefight-beta",
+      "title": "Timberland Firefight Public Beta",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5107",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5107",
+          "member": "README!.txt",
+          "sha256": "802907b3db3e744f08355e305d11f9aef6da822de9213b48400ffd7bf3e94c0a"
+        }
+      ],
+      "maps": [
+        {
+          "name": "timberlandfirefight",
+          "source": "halomaps:5107",
+          "blake2b": "25c2a806ddf1e9eeddab73fdcb07eaba73780d07c05bc334a6a5659c4a28883d",
+          "title": "Timberland Firefight Public Beta"
+        }
+      ]
+    },
+    {
+      "id": "odst-ascension-firefight",
+      "title": "ODST Ascension Firefight",
+      "kind": "firefight",
+      "readme": "https://www.halomaps.org/hce/detail.cfm?fid=5026",
+      "order_evidence": "One playable .map in the ZIP central directory. Waves are internal to the map.",
+      "documents": [
+        {
+          "url": "https://www.halomaps.org/hce/detail.cfm?fid=5026",
+          "member": "READ ME.txt",
+          "sha256": "fa6033ec059d30f912e05c0b04d5e4c9bbddb29d1661ed55f0906feab2160da2"
+        }
+      ],
+      "maps": [
+        {
+          "name": "odst-ascension_firefight",
+          "source": "halomaps:5026",
+          "blake2b": "93734917a630fcbeaf4ce62211e41fc0b3b1b23649529844201a8061d99322b9",
+          "title": "ODST Ascension Firefight"
+        }
+      ]
+    }
+  ]
+}

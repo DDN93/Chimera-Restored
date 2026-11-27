@@ -1,0 +1,2 @@
+* -text
+# Preserve the sealed snapshot byte for byte, including existing CRLF.

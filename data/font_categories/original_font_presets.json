@@ -1,0 +1,254 @@
+{
+  "kind": "Font settings only from authenticated original portable INIs; no full INI, fonts or game data",
+  "references": [
+    {
+      "language": "it",
+      "source_ini_sha256": "e317afff6b5f47f8d591e6a93c36f5941f16dcfb896ae438c34cddab8325d6f5",
+      "source_archive_blake2sp": "229ae997eb8b10e4b7da218a730df1adac3a1504eaa0310d28a615a8d5760642",
+      "source_archive_sha256": "fb7f514983ad2c95366c60fe3a8b2fe0eaf4a8b385d58def907d657523b763e8",
+      "font_override_enabled": true,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ],
+      "stock_offset_aliases_intentionally_recognized": true,
+      "aspect_validation": "pending real multi-format verification; original portable reference authenticated"
+    },
+    {
+      "language": "en",
+      "source_ini_sha256": "a50d5842d1de3988c164772ec25d4a148a003747e57703566dc39f875c881c10",
+      "source_archive_blake2sp": "3008b0312c7fd98ec2d0bd9652ef05ca6eaaffe9cf95150dc3819eabc7253bd2",
+      "source_archive_sha256": "9436cead5d5c97a293bb7cf102548e0180f886d4cb9c16e6369a1c0975b14055",
+      "font_override_enabled": true,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 15,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ],
+      "stock_offset_aliases_intentionally_recognized": true,
+      "aspect_validation": "pending real multi-format verification; original portable reference authenticated"
+    },
+    {
+      "language": "es",
+      "source_ini_sha256": "9be394a26328ffeec3bfaf7a6eb1524c9a3a6e1dc6de4797ff8ced2847f9f297",
+      "source_archive_blake2sp": "835f9296ac0fcce36169744fdf700e3c2504ea7e5efaeb66bb29b3ce80fe91eb",
+      "source_archive_sha256": "95cf7ae80b464d88eac178be8fe1a8d42f88fd59a82f972e6ad15255a1809b83",
+      "font_override_enabled": true,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 18,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 2,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 8,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ],
+      "stock_offset_aliases_intentionally_recognized": true,
+      "aspect_validation": "pending real multi-format verification; original portable reference authenticated"
+    }
+  ]
+}

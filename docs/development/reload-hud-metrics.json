@@ -1,0 +1,160 @@
+{
+  "baseline_dll_sha256": "7c115aede49917028731a5938f64c1c30318ff7de37aa23bf93b7b29d4395f0b",
+  "expansion_percent_of_one_texel": 70,
+  "unchanged_overlay_count": 288,
+  "identical_frame_metadata_count": 48,
+  "changed_overlays": [
+    {
+      "asset": "de-44-0-02",
+      "caption": "Nachladen",
+      "opaque_bounds_at_128": [
+        4,
+        2,
+        486,
+        80
+      ],
+      "texture_dimensions": [
+        488,
+        84
+      ],
+      "opacity_original": 14075.396078431373,
+      "opacity_before": 11900.082352941177,
+      "opacity_after": 13700.93725490196,
+      "before_percent_vs_original": -15.45,
+      "after_percent_vs_original": -2.66
+    },
+    {
+      "asset": "en-44-0-02",
+      "caption": "Reload",
+      "opaque_bounds_at_128": [
+        2,
+        2,
+        314,
+        80
+      ],
+      "texture_dimensions": [
+        318,
+        84
+      ],
+      "opacity_original": 9655.145098039216,
+      "opacity_before": 8150.9254901960785,
+      "opacity_after": 9297.545098039216,
+      "before_percent_vs_original": -15.58,
+      "after_percent_vs_original": -3.7
+    },
+    {
+      "asset": "es-44-0-02",
+      "caption": "Recargar",
+      "opaque_bounds_at_128": [
+        4,
+        4,
+        430,
+        98
+      ],
+      "texture_dimensions": [
+        432,
+        100
+      ],
+      "opacity_original": 11923.188235294117,
+      "opacity_before": 10284.329411764706,
+      "opacity_after": 11848.603921568627,
+      "before_percent_vs_original": -13.75,
+      "after_percent_vs_original": -0.63
+    },
+    {
+      "asset": "fr-44-0-02",
+      "caption": "Rechargez !",
+      "opaque_bounds_at_128": [
+        4,
+        4,
+        552,
+        100
+      ],
+      "texture_dimensions": [
+        556,
+        102
+      ],
+      "opacity_original": 14714.003921568628,
+      "opacity_before": 12208.686274509804,
+      "opacity_after": 14131.447058823529,
+      "before_percent_vs_original": -17.03,
+      "after_percent_vs_original": -3.96
+    },
+    {
+      "asset": "it-44-0-02",
+      "caption": "Ricarica",
+      "opaque_bounds_at_128": [
+        4,
+        2,
+        374,
+        80
+      ],
+      "texture_dimensions": [
+        376,
+        84
+      ],
+      "opacity_original": 10325.35294117647,
+      "opacity_before": 8670.082352941177,
+      "opacity_after": 10009.325490196079,
+      "before_percent_vs_original": -16.03,
+      "after_percent_vs_original": -3.06
+    },
+    {
+      "asset": "jp-44-0-02",
+      "caption": "Reload",
+      "opaque_bounds_at_128": [
+        2,
+        2,
+        314,
+        80
+      ],
+      "texture_dimensions": [
+        318,
+        84
+      ],
+      "opacity_original": 9655.145098039216,
+      "opacity_before": 8150.9254901960785,
+      "opacity_after": 9297.545098039216,
+      "before_percent_vs_original": -15.58,
+      "after_percent_vs_original": -3.7
+    },
+    {
+      "asset": "kr-44-0-02",
+      "caption": "Reload",
+      "opaque_bounds_at_128": [
+        2,
+        2,
+        314,
+        80
+      ],
+      "texture_dimensions": [
+        318,
+        84
+      ],
+      "opacity_original": 9655.145098039216,
+      "opacity_before": 8150.9254901960785,
+      "opacity_after": 9297.545098039216,
+      "before_percent_vs_original": -15.58,
+      "after_percent_vs_original": -3.7
+    },
+    {
+      "asset": "tw-44-0-02",
+      "caption": "Reload",
+      "opaque_bounds_at_128": [
+        2,
+        2,
+        314,
+        80
+      ],
+      "texture_dimensions": [
+        318,
+        84
+      ],
+      "opacity_original": 9655.145098039216,
+      "opacity_before": 8150.9254901960785,
+      "opacity_after": 9297.545098039216,
+      "before_percent_vs_original": -15.58,
+      "after_percent_vs_original": -3.7
+    }
+  ]
+}

@@ -1,0 +1,5949 @@
+{
+  "purpose": "Own vector words only; scalar native positions/compatibility hashes. No original pixels embedded. Native sprite UVs unchanged. Captions preserve actual native wording, including original translation peculiarities.",
+  "languages": [
+    "en",
+    "it",
+    "de",
+    "es",
+    "fr",
+    "jp",
+    "kr",
+    "tw"
+  ],
+  "labels": [
+    {
+      "label": 44,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "frame_count": 1
+    },
+    {
+      "label": 45,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "frame_count": 5,
+      "native_only_frames": [
+        0,
+        4
+      ]
+    },
+    {
+      "label": 46,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "frame_count": 2
+    }
+  ],
+  "assets": [
+    {
+      "language": "it",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 1024,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "276bae9b99e8b47e",
+      "overlays": [
+        {
+          "caption": "Esaurimento",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            213,
+            304,
+            255
+          ],
+          "core_bbox": [
+            9,
+            214,
+            303,
+            253
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "batteria",
+          "weight": 400,
+          "erase_roi": [
+            62,
+            257,
+            248,
+            299
+          ],
+          "core_bbox": [
+            64,
+            258,
+            246,
+            297
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Ricarica",
+          "weight": 400,
+          "erase_roi": [
+            322,
+            217,
+            510,
+            259
+          ],
+          "core_bbox": [
+            324,
+            218,
+            509,
+            257
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "Munizioni",
+          "weight": 400,
+          "erase_roi": [
+            10,
+            115,
+            230,
+            157
+          ],
+          "core_bbox": [
+            12,
+            116,
+            229,
+            155
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "esaurite",
+          "weight": 400,
+          "erase_roi": [
+            23,
+            159,
+            216,
+            201
+          ],
+          "core_bbox": [
+            25,
+            160,
+            214,
+            199
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Esaurimento",
+          "weight": 400,
+          "erase_roi": [
+            218,
+            7,
+            514,
+            49
+          ],
+          "core_bbox": [
+            219,
+            8,
+            513,
+            47
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "combustibile",
+          "weight": 400,
+          "erase_roi": [
+            215,
+            51,
+            514,
+            93
+          ],
+          "core_bbox": [
+            217,
+            52,
+            513,
+            91
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Combustibile",
+          "weight": 400,
+          "erase_roi": [
+            527,
+            7,
+            833,
+            49
+          ],
+          "core_bbox": [
+            529,
+            8,
+            831,
+            47
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "esaurite",
+          "weight": 400,
+          "erase_roi": [
+            583,
+            51,
+            776,
+            93
+          ],
+          "core_bbox": [
+            585,
+            52,
+            774,
+            91
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Granata",
+          "weight": 400,
+          "erase_roi": [
+            250,
+            113,
+            437,
+            155
+          ],
+          "core_bbox": [
+            252,
+            114,
+            436,
+            153
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "esaurite",
+          "weight": 400,
+          "erase_roi": [
+            247,
+            157,
+            440,
+            199
+          ],
+          "core_bbox": [
+            249,
+            158,
+            438,
+            197
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Armi",
+          "weight": 400,
+          "erase_roi": [
+            46,
+            11,
+            160,
+            52
+          ],
+          "core_bbox": [
+            48,
+            12,
+            158,
+            51
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "esaurite",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            55,
+            200,
+            97
+          ],
+          "core_bbox": [
+            9,
+            56,
+            198,
+            95
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Esaurimento",
+          "weight": 400,
+          "erase_roi": [
+            456,
+            113,
+            752,
+            155
+          ],
+          "core_bbox": [
+            457,
+            114,
+            751,
+            153
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "munizioni",
+          "weight": 400,
+          "erase_roi": [
+            491,
+            157,
+            715,
+            199
+          ],
+          "core_bbox": [
+            493,
+            158,
+            713,
+            197
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Batteria",
+          "weight": 400,
+          "erase_roi": [
+            769,
+            113,
+            960,
+            155
+          ],
+          "core_bbox": [
+            771,
+            114,
+            958,
+            153
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "esaurita",
+          "weight": 400,
+          "erase_roi": [
+            768,
+            157,
+            959,
+            199
+          ],
+          "core_bbox": [
+            769,
+            158,
+            958,
+            197
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "752f3aa40639a3a8",
+      "overlays": [
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            50,
+            115,
+            145,
+            156
+          ],
+          "core_bbox": [
+            52,
+            117,
+            144,
+            154
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            158,
+            188,
+            209
+          ],
+          "core_bbox": [
+            10,
+            159,
+            186,
+            208
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Reload",
+          "weight": 400,
+          "erase_roi": [
+            344,
+            225,
+            503,
+            267
+          ],
+          "core_bbox": [
+            345,
+            226,
+            501,
+            265
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            53,
+            223,
+            116,
+            264
+          ],
+          "core_bbox": [
+            55,
+            225,
+            115,
+            262
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            267,
+            161,
+            308
+          ],
+          "core_bbox": [
+            9,
+            269,
+            159,
+            306
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            115,
+            300,
+            156
+          ],
+          "core_bbox": [
+            207,
+            117,
+            299,
+            154
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            204,
+            158,
+            300,
+            200
+          ],
+          "core_bbox": [
+            206,
+            159,
+            298,
+            198
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            333,
+            115,
+            396,
+            156
+          ],
+          "core_bbox": [
+            335,
+            117,
+            395,
+            154
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            316,
+            158,
+            412,
+            200
+          ],
+          "core_bbox": [
+            318,
+            159,
+            410,
+            198
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            89,
+            322,
+            152,
+            363
+          ],
+          "core_bbox": [
+            91,
+            324,
+            151,
+            361
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Grenades",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            365,
+            231,
+            407
+          ],
+          "core_bbox": [
+            10,
+            366,
+            230,
+            405
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            70,
+            7,
+            133,
+            48
+          ],
+          "core_bbox": [
+            72,
+            9,
+            132,
+            46
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Weapon",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            51,
+            193,
+            101
+          ],
+          "core_bbox": [
+            9,
+            53,
+            192,
+            100
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            222,
+            300,
+            263
+          ],
+          "core_bbox": [
+            207,
+            224,
+            299,
+            261
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            175,
+            266,
+            329,
+            307
+          ],
+          "core_bbox": [
+            177,
+            268,
+            327,
+            305
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            223,
+            7,
+            403,
+            50
+          ],
+          "core_bbox": [
+            225,
+            8,
+            401,
+            49
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "Depleted",
+          "weight": 400,
+          "erase_roi": [
+            208,
+            48,
+            416,
+            102
+          ],
+          "core_bbox": [
+            210,
+            49,
+            414,
+            101
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "77797cb60612cd55",
+      "overlays": [
+        {
+          "caption": "Batterie",
+          "weight": 400,
+          "erase_roi": [
+            254,
+            11,
+            445,
+            53
+          ],
+          "core_bbox": [
+            255,
+            12,
+            444,
+            51
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "schwach",
+          "weight": 400,
+          "erase_roi": [
+            247,
+            55,
+            449,
+            97
+          ],
+          "core_bbox": [
+            249,
+            56,
+            447,
+            95
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Nachladen",
+          "weight": 400,
+          "erase_roi": [
+            238,
+            321,
+            482,
+            363
+          ],
+          "core_bbox": [
+            240,
+            322,
+            481,
+            361
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "Keine",
+          "weight": 400,
+          "erase_roi": [
+            170,
+            219,
+            301,
+            261
+          ],
+          "core_bbox": [
+            172,
+            220,
+            300,
+            259
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Munition",
+          "weight": 400,
+          "erase_roi": [
+            135,
+            263,
+            336,
+            305
+          ],
+          "core_bbox": [
+            137,
+            264,
+            334,
+            303
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Treibstoff",
+          "weight": 400,
+          "erase_roi": [
+            223,
+            113,
+            457,
+            155
+          ],
+          "core_bbox": [
+            225,
+            114,
+            455,
+            153
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "knapp",
+          "weight": 400,
+          "erase_roi": [
+            270,
+            157,
+            410,
+            208
+          ],
+          "core_bbox": [
+            272,
+            159,
+            409,
+            207
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Tank",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            219,
+            122,
+            261
+          ],
+          "core_bbox": [
+            9,
+            220,
+            120,
+            259
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "leer",
+          "weight": 400,
+          "erase_roi": [
+            21,
+            263,
+            111,
+            305
+          ],
+          "core_bbox": [
+            23,
+            264,
+            109,
+            303
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Keine",
+          "weight": 400,
+          "erase_roi": [
+            51,
+            317,
+            182,
+            359
+          ],
+          "core_bbox": [
+            53,
+            318,
+            181,
+            357
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Granaten",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            361,
+            224,
+            403
+          ],
+          "core_bbox": [
+            9,
+            362,
+            222,
+            401
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Keine",
+          "weight": 400,
+          "erase_roi": [
+            355,
+            217,
+            486,
+            259
+          ],
+          "core_bbox": [
+            357,
+            218,
+            485,
+            257
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Waffe",
+          "weight": 400,
+          "erase_roi": [
+            352,
+            261,
+            487,
+            303
+          ],
+          "core_bbox": [
+            353,
+            262,
+            486,
+            301
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Munition",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            113,
+            208,
+            155
+          ],
+          "core_bbox": [
+            9,
+            114,
+            206,
+            153
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "knapp",
+          "weight": 400,
+          "erase_roi": [
+            37,
+            157,
+            177,
+            208
+          ],
+          "core_bbox": [
+            39,
+            159,
+            176,
+            207
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Batterie",
+          "weight": 400,
+          "erase_roi": [
+            25,
+            7,
+            216,
+            49
+          ],
+          "core_bbox": [
+            26,
+            8,
+            215,
+            47
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "erschöpft",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            51,
+            232,
+            102
+          ],
+          "core_bbox": [
+            9,
+            52,
+            231,
+            101
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "de",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 1024,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "91b1b2028307118a",
+      "overlays": [
+        {
+          "caption": "Batería",
+          "weight": 400,
+          "erase_roi": [
+            237,
+            114,
+            407,
+            158
+          ],
+          "core_bbox": [
+            238,
+            116,
+            405,
+            156
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "baja",
+          "weight": 400,
+          "erase_roi": [
+            273,
+            160,
+            368,
+            211
+          ],
+          "core_bbox": [
+            275,
+            161,
+            367,
+            210
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Recargar",
+          "weight": 400,
+          "erase_roi": [
+            6,
+            225,
+            222,
+            275
+          ],
+          "core_bbox": [
+            8,
+            227,
+            221,
+            274
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "Sin",
+          "weight": 400,
+          "erase_roi": [
+            803,
+            115,
+            875,
+            157
+          ],
+          "core_bbox": [
+            805,
+            116,
+            874,
+            155
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "munición",
+          "weight": 400,
+          "erase_roi": [
+            735,
+            157,
+            945,
+            201
+          ],
+          "core_bbox": [
+            737,
+            159,
+            944,
+            199
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Combustible",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            7,
+            300,
+            49
+          ],
+          "core_bbox": [
+            9,
+            8,
+            299,
+            47
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "bajo",
+          "weight": 400,
+          "erase_roi": [
+            106,
+            51,
+            203,
+            102
+          ],
+          "core_bbox": [
+            107,
+            52,
+            201,
+            101
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Sin",
+          "weight": 400,
+          "erase_roi": [
+            535,
+            115,
+            607,
+            157
+          ],
+          "core_bbox": [
+            537,
+            116,
+            606,
+            155
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "combustible",
+          "weight": 400,
+          "erase_roi": [
+            429,
+            159,
+            715,
+            201
+          ],
+          "core_bbox": [
+            430,
+            160,
+            713,
+            199
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Sin",
+          "weight": 400,
+          "erase_roi": [
+            391,
+            7,
+            463,
+            49
+          ],
+          "core_bbox": [
+            393,
+            8,
+            462,
+            47
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "granadas",
+          "weight": 400,
+          "erase_roi": [
+            320,
+            51,
+            536,
+            102
+          ],
+          "core_bbox": [
+            321,
+            52,
+            534,
+            101
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Sin",
+          "weight": 400,
+          "erase_roi": [
+            611,
+            11,
+            683,
+            53
+          ],
+          "core_bbox": [
+            613,
+            12,
+            682,
+            51
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "arma",
+          "weight": 400,
+          "erase_roi": [
+            588,
+            65,
+            707,
+            97
+          ],
+          "core_bbox": [
+            589,
+            66,
+            706,
+            95
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Munición",
+          "weight": 400,
+          "erase_roi": [
+            759,
+            6,
+            965,
+            50
+          ],
+          "core_bbox": [
+            760,
+            8,
+            964,
+            48
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "baja",
+          "weight": 400,
+          "erase_roi": [
+            813,
+            52,
+            908,
+            103
+          ],
+          "core_bbox": [
+            815,
+            53,
+            907,
+            102
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Batería",
+          "weight": 400,
+          "erase_roi": [
+            28,
+            114,
+            198,
+            158
+          ],
+          "core_bbox": [
+            29,
+            116,
+            196,
+            156
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "agotada",
+          "weight": 400,
+          "erase_roi": [
+            17,
+            160,
+            206,
+            211
+          ],
+          "core_bbox": [
+            18,
+            161,
+            205,
+            210
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "5df16a326e51afd7",
+      "overlays": [
+        {
+          "caption": "Batterie",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            119,
+            199,
+            161
+          ],
+          "core_bbox": [
+            9,
+            120,
+            198,
+            159
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "faible",
+          "weight": 400,
+          "erase_roi": [
+            38,
+            163,
+            167,
+            205
+          ],
+          "core_bbox": [
+            40,
+            164,
+            165,
+            203
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Rechargez !",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            424,
+            285,
+            475
+          ],
+          "core_bbox": [
+            9,
+            426,
+            283,
+            474
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "Pas de",
+          "weight": 400,
+          "erase_roi": [
+            47,
+            323,
+            202,
+            365
+          ],
+          "core_bbox": [
+            49,
+            324,
+            200,
+            363
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "munitions",
+          "weight": 400,
+          "erase_roi": [
+            9,
+            367,
+            239,
+            409
+          ],
+          "core_bbox": [
+            11,
+            368,
+            238,
+            407
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Combustible",
+          "weight": 400,
+          "erase_roi": [
+            9,
+            223,
+            302,
+            265
+          ],
+          "core_bbox": [
+            11,
+            224,
+            301,
+            263
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "faible",
+          "weight": 400,
+          "erase_roi": [
+            91,
+            267,
+            220,
+            309
+          ],
+          "core_bbox": [
+            93,
+            268,
+            218,
+            307
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Pas de",
+          "weight": 400,
+          "erase_roi": [
+            283,
+            115,
+            438,
+            157
+          ],
+          "core_bbox": [
+            285,
+            116,
+            436,
+            155
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "combustible",
+          "weight": 400,
+          "erase_roi": [
+            217,
+            159,
+            503,
+            201
+          ],
+          "core_bbox": [
+            218,
+            160,
+            501,
+            199
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Pas de",
+          "weight": 400,
+          "erase_roi": [
+            43,
+            7,
+            198,
+            49
+          ],
+          "core_bbox": [
+            45,
+            8,
+            196,
+            47
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "grenades",
+          "weight": 400,
+          "erase_roi": [
+            11,
+            51,
+            228,
+            102
+          ],
+          "core_bbox": [
+            13,
+            52,
+            227,
+            101
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Pas",
+          "weight": 400,
+          "erase_roi": [
+            360,
+            222,
+            443,
+            263
+          ],
+          "core_bbox": [
+            361,
+            224,
+            442,
+            261
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "d'arme",
+          "weight": 400,
+          "erase_roi": [
+            319,
+            265,
+            482,
+            307
+          ],
+          "core_bbox": [
+            321,
+            266,
+            481,
+            305
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Peu de",
+          "weight": 400,
+          "erase_roi": [
+            289,
+            321,
+            448,
+            363
+          ],
+          "core_bbox": [
+            291,
+            322,
+            446,
+            361
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "munitions",
+          "weight": 400,
+          "erase_roi": [
+            253,
+            365,
+            483,
+            407
+          ],
+          "core_bbox": [
+            255,
+            366,
+            482,
+            405
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Batterie",
+          "weight": 400,
+          "erase_roi": [
+            256,
+            7,
+            447,
+            49
+          ],
+          "core_bbox": [
+            257,
+            8,
+            446,
+            47
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "épuisée",
+          "weight": 400,
+          "erase_roi": [
+            261,
+            49,
+            441,
+            102
+          ],
+          "core_bbox": [
+            262,
+            51,
+            440,
+            101
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "752f3aa40639a3a8",
+      "overlays": [
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            50,
+            115,
+            145,
+            156
+          ],
+          "core_bbox": [
+            52,
+            117,
+            144,
+            154
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            158,
+            188,
+            209
+          ],
+          "core_bbox": [
+            10,
+            159,
+            186,
+            208
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Reload",
+          "weight": 400,
+          "erase_roi": [
+            344,
+            225,
+            503,
+            267
+          ],
+          "core_bbox": [
+            345,
+            226,
+            501,
+            265
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            53,
+            223,
+            116,
+            264
+          ],
+          "core_bbox": [
+            55,
+            225,
+            115,
+            262
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            267,
+            161,
+            308
+          ],
+          "core_bbox": [
+            9,
+            269,
+            159,
+            306
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            115,
+            300,
+            156
+          ],
+          "core_bbox": [
+            207,
+            117,
+            299,
+            154
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            204,
+            158,
+            300,
+            200
+          ],
+          "core_bbox": [
+            206,
+            159,
+            298,
+            198
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            333,
+            115,
+            396,
+            156
+          ],
+          "core_bbox": [
+            335,
+            117,
+            395,
+            154
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            316,
+            158,
+            412,
+            200
+          ],
+          "core_bbox": [
+            318,
+            159,
+            410,
+            198
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            89,
+            322,
+            152,
+            363
+          ],
+          "core_bbox": [
+            91,
+            324,
+            151,
+            361
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Grenades",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            365,
+            231,
+            407
+          ],
+          "core_bbox": [
+            10,
+            366,
+            230,
+            405
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            70,
+            7,
+            133,
+            48
+          ],
+          "core_bbox": [
+            72,
+            9,
+            132,
+            46
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Weapon",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            51,
+            193,
+            101
+          ],
+          "core_bbox": [
+            9,
+            53,
+            192,
+            100
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            222,
+            300,
+            263
+          ],
+          "core_bbox": [
+            207,
+            224,
+            299,
+            261
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            175,
+            266,
+            329,
+            307
+          ],
+          "core_bbox": [
+            177,
+            268,
+            327,
+            305
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            223,
+            7,
+            403,
+            50
+          ],
+          "core_bbox": [
+            225,
+            8,
+            401,
+            49
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "Depleted",
+          "weight": 400,
+          "erase_roi": [
+            208,
+            48,
+            416,
+            102
+          ],
+          "core_bbox": [
+            210,
+            49,
+            414,
+            101
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "752f3aa40639a3a8",
+      "overlays": [
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            50,
+            115,
+            145,
+            156
+          ],
+          "core_bbox": [
+            52,
+            117,
+            144,
+            154
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            158,
+            188,
+            209
+          ],
+          "core_bbox": [
+            10,
+            159,
+            186,
+            208
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Reload",
+          "weight": 400,
+          "erase_roi": [
+            344,
+            225,
+            503,
+            267
+          ],
+          "core_bbox": [
+            345,
+            226,
+            501,
+            265
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            53,
+            223,
+            116,
+            264
+          ],
+          "core_bbox": [
+            55,
+            225,
+            115,
+            262
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            267,
+            161,
+            308
+          ],
+          "core_bbox": [
+            9,
+            269,
+            159,
+            306
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            115,
+            300,
+            156
+          ],
+          "core_bbox": [
+            207,
+            117,
+            299,
+            154
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            204,
+            158,
+            300,
+            200
+          ],
+          "core_bbox": [
+            206,
+            159,
+            298,
+            198
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            333,
+            115,
+            396,
+            156
+          ],
+          "core_bbox": [
+            335,
+            117,
+            395,
+            154
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            316,
+            158,
+            412,
+            200
+          ],
+          "core_bbox": [
+            318,
+            159,
+            410,
+            198
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            89,
+            322,
+            152,
+            363
+          ],
+          "core_bbox": [
+            91,
+            324,
+            151,
+            361
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Grenades",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            365,
+            231,
+            407
+          ],
+          "core_bbox": [
+            10,
+            366,
+            230,
+            405
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            70,
+            7,
+            133,
+            48
+          ],
+          "core_bbox": [
+            72,
+            9,
+            132,
+            46
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Weapon",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            51,
+            193,
+            101
+          ],
+          "core_bbox": [
+            9,
+            53,
+            192,
+            100
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            222,
+            300,
+            263
+          ],
+          "core_bbox": [
+            207,
+            224,
+            299,
+            261
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            175,
+            266,
+            329,
+            307
+          ],
+          "core_bbox": [
+            177,
+            268,
+            327,
+            305
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            223,
+            7,
+            403,
+            50
+          ],
+          "core_bbox": [
+            225,
+            8,
+            401,
+            49
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "Depleted",
+          "weight": 400,
+          "erase_roi": [
+            208,
+            48,
+            416,
+            102
+          ],
+          "core_bbox": [
+            210,
+            49,
+            414,
+            101
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 44,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_reticle_warnings",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "752f3aa40639a3a8",
+      "overlays": [
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            50,
+            115,
+            145,
+            156
+          ],
+          "core_bbox": [
+            52,
+            117,
+            144,
+            154
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            158,
+            188,
+            209
+          ],
+          "core_bbox": [
+            10,
+            159,
+            186,
+            208
+          ],
+          "sequence": 0,
+          "sprite": 0
+        },
+        {
+          "caption": "Reload",
+          "weight": 400,
+          "erase_roi": [
+            344,
+            225,
+            503,
+            267
+          ],
+          "core_bbox": [
+            345,
+            226,
+            501,
+            265
+          ],
+          "sequence": 1,
+          "sprite": 0,
+          "stroke_expansion_percent": 70
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            53,
+            223,
+            116,
+            264
+          ],
+          "core_bbox": [
+            55,
+            225,
+            115,
+            262
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            267,
+            161,
+            308
+          ],
+          "core_bbox": [
+            9,
+            269,
+            159,
+            306
+          ],
+          "sequence": 2,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            115,
+            300,
+            156
+          ],
+          "core_bbox": [
+            207,
+            117,
+            299,
+            154
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            204,
+            158,
+            300,
+            200
+          ],
+          "core_bbox": [
+            206,
+            159,
+            298,
+            198
+          ],
+          "sequence": 3,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            333,
+            115,
+            396,
+            156
+          ],
+          "core_bbox": [
+            335,
+            117,
+            395,
+            154
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "Fuel",
+          "weight": 400,
+          "erase_roi": [
+            316,
+            158,
+            412,
+            200
+          ],
+          "core_bbox": [
+            318,
+            159,
+            410,
+            198
+          ],
+          "sequence": 4,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            89,
+            322,
+            152,
+            363
+          ],
+          "core_bbox": [
+            91,
+            324,
+            151,
+            361
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "Grenades",
+          "weight": 400,
+          "erase_roi": [
+            8,
+            365,
+            231,
+            407
+          ],
+          "core_bbox": [
+            10,
+            366,
+            230,
+            405
+          ],
+          "sequence": 5,
+          "sprite": 0
+        },
+        {
+          "caption": "No",
+          "weight": 400,
+          "erase_roi": [
+            70,
+            7,
+            133,
+            48
+          ],
+          "core_bbox": [
+            72,
+            9,
+            132,
+            46
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Weapon",
+          "weight": 400,
+          "erase_roi": [
+            7,
+            51,
+            193,
+            101
+          ],
+          "core_bbox": [
+            9,
+            53,
+            192,
+            100
+          ],
+          "sequence": 6,
+          "sprite": 0
+        },
+        {
+          "caption": "Low",
+          "weight": 400,
+          "erase_roi": [
+            205,
+            222,
+            300,
+            263
+          ],
+          "core_bbox": [
+            207,
+            224,
+            299,
+            261
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Ammo",
+          "weight": 400,
+          "erase_roi": [
+            175,
+            266,
+            329,
+            307
+          ],
+          "core_bbox": [
+            177,
+            268,
+            327,
+            305
+          ],
+          "sequence": 7,
+          "sprite": 0
+        },
+        {
+          "caption": "Battery",
+          "weight": 400,
+          "erase_roi": [
+            223,
+            7,
+            403,
+            50
+          ],
+          "core_bbox": [
+            225,
+            8,
+            401,
+            49
+          ],
+          "sequence": 10,
+          "sprite": 0
+        },
+        {
+          "caption": "Depleted",
+          "weight": 400,
+          "erase_roi": [
+            208,
+            48,
+            416,
+            102
+          ],
+          "core_bbox": [
+            210,
+            49,
+            414,
+            101
+          ],
+          "sequence": 10,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 45,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "ffc38658ed6bff8f",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            173,
+            260,
+            203
+          ],
+          "core_bbox": [
+            162,
+            174,
+            259,
+            202
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            172,
+            136,
+            204
+          ],
+          "core_bbox": [
+            14,
+            173,
+            135,
+            203
+          ],
+          "sequence": 16,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 45,
+      "frame": 3,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "7c4f34e31c5521ea",
+      "overlays": [
+        {
+          "caption": "BACK",
+          "weight": 700,
+          "erase_roi": [
+            5,
+            268,
+            117,
+            300
+          ],
+          "core_bbox": [
+            6,
+            269,
+            116,
+            299
+          ],
+          "sequence": 17,
+          "sprite": 0
+        },
+        {
+          "caption": "START",
+          "weight": 700,
+          "erase_roi": [
+            332,
+            8,
+            461,
+            40
+          ],
+          "core_bbox": [
+            333,
+            9,
+            460,
+            39
+          ],
+          "sequence": 18,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 45,
+      "frame": 2,
+      "path": "ui\\hud\\bitmaps\\combined\\hud_msg_icons",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "681e781ff6b900ef",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            21,
+            5,
+            120,
+            35
+          ],
+          "core_bbox": [
+            22,
+            6,
+            119,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            161,
+            5,
+            260,
+            35
+          ],
+          "core_bbox": [
+            162,
+            6,
+            259,
+            34
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            301,
+            149,
+            400,
+            179
+          ],
+          "core_bbox": [
+            302,
+            150,
+            399,
+            178
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            293,
+            4,
+            416,
+            36
+          ],
+          "core_bbox": [
+            294,
+            5,
+            415,
+            35
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            13,
+            148,
+            136,
+            180
+          ],
+          "core_bbox": [
+            14,
+            149,
+            135,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            153,
+            148,
+            276,
+            180
+          ],
+          "core_bbox": [
+            154,
+            149,
+            275,
+            179
+          ],
+          "sequence": 20,
+          "sprite": 2
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 46,
+      "frame": 0,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "9760284261bcdb90",
+      "overlays": [
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            206,
+            20,
+            343,
+            59
+          ],
+          "core_bbox": [
+            208,
+            21,
+            342,
+            58
+          ],
+          "sequence": 15,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 16,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            151,
+            219
+          ],
+          "core_bbox": [
+            16,
+            181,
+            150,
+            218
+          ],
+          "sequence": 19,
+          "sprite": 0
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            151,
+            299
+          ],
+          "core_bbox": [
+            16,
+            261,
+            150,
+            298
+          ],
+          "sequence": 19,
+          "sprite": 1
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            340,
+            151,
+            379
+          ],
+          "core_bbox": [
+            16,
+            341,
+            150,
+            378
+          ],
+          "sequence": 19,
+          "sprite": 2
+        },
+        {
+          "caption": "LEFT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            420,
+            151,
+            459
+          ],
+          "core_bbox": [
+            16,
+            421,
+            150,
+            458
+          ],
+          "sequence": 21,
+          "sprite": 0
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 46,
+      "frame": 1,
+      "path": "ui\\hud\\bitmaps\\hud_msg_icons_sm",
+      "native_width": 512,
+      "native_height": 512,
+      "target_scale": 2,
+      "reference": "e4663c76aabde518",
+      "overlays": [
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            20,
+            182,
+            60
+          ],
+          "core_bbox": [
+            16,
+            21,
+            181,
+            59
+          ],
+          "sequence": 20,
+          "sprite": 0
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            100,
+            182,
+            140
+          ],
+          "core_bbox": [
+            16,
+            101,
+            181,
+            139
+          ],
+          "sequence": 20,
+          "sprite": 1
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            260,
+            182,
+            300
+          ],
+          "core_bbox": [
+            16,
+            261,
+            181,
+            299
+          ],
+          "sequence": 20,
+          "sprite": 2
+        },
+        {
+          "caption": "RIGHT",
+          "weight": 700,
+          "erase_roi": [
+            14,
+            180,
+            182,
+            220
+          ],
+          "core_bbox": [
+            16,
+            181,
+            181,
+            219
+          ],
+          "sequence": 22,
+          "sprite": 0
+        }
+      ]
+    }
+  ],
+  "filter_padding": "Each isolated word erase ROI includes1 native pixel beyond full original alpha to cover the2x bilinear footprint; core geometry remains unchanged."
+}

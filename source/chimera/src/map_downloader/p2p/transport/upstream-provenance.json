@@ -1,0 +1,59 @@
+{
+  "repository": "https://github.com/FractumSeraph/OpenCE",
+  "commit": "294f0b7e965e8f5a8b89f6a182e4f014626bc8cb",
+  "license_file": "UPSTREAM_LICENSE.txt",
+  "upstream_license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+  "original_files": [
+    {
+      "path": "torrent.c",
+      "upstream_path": "port/linux/src/torrent.c",
+      "sha256": "c05a686610b4108cbab39979d82ba23fa285dfda5323b737dfc12ef7f7185e7e"
+    },
+    {
+      "path": "torrent.h",
+      "upstream_path": "port/linux/src/torrent.h",
+      "sha256": "d47f7ec856f4c557caa665a708bd323215e581e736d1a7a24b9e00ec5d332549"
+    },
+    {
+      "path": "torrent_internal.h",
+      "upstream_path": "port/linux/src/torrent_internal.h",
+      "sha256": "d95a2a53e253f4d20b0d1141af7975ebd9062f357eec1f8e8d0176b64c668f8c"
+    },
+    {
+      "path": "torrent_peer.c",
+      "upstream_path": "port/linux/src/torrent_peer.c",
+      "sha256": "68fe38964447bc41f153e87758d7cbbaea299749b387a8f440f9070ad01d2fa6"
+    },
+    {
+      "path": "torrent_tracker.c",
+      "upstream_path": "port/linux/src/torrent_tracker.c",
+      "sha256": "a2b008eb4e7e990b13335e1887e1b3705768fe88cfc2964ba2a333a64c4b3e25"
+    },
+    {
+      "path": "torrent_dht.c",
+      "upstream_path": "port/linux/src/torrent_dht.c",
+      "sha256": "1aba174cc0ef7264f34424a963ed89060cd6f4882377d5cb0bae5caecc4f7887"
+    },
+    {
+      "path": "torrent_bencode.c",
+      "upstream_path": "port/linux/src/torrent_bencode.c",
+      "sha256": "1e778c4c90ba7b5e66133a6f2184345d44aba42798be16d25a627b31fe230710"
+    },
+    {
+      "path": "torrent_bencode.h",
+      "upstream_path": "port/linux/src/torrent_bencode.h",
+      "sha256": "749b1a8ed145d5a374c7107afbc94b2e7e937efbfda68750fe0602fd237d3844"
+    },
+    {
+      "path": "torrent_sha1.c",
+      "upstream_path": "port/linux/src/torrent_sha1.c",
+      "sha256": "96692b71b5786d1a30786a795c4cda46d26a42be06a3e39a6d07505250e915fb"
+    },
+    {
+      "path": "torrent_sha1.h",
+      "upstream_path": "port/linux/src/torrent_sha1.h",
+      "sha256": "472b9e458d8cfd9915b92d8f0532f89c6779de02379cfaf2d9bf60804daa24a7"
+    }
+  ],
+  "local_modifications": "Windows i686 shim, explicit payload upload consent, bounded/cancelable DNS, loopback-only test option; see NOTICE.md"
+}

@@ -1,0 +1,246 @@
+{
+  "origin": "Scalar geometry and short native captions only; authored segment templates are independent vector artwork, not native pixel tracing.",
+  "path": "ui\\hud\\bitmaps\\sniper\\caption",
+  "assets": [
+    {
+      "language": "de",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "33661fcffaf92e23",
+      "lines": [
+        {
+          "caption": "DISTANZ ZUM ZIEL:",
+          "core_bbox": [
+            29,
+            0,
+            486,
+            40
+          ]
+        },
+        {
+          "caption": "LAGE DES ZIELS:",
+          "core_bbox": [
+            1,
+            60,
+            412,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "16a3853557f3ac42",
+      "lines": [
+        {
+          "caption": "DISTANCIA A OBJETIVO:",
+          "core_bbox": [
+            29,
+            0,
+            482,
+            40
+          ]
+        },
+        {
+          "caption": "ELEVACIÓN OBJETIVO:",
+          "core_bbox": [
+            1,
+            47,
+            470,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "db50f7794b075d40",
+      "lines": [
+        {
+          "caption": "DISTANCE DE LA CIBLE:",
+          "core_bbox": [
+            30,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "ÉLÉVATION DE LA CIBLE:",
+          "core_bbox": [
+            2,
+            47,
+            468,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "8f9b62503c6666f7",
+      "lines": [
+        {
+          "caption": "DISTANZA BERSAGLIO:",
+          "core_bbox": [
+            34,
+            0,
+            454,
+            40
+          ]
+        },
+        {
+          "caption": "ELEVAZIONE BERSAGLIO:",
+          "core_bbox": [
+            5,
+            60,
+            474,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "jp",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "kr",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "language": "tw",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ]
+    }
+  ]
+}

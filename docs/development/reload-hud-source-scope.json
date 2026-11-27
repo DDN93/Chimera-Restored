@@ -1,0 +1,22 @@
+{
+  "src/chimera/main_menu_labels/atlas_data.inc": [
+    "f1b06cd00eea1b6a911bbde8cfc9106e5355087260c33c754e9abd2c5b409a3a",
+    "7266a2905074a367d3990a7b38a6651047a6dfbdc6aee0c25dbec8c0a955bfab"
+  ],
+  "src/chimera/main_menu_labels/atlas_data.json": [
+    "1d6118f61bc3978aac97de618354e47ffea41cd7c5cf442a91da18fbecad1e49",
+    "bf7267a05838defb0a81cdbdd5755f7eaff933521ca42dfe4d3a430d8adba23f"
+  ],
+  "src/chimera/main_menu_labels/tools/atlas_catalog.json": [
+    "6d5585e31c1ea9e743331893b1696ab216736bd90531521d042c7cb2c192ad05",
+    "d9b741de84845776341b52ce4835cb38dfe34587d1dedad5ad38efc84b21552e"
+  ],
+  "src/chimera/main_menu_labels/tools/atlas_vector_tool.cpp": [
+    "883b71504f6bdf63dd142bf06e63ae389cfa496aadda0f85a5645611a0f05964",
+    "27f2496561598b2df5a5f20915c5fb39cac0c6047807f9c6ab6851ab790c53b8"
+  ],
+  "src/chimera/main_menu_labels/tools/generate_atlas_assets.py": [
+    "722c86d1e3b3c5d9a4ea7f1f211924960ebac12c83286ac07d39dc420503b90d",
+    "647e0d4ecd4e5b3bac0f5d22593c768da5af1e297c4836bfe12b39ac1c812cc2"
+  ]
+}

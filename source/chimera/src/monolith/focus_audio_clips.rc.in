@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// The files must be raw little-endian 48 kHz interleaved stereo PCM16.
+CHIMERA_FOCUS_ENTER RCDATA "@FOCUS_AUDIO_enter_PCM@"
+CHIMERA_FOCUS_EXIT RCDATA "@FOCUS_AUDIO_exit_PCM@"

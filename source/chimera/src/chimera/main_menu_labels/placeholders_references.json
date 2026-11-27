@@ -1,0 +1,323 @@
+[
+  {
+    "label": 48,
+    "path": "ui\\mp_map_ui\\beaver_creek",
+    "fingerprint": 1301242055793642161,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Beaver",
+        "bounds": [
+          20,
+          36,
+          110,
+          53
+        ]
+      },
+      {
+        "caption": "Creek",
+        "bounds": [
+          26,
+          65,
+          103,
+          82
+        ]
+      }
+    ]
+  },
+  {
+    "label": 49,
+    "path": "ui\\mp_map_ui\\bloodgulch",
+    "fingerprint": 11435812901893886616,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Blood",
+        "bounds": [
+          28,
+          40,
+          100,
+          57
+        ]
+      },
+      {
+        "caption": "Gulch",
+        "bounds": [
+          27,
+          69,
+          100,
+          86
+        ]
+      }
+    ]
+  },
+  {
+    "label": 50,
+    "path": "ui\\mp_map_ui\\boardingaction",
+    "fingerprint": 16674502113189681563,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Boarding",
+        "bounds": [
+          8,
+          39,
+          122,
+          61
+        ]
+      },
+      {
+        "caption": "Action",
+        "bounds": [
+          23,
+          68,
+          106,
+          85
+        ]
+      }
+    ]
+  },
+  {
+    "label": 51,
+    "path": "ui\\mp_map_ui\\carousel",
+    "fingerprint": 4980019318495932882,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Carousel",
+        "bounds": [
+          8,
+          51,
+          121,
+          68
+        ]
+      }
+    ]
+  },
+  {
+    "label": 52,
+    "path": "ui\\mp_map_ui\\chillout",
+    "fingerprint": 14238285334023236396,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Chill",
+        "bounds": [
+          35,
+          37,
+          91,
+          54
+        ]
+      },
+      {
+        "caption": "Out!",
+        "bounds": [
+          37,
+          66,
+          89,
+          83
+        ]
+      }
+    ]
+  },
+  {
+    "label": 53,
+    "path": "ui\\mp_map_ui\\hangemhigh",
+    "fingerprint": 18291976400304257051,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Hang",
+        "bounds": [
+          32,
+          20,
+          96,
+          42
+        ]
+      },
+      {
+        "caption": "'em",
+        "bounds": [
+          42,
+          49,
+          86,
+          66
+        ]
+      },
+      {
+        "caption": "High",
+        "bounds": [
+          36,
+          78,
+          92,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "label": 54,
+    "path": "ui\\mp_map_ui\\prisoner",
+    "fingerprint": 5717888562436445742,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Prisoner",
+        "bounds": [
+          11,
+          55,
+          119,
+          72
+        ]
+      }
+    ]
+  },
+  {
+    "label": 55,
+    "path": "ui\\mp_map_ui\\ratrace",
+    "fingerprint": 13678499274608492127,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Rat Race",
+        "bounds": [
+          6,
+          53,
+          123,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "label": 56,
+    "path": "ui\\mp_map_ui\\ruinedpain",
+    "fingerprint": 5734437856016037715,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Ruined",
+        "bounds": [
+          20,
+          37,
+          106,
+          54
+        ]
+      },
+      {
+        "caption": "Pain",
+        "bounds": [
+          36,
+          66,
+          90,
+          83
+        ]
+      }
+    ]
+  },
+  {
+    "label": 57,
+    "path": "ui\\mp_map_ui\\sidewinder",
+    "fingerprint": 17219528384325970713,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Side",
+        "bounds": [
+          35,
+          37,
+          91,
+          54
+        ]
+      },
+      {
+        "caption": "Winder",
+        "bounds": [
+          18,
+          66,
+          109,
+          83
+        ]
+      }
+    ]
+  },
+  {
+    "label": 58,
+    "path": "ui\\mp_map_ui\\wizard",
+    "fingerprint": 824027680681652374,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Wizard",
+        "bounds": [
+          21,
+          53,
+          109,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "label": 59,
+    "path": "ui\\mp_map_ui\\bonus_level",
+    "fingerprint": 3056800029981686466,
+    "native_width": 128,
+    "native_height": 128,
+    "target_width": 512,
+    "target_height": 512,
+    "lines": [
+      {
+        "caption": "Bonus",
+        "bounds": [
+          24,
+          37,
+          103,
+          54
+        ]
+      },
+      {
+        "caption": "Level",
+        "bounds": [
+          30,
+          66,
+          96,
+          83
+        ]
+      }
+    ]
+  }
+]

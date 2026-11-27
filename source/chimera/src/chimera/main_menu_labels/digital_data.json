@@ -1,0 +1,274 @@
+{
+  "origin": "Own geometric14-segment vector alphabet, chamfered strokes and italic shear; no native bitmap or proprietary font pixels",
+  "assets": 8,
+  "payload_bytes": 154946,
+  "payload_sha256": "e051f84ed99bb9dab96ef11887edc951c201066e7842a46cd2299080a10552e5",
+  "include_sha256": "42c4d7a05e9fa1649c77976859a14179e680894e26ad54ba61fe0394550f55c8",
+  "scalar_catalog_sha256": "e0a0d7cd4bc0266781b24d72fd50b1e3bca2aae6abaa51e9b32ee8eb5954b986",
+  "frames": [
+    {
+      "language": "de",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "33661fcffaf92e23",
+      "lines": [
+        {
+          "caption": "DISTANZ ZUM ZIEL:",
+          "core_bbox": [
+            29,
+            0,
+            486,
+            40
+          ]
+        },
+        {
+          "caption": "LAGE DES ZIELS:",
+          "core_bbox": [
+            1,
+            60,
+            412,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "aa3bc47a0a4fb8a5cf4c87776f55de309b2902570cc164783a1ba847637b493a",
+      "own_compressed_sha256": "9380d7e8b1d45becccda71a8145dd1b07c423297da8dbbcceecb28f521a6ebe6",
+      "compressed_bytes": 17358
+    },
+    {
+      "language": "en",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "b4eaf2a93c57dabd218e79dc01a348cdfba951981fd551559bad816f65379d86",
+      "own_compressed_sha256": "97c5fd031b1f48eecb872958af51766862d65d8af861f1fd6ff721bcf0850e1a",
+      "compressed_bytes": 18986
+    },
+    {
+      "language": "es",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "16a3853557f3ac42",
+      "lines": [
+        {
+          "caption": "DISTANCIA A OBJETIVO:",
+          "core_bbox": [
+            29,
+            0,
+            482,
+            40
+          ]
+        },
+        {
+          "caption": "ELEVACIÓN OBJETIVO:",
+          "core_bbox": [
+            1,
+            47,
+            470,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "0ce7ffdf8d17d03ec80135dee1980f45e60297b937771bd34a1674ca8074a0b3",
+      "own_compressed_sha256": "cd8bb08027315f769e0cb9249f57323b2f775d63adfecef34daf0b9bc1bbea1d",
+      "compressed_bytes": 20239
+    },
+    {
+      "language": "fr",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "db50f7794b075d40",
+      "lines": [
+        {
+          "caption": "DISTANCE DE LA CIBLE:",
+          "core_bbox": [
+            30,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "ÉLÉVATION DE LA CIBLE:",
+          "core_bbox": [
+            2,
+            47,
+            468,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "32b94df6aa6e78b4c43693ec025d8734b9851836b7f4f4b23f34c388343ba79a",
+      "own_compressed_sha256": "f444f95e7ac88dcdfa02a3b0d5d9976a0083cfe9e9d3509e7fcc0aeeabc6a1a4",
+      "compressed_bytes": 21664
+    },
+    {
+      "language": "it",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "8f9b62503c6666f7",
+      "lines": [
+        {
+          "caption": "DISTANZA BERSAGLIO:",
+          "core_bbox": [
+            34,
+            0,
+            454,
+            40
+          ]
+        },
+        {
+          "caption": "ELEVAZIONE BERSAGLIO:",
+          "core_bbox": [
+            5,
+            60,
+            474,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "e3e7d67e4efd6c554c86ac7ced48618f6a0a68f5797ee0b0747ea55daa096fd5",
+      "own_compressed_sha256": "a7d6e5a75b4defd97b2a6639c99ed16b159c91f9162daa1210f8520f0b32be76",
+      "compressed_bytes": 19741
+    },
+    {
+      "language": "jp",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "b4eaf2a93c57dabd218e79dc01a348cdfba951981fd551559bad816f65379d86",
+      "own_compressed_sha256": "97c5fd031b1f48eecb872958af51766862d65d8af861f1fd6ff721bcf0850e1a",
+      "compressed_bytes": 18986
+    },
+    {
+      "language": "kr",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "b4eaf2a93c57dabd218e79dc01a348cdfba951981fd551559bad816f65379d86",
+      "own_compressed_sha256": "97c5fd031b1f48eecb872958af51766862d65d8af861f1fd6ff721bcf0850e1a",
+      "compressed_bytes": 18986
+    },
+    {
+      "language": "tw",
+      "label": 47,
+      "frame": 0,
+      "native_width": 512,
+      "native_height": 128,
+      "target_width": 1024,
+      "target_height": 256,
+      "reference": "cc318212beef7fd8",
+      "lines": [
+        {
+          "caption": "TARGET DISTANCE:",
+          "core_bbox": [
+            31,
+            0,
+            473,
+            40
+          ]
+        },
+        {
+          "caption": "TARGET ELEVATION:",
+          "core_bbox": [
+            2,
+            60,
+            474,
+            100
+          ]
+        }
+      ],
+      "own_rgba_sha256": "b4eaf2a93c57dabd218e79dc01a348cdfba951981fd551559bad816f65379d86",
+      "own_compressed_sha256": "97c5fd031b1f48eecb872958af51766862d65d8af861f1fd6ff721bcf0850e1a",
+      "compressed_bytes": 18986
+    }
+  ]
+}

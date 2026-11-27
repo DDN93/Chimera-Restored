@@ -1,0 +1,44 @@
+{
+  "python": "3.12.14",
+  "reportlab": "4.4.9",
+  "pypdf": "6.21.4",
+  "font_collection_index": 0,
+  "fonts": [
+    {
+      "filename": "segoeui.ttf",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e"
+    },
+    {
+      "filename": "segoeuib.ttf",
+      "sha256": "b169e636719880976a97e94e3b1cb3dbe5f4a38eabc037bf9f2a9165154c3ad2"
+    },
+    {
+      "filename": "YuGothR.ttc",
+      "sha256": "cd24b5617c1e26572b0a7fe7e558f7121ca42c36f7b50e8d9216ac222a1c0a93"
+    },
+    {
+      "filename": "YuGothB.ttc",
+      "sha256": "d923a57f781f06198167da4f58287be7ac64a954a47aff4295e078a42b4b68b2"
+    },
+    {
+      "filename": "malgun.ttf",
+      "sha256": "7a183cf1c6c56b9609fcc16eda8b5229fbc11758a21e669ec00343239b02192f"
+    },
+    {
+      "filename": "malgunbd.ttf",
+      "sha256": "e8cbc0b2afcc14fb45dfb6086d5102c0b23a96e7b6e708f3122acde1b86c9082"
+    },
+    {
+      "filename": "msjh.ttc",
+      "sha256": "1fd5fc7046e0eea753988ee06d1a5a731df68475614e2174fbba9b4800f392ac"
+    },
+    {
+      "filename": "msjhbd.ttc",
+      "sha256": "7d55cd4801102131d991630cea74534dcf73a9fabf4a33e54fe05dfb4f5aa790"
+    },
+    {
+      "filename": "consola.ttf",
+      "sha256": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "production_dll": {
+    "machine": "i386",
+    "format": "PE32",
+    "imports": [
+      "ADVAPI32.dll",
+      "bcrypt.dll",
+      "CRYPT32.dll",
+      "D3DCOMPILER_47.dll",
+      "GDI32.dll",
+      "IPHLPAPI.DLL",
+      "KERNEL32.dll",
+      "msvcrt.dll",
+      "Secur32.dll",
+      "USER32.dll",
+      "VERSION.dll",
+      "WINMM.DLL",
+      "WS2_32.dll"
+    ],
+    "api_sets_resolved_by_windows": [],
+    "sha256": "7c115aede49917028731a5938f64c1c30318ff7de37aa23bf93b7b29d4395f0b",
+    "bytes": 31390121
+  },
+  "fresh_source_build_pass": true,
+  "byte_identical_to_released_dll": true,
+  "old_build_directory_used": false,
+  "game_files_needed": false,
+  "package_installations": false,
+  "core_tests": {
+    "browser": 367,
+    "font_policy": 39,
+    "source_identity": 33,
+    "total": 439,
+    "pass": true
+  },
+  "toolchain": {
+    "gcc": "gcc.exe (Rev6, Built by MSYS2 project) 16.2.0",
+    "target": "i686-w64-mingw32",
+    "cmake": "cmake version 4.4.5",
+    "ninja": "1.13.2",
+    "python": "Python 3.14.10",
+    "bzip2": "mingw-w64-i686-bzip2 1.0.8-4",
+    "xz": "mingw-w64-i686-xz 5.8.4-1"
+  },
+  "gameplay_test_in_this_handoff": false
+}

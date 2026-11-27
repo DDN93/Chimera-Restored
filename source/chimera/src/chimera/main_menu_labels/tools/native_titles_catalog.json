@@ -1,0 +1,1534 @@
+{
+  "schema": 2,
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "jp",
+    "kr",
+    "tw"
+  ],
+  "label_count": 42,
+  "frames_per_language": 53,
+  "scope": "Native bitmap words only; no normal font tags, manual INI parameters, map bytes or clickable geometry. Main-six labels retain IDs0–5 and authored outputs.",
+  "labels": [
+    {
+      "id": 0,
+      "ui_ordinal": 48,
+      "path": "ui\\shell\\main_menu\\menu_load_campaign",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "KAMPAGNE",
+          "KAMPAGNE"
+        ],
+        "en": [
+          "CAMPAIGN",
+          "CAMPAIGN"
+        ],
+        "es": [
+          "CAMPAÑA",
+          "CAMPAÑA"
+        ],
+        "fr": [
+          "CAMPAGNE",
+          "CAMPAGNE"
+        ],
+        "it": [
+          "CAMPAGNA",
+          "CAMPAGNA"
+        ],
+        "jp": [
+          "CAMPAIGN",
+          "CAMPAIGN"
+        ],
+        "kr": [
+          "캠페인",
+          "캠페인"
+        ],
+        "tw": [
+          "載入戰役",
+          "載入戰役"
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "ui_ordinal": 75,
+      "path": "ui\\shell\\main_menu\\menu_multiplayer",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "MULTIPLAYER",
+          "MULTIPLAYER"
+        ],
+        "en": [
+          "MULTIPLAYER",
+          "MULTIPLAYER"
+        ],
+        "es": [
+          "MULTIJUGADOR",
+          "MULTIJUGADOR"
+        ],
+        "fr": [
+          "MULTIJOUEUR",
+          "MULTIJOUEUR"
+        ],
+        "it": [
+          "MULTIGIOCATORE",
+          "MULTIGIOCATORE"
+        ],
+        "jp": [
+          "MULTIPLAYER",
+          "MULTIPLAYER"
+        ],
+        "kr": [
+          "멀티 플레이",
+          "멀티 플레이"
+        ],
+        "tw": [
+          "多人連線遊戲",
+          "多人連線遊戲"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "ui_ordinal": 113,
+      "path": "ui\\shell\\main_menu\\menu_profile",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "PROFILE",
+          "PROFILE"
+        ],
+        "en": [
+          "PROFILES",
+          "PROFILES"
+        ],
+        "es": [
+          "PERFILES",
+          "PERFILES"
+        ],
+        "fr": [
+          "PROFILS",
+          "PROFILS"
+        ],
+        "it": [
+          "PROFILI",
+          "PROFILI"
+        ],
+        "jp": [
+          "PROFILES",
+          "PROFILES"
+        ],
+        "kr": [
+          "프로필",
+          "프로필"
+        ],
+        "tw": [
+          "玩家資料",
+          "玩家資料"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "ui_ordinal": 116,
+      "path": "ui\\shell\\main_menu\\menu_settings",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "EINSTELLUNGEN",
+          "EINSTELLUNGEN"
+        ],
+        "en": [
+          "SETTINGS",
+          "SETTINGS"
+        ],
+        "es": [
+          "CONFIGURACIÓN",
+          "CONFIGURACIÓN"
+        ],
+        "fr": [
+          "PARAMÈTRES",
+          "PARAMÈTRES"
+        ],
+        "it": [
+          "IMPOSTAZIONI",
+          "IMPOSTAZIONI"
+        ],
+        "jp": [
+          "SETTINGS",
+          "SETTINGS"
+        ],
+        "kr": [
+          "설정",
+          "설정"
+        ],
+        "tw": [
+          "設定",
+          "設定"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "ui_ordinal": 130,
+      "path": "ui\\shell\\main_menu\\menu_credits",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "MITARBEITER",
+          "MITARBEITER"
+        ],
+        "en": [
+          "CREDITS",
+          "CREDITS"
+        ],
+        "es": [
+          "CRÉDITOS",
+          "CRÉDITOS"
+        ],
+        "fr": [
+          "CRÉDITS",
+          "CRÉDITS"
+        ],
+        "it": [
+          "RICONOSCIMENTI",
+          "RICONOSCIMENTI"
+        ],
+        "jp": [
+          "CREDITS",
+          "CREDITS"
+        ],
+        "kr": [
+          "제작진",
+          "제작진"
+        ],
+        "tw": [
+          "製作群",
+          "製作群"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "ui_ordinal": 131,
+      "path": "ui\\shell\\main_menu\\menu_quit",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "BEENDEN",
+          "BEENDEN"
+        ],
+        "en": [
+          "QUIT",
+          "QUIT"
+        ],
+        "es": [
+          "SALIDO",
+          "SALIDO"
+        ],
+        "fr": [
+          "QUITTER",
+          "QUITTER"
+        ],
+        "it": [
+          "ESCI",
+          "ESCI"
+        ],
+        "jp": [
+          "QUIT",
+          "QUIT"
+        ],
+        "kr": [
+          "끝내기",
+          "끝내기"
+        ],
+        "tw": [
+          "離 開",
+          "離 開"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "ui_ordinal": 54,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\server_settings\\header_server_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SERVEREINSTELLUNGEN"
+        ],
+        "en": [
+          "SERVER SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DEL SERVIDOR"
+        ],
+        "fr": [
+          "CONFIGURATION SERVEUR"
+        ],
+        "it": [
+          "IMPOSTAZIONI SERVER"
+        ],
+        "jp": [
+          "SERVER SETUP"
+        ],
+        "kr": [
+          "서버 설정"
+        ],
+        "tw": [
+          "伺服器設定"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "ui_ordinal": 58,
+      "path": "ui\\shell\\main_menu\\difficulty_select\\header_choose_difficulty",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SCHWIERIGKEITSGRAD WÄHLEN"
+        ],
+        "en": [
+          "CHOOSE DIFFICULTY"
+        ],
+        "es": [
+          "ELEGIR DIFICULTAD"
+        ],
+        "fr": [
+          "CHOISIR UN NIVEAU DE DIFFICULTÉ"
+        ],
+        "it": [
+          "SCEGLI DIFFICOLTÀ"
+        ],
+        "jp": [
+          "CHOOSE DIFFICULTY"
+        ],
+        "kr": [
+          "난이도 선택"
+        ],
+        "tw": [
+          "選擇困難度"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "ui_ordinal": 59,
+      "path": "ui\\shell\\main_menu\\campaign_select\\item_continue",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "FORTSETZEN",
+          "FORTSETZEN"
+        ],
+        "en": [
+          "CONTINUE",
+          "CONTINUE"
+        ],
+        "es": [
+          "CONTINUAR",
+          "CONTINUAR"
+        ],
+        "fr": [
+          "CONTINUER",
+          "CONTINUER"
+        ],
+        "it": [
+          "CONTINUA",
+          "CONTINUA"
+        ],
+        "jp": [
+          "CONTINUE",
+          "CONTINUE"
+        ],
+        "kr": [
+          "계속하기",
+          "계속하기"
+        ],
+        "tw": [
+          "繼續",
+          "繼續"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "ui_ordinal": 60,
+      "path": "ui\\shell\\main_menu\\campaign_select\\item_new_campaign",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "NEUES SPIEL",
+          "NEUES SPIEL"
+        ],
+        "en": [
+          "NEW GAME",
+          "NEW GAME"
+        ],
+        "es": [
+          "NUEVA PARTIDA",
+          "NUEVA PARTIDA"
+        ],
+        "fr": [
+          "NOUVELLE PARTIE",
+          "NOUVELLE PARTIE"
+        ],
+        "it": [
+          "NUOVA PARTITA",
+          "NUOVA PARTITA"
+        ],
+        "jp": [
+          "NEW GAME",
+          "NEW GAME"
+        ],
+        "kr": [
+          "새 게임",
+          "새 게임"
+        ],
+        "tw": [
+          "開始新遊戲",
+          "開始新遊戲"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "ui_ordinal": 70,
+      "path": "ui\\shell\\main_menu\\solo_level_select\\header_load_level",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "LEVEL LADEN"
+        ],
+        "en": [
+          "LOAD LEVEL"
+        ],
+        "es": [
+          "CARGAR NIVEL"
+        ],
+        "fr": [
+          "CHARGER UN NIVEAU"
+        ],
+        "it": [
+          "CARICA LIVELLO"
+        ],
+        "jp": [
+          "LOAD LEVEL"
+        ],
+        "kr": [
+          "레벨 불러오기"
+        ],
+        "tw": [
+          "載入關卡"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "ui_ordinal": 71,
+      "path": "ui\\shell\\main_menu\\campaign_select\\item_load_game",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIEL LADEN",
+          "SPIEL LADEN"
+        ],
+        "en": [
+          "LOAD GAME",
+          "LOAD GAME"
+        ],
+        "es": [
+          "CARGAR PARTIDA",
+          "CARGAR PARTIDA"
+        ],
+        "fr": [
+          "CHARGER PARTIE",
+          "CHARGER PARTIE"
+        ],
+        "it": [
+          "CARICA PARTITA",
+          "CARICA PARTITA"
+        ],
+        "jp": [
+          "LOAD GAME",
+          "LOAD GAME"
+        ],
+        "kr": [
+          "게임 불러오기",
+          "게임 불러오기"
+        ],
+        "tw": [
+          "載入遊戲",
+          "載入遊戲"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "ui_ordinal": 73,
+      "path": "ui\\shell\\main_menu\\campaign_select\\header_load_game",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIEL LADEN"
+        ],
+        "en": [
+          "LOAD GAME"
+        ],
+        "es": [
+          "CARGAR PARTIDA"
+        ],
+        "fr": [
+          "CHARGER UNE PARTIE"
+        ],
+        "it": [
+          "CARICA PARTITA"
+        ],
+        "jp": [
+          "LOAD GAME"
+        ],
+        "kr": [
+          "게임 불러오기"
+        ],
+        "tw": [
+          "載入遊戲"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "ui_ordinal": 74,
+      "path": "ui\\shell\\main_menu\\campaign_select\\item_back",
+      "frame_count": 2,
+      "selected_second_frame": true,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "ZURÜCK",
+          "ZURÜCK"
+        ],
+        "en": [
+          "BACK",
+          "BACK"
+        ],
+        "es": [
+          "ATRÁS",
+          "ATRÁS"
+        ],
+        "fr": [
+          "RETOUR",
+          "RETOUR"
+        ],
+        "it": [
+          "INDIETRO",
+          "INDIETRO"
+        ],
+        "jp": [
+          "BACK",
+          "BACK"
+        ],
+        "kr": [
+          "뒤로",
+          "뒤로"
+        ],
+        "tw": [
+          "返回",
+          "返回"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "ui_ordinal": 76,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\header_multiplayer",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "MULTIPLAYER"
+        ],
+        "en": [
+          "MULTIPLAYER"
+        ],
+        "es": [
+          "MULTIJUGADOR"
+        ],
+        "fr": [
+          "MULTIJOUEUR"
+        ],
+        "it": [
+          "MULTIGIOCATORE"
+        ],
+        "jp": [
+          "MULTIPLAYER"
+        ],
+        "kr": [
+          "멀티 플레이"
+        ],
+        "tw": [
+          "多人連線遊戲"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "ui_ordinal": 79,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\join_game\\header_internet",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "INTERNET-LOBBY"
+        ],
+        "en": [
+          "INTERNET LOBBY"
+        ],
+        "es": [
+          "INTERNET LOBBY"
+        ],
+        "fr": [
+          "LOBBY INTERNET"
+        ],
+        "it": [
+          "LOBBY IN INTERNET"
+        ],
+        "jp": [
+          "INTERNET LOBBY"
+        ],
+        "kr": [
+          "인터넷 로비"
+        ],
+        "tw": [
+          "網際網路大廳"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "ui_ordinal": 80,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\join_game\\header_lan",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "LAN-LOBBY"
+        ],
+        "en": [
+          "LAN LOBBY"
+        ],
+        "es": [
+          "LAN LOBBY"
+        ],
+        "fr": [
+          "LOBBY LAN"
+        ],
+        "it": [
+          "LOBBY SU LAN"
+        ],
+        "jp": [
+          "LAN LOBBY"
+        ],
+        "kr": [
+          "LAN 로비"
+        ],
+        "tw": [
+          "區域網路大廳"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "ui_ordinal": 93,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\join_game\\filters\\header_filters",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "FILTER"
+        ],
+        "en": [
+          "FILTERS"
+        ],
+        "es": [
+          "FILTROS"
+        ],
+        "fr": [
+          "FILTRES"
+        ],
+        "it": [
+          "FILTRI"
+        ],
+        "jp": [
+          "FILTERS"
+        ],
+        "kr": [
+          "필터"
+        ],
+        "tw": [
+          "篩選"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "ui_ordinal": 94,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\direct_ip\\header_direct_ip",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "DIRECT IP"
+        ],
+        "en": [
+          "DIRECT IP"
+        ],
+        "es": [
+          "MULTIJUGADOR"
+        ],
+        "fr": [
+          "MULTIJOUEUR"
+        ],
+        "it": [
+          "MULTIGIOCATORE"
+        ],
+        "jp": [
+          "DIRECT IP"
+        ],
+        "kr": [
+          "멀티 플레이"
+        ],
+        "tw": [
+          "多人連線遊戲"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "ui_ordinal": 97,
+      "path": "ui\\shell\\main_menu\\gametype_select\\header_select_gametype",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIELTYP AUSWÄHLEN"
+        ],
+        "en": [
+          "SELECT GAMETYPE"
+        ],
+        "es": [
+          "SELECCIONAR TIPO DE PARTIDA"
+        ],
+        "fr": [
+          "SÉLECTIONNER UN TYPE DE PARTIE"
+        ],
+        "it": [
+          "SELEZIONA TIPO PARTITA"
+        ],
+        "jp": [
+          "SELECT GAMETYPE"
+        ],
+        "kr": [
+          "게임 종류 선택"
+        ],
+        "tw": [
+          "選擇遊戲類型"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "ui_ordinal": 99,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\mp_map_select\\header_select_map",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "KARTE AUSWÄHLEN"
+        ],
+        "en": [
+          "SELECT MAP"
+        ],
+        "es": [
+          "SELECCIONAR MAPA"
+        ],
+        "fr": [
+          "SÉLECTIONNER UNE CARTE"
+        ],
+        "it": [
+          "SELEZIONA MAPPA"
+        ],
+        "jp": [
+          "SELECT MAP"
+        ],
+        "kr": [
+          "지도 선택"
+        ],
+        "tw": [
+          "選擇地圖"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "ui_ordinal": 100,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\playlist_edit\\header_edit_multiplayer_gametype",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIELTYP BEARBEITEN"
+        ],
+        "en": [
+          "EDIT MULTIPLAYER GAMETYPE"
+        ],
+        "es": [
+          "EDIT. TIPO DE PARTIDA MULTIJUG."
+        ],
+        "fr": [
+          "MODIFIER TYPE PARTIE MULTIJOUEUR"
+        ],
+        "it": [
+          "MODIFICA TIPO PARTITA MULTIGIOC."
+        ],
+        "jp": [
+          "EDIT MULTIPLAYER GAMETYPE"
+        ],
+        "kr": [
+          "멀티 플레이 게임 편집"
+        ],
+        "tw": [
+          "編輯多人連線遊戲類型"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "ui_ordinal": 102,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\name_edit\\header_gametype_name",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIELTYPNAME"
+        ],
+        "en": [
+          "GAMETYPE NAME"
+        ],
+        "es": [
+          "NOMBRE DEL TIPO DE PARTIDA"
+        ],
+        "fr": [
+          "NOM DU TYPE DE PARTIE"
+        ],
+        "it": [
+          "NOME TIPO PARTITA"
+        ],
+        "jp": [
+          "GAMETYPE NAME"
+        ],
+        "kr": [
+          "게임 종류 이름"
+        ],
+        "tw": [
+          "遊戲類型名稱"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "ui_ordinal": 103,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\playlist_edit\\game_type_select\\header_rules",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SCHRITT 1: SPIEL AUSWÄHLEN"
+        ],
+        "en": [
+          "STEP 1: SELECT GAME"
+        ],
+        "es": [
+          "PASO 1: SELECCIONAR JUEGO"
+        ],
+        "fr": [
+          "ÉTAPE 1 : SÉLECTIONNER UNE PARTIE"
+        ],
+        "it": [
+          "PUNTO 1: SELEZIONA PARTITA"
+        ],
+        "jp": [
+          "STEP 1: SELECT GAME"
+        ],
+        "kr": [
+          "1단계: 게임 종류 선택"
+        ],
+        "tw": [
+          "步驟 1：選擇名稱"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "ui_ordinal": 105,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\playlist_edit\\header_set_options",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SCHRITT 2: SPIELREGELN"
+        ],
+        "en": [
+          "STEP 2: SET GAME RULES"
+        ],
+        "es": [
+          "PASO 2: ESTABL. REGLAS JUEGO"
+        ],
+        "fr": [
+          "ÉTAPE 2 : DÉFINIR RÈGLES DU JEU"
+        ],
+        "it": [
+          "PUNTO 2: IMPOSTA REGOLE GIOCO"
+        ],
+        "jp": [
+          "STEP 2: SET GAME RULES"
+        ],
+        "kr": [
+          "2단계: 게임 규칙 설정"
+        ],
+        "tw": [
+          "步驟 2：設定遊戲規則"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "ui_ordinal": 106,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\player_options_edit\\header_player_options",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIELEROPTIONEN"
+        ],
+        "en": [
+          "PLAYER OPTIONS"
+        ],
+        "es": [
+          "OPCIONES DE JUGADOR"
+        ],
+        "fr": [
+          "OPTIONS DES JOUEURS"
+        ],
+        "it": [
+          "OPZIONI GIOCATORI"
+        ],
+        "jp": [
+          "PLAYER OPTIONS"
+        ],
+        "kr": [
+          "플레이어 옵션"
+        ],
+        "tw": [
+          "玩家選項"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "ui_ordinal": 107,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\item_options_edit\\header_item_options",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "ELEMENTOPTIONEN"
+        ],
+        "en": [
+          "ITEM OPTIONS"
+        ],
+        "es": [
+          "OPCIONES DE OBJETOS"
+        ],
+        "fr": [
+          "OPTIONS DES OBJETS"
+        ],
+        "it": [
+          "OPZIONI OGGETTI"
+        ],
+        "jp": [
+          "ITEM OPTIONS"
+        ],
+        "kr": [
+          "아이템 옵션"
+        ],
+        "tw": [
+          "軍備選項"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "ui_ordinal": 108,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\vehicle_options_edit\\header_vehicle_options",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "FAHRZEUGOPTIONEN"
+        ],
+        "en": [
+          "VEHICLE OPTIONS"
+        ],
+        "es": [
+          "OPCIONES DEL VEHÍCULO"
+        ],
+        "fr": [
+          "OPTIONS DES VÉHICULES"
+        ],
+        "it": [
+          "OPZIONI VEICOLO"
+        ],
+        "jp": [
+          "VEHICLE OPTIONS"
+        ],
+        "kr": [
+          "차량 옵션"
+        ],
+        "tw": [
+          "載具選項"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "ui_ordinal": 109,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\indicator_options_edit\\header_indicator_options",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "INDIKATOROPTIONEN"
+        ],
+        "en": [
+          "INDICATOR OPTIONS"
+        ],
+        "es": [
+          "OPCIONES DEL INDICADOR"
+        ],
+        "fr": [
+          "OPTIONS DES INDICATEURS"
+        ],
+        "it": [
+          "OPZIONI INDICATORE"
+        ],
+        "jp": [
+          "INDICATOR OPTIONS"
+        ],
+        "kr": [
+          "표시 옵션"
+        ],
+        "tw": [
+          "指示器選項"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "ui_ordinal": 110,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\teamplay_options_edit\\header_teamplay_options",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "MANNSCHAFTSSPIELOPTIONEN"
+        ],
+        "en": [
+          "TEAMPLAY OPTIONS"
+        ],
+        "es": [
+          "OPCIONES DE JUEGO EN EQUIPO"
+        ],
+        "fr": [
+          "OPTIONS DU JEU EN ÉQUIPE"
+        ],
+        "it": [
+          "OPZIONI GIOCO DI SQUADRA"
+        ],
+        "jp": [
+          "TEAMPLAY OPTIONS"
+        ],
+        "kr": [
+          "팀 대전 옵션"
+        ],
+        "tw": [
+          "團隊遊戲選項"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "ui_ordinal": 111,
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\playlist_select\\header_select_gametype_to_edit",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "SPIELTYP BEARBEITEN"
+        ],
+        "en": [
+          "SELECT GAMETYPE TO EDIT"
+        ],
+        "es": [
+          "SELEC. TIPO PART. PARA EDIT."
+        ],
+        "fr": [
+          "SÉLECT. TYPE PARTIE À MODIFIER"
+        ],
+        "it": [
+          "SELEZIONA PARTITA DA MODIFICARE"
+        ],
+        "jp": [
+          "SELECT GAMETYPE TO EDIT"
+        ],
+        "kr": [
+          "편집할 게임 선택"
+        ],
+        "tw": [
+          "選擇遊戲類型並編輯"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "ui_ordinal": 115,
+      "path": "ui\\shell\\main_menu\\player_profiles_select\\header_select_profile",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "PROFIL AUSWÄHLEN"
+        ],
+        "en": [
+          "SELECT PROFILE"
+        ],
+        "es": [
+          "SELECCIONAR PERFIL"
+        ],
+        "fr": [
+          "SÉLECTIONNER UN PROFIL"
+        ],
+        "it": [
+          "SELEZIONA PROFILO"
+        ],
+        "jp": [
+          "SELECT PROFILE"
+        ],
+        "kr": [
+          "프로필 선택"
+        ],
+        "tw": [
+          "選擇玩家資料"
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "ui_ordinal": 117,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\header_edit_profile_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "PROFILEINSTELLUNGEN"
+        ],
+        "en": [
+          "EDIT PROFILE SETTINGS"
+        ],
+        "es": [
+          "EDITAR OPCIONES DEL PERFIL"
+        ],
+        "fr": [
+          "MODIFIER PARAMÈTRES DU PROFIL"
+        ],
+        "it": [
+          "MODIFICA IMPOSTAZIONI PROFILO"
+        ],
+        "jp": [
+          "EDIT PROFILE SETTINGS"
+        ],
+        "kr": [
+          "프로필 설정 편집"
+        ],
+        "tw": [
+          "編輯玩家資料設定"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "ui_ordinal": 119,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\name_edit\\header_profile_name",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "PROFILNAME"
+        ],
+        "en": [
+          "PROFILE NAME"
+        ],
+        "es": [
+          "NOMBRE DEL PERFIL"
+        ],
+        "fr": [
+          "NOM DU PROFIL"
+        ],
+        "it": [
+          "NOME PROFILO"
+        ],
+        "jp": [
+          "PROFILE NAME"
+        ],
+        "kr": [
+          "프로필 이름"
+        ],
+        "tw": [
+          "設定檔名稱"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "ui_ordinal": 120,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\controls_setup\\header_profile_controls_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "EINSTELLUNG DER SPIELSTEUERUNG"
+        ],
+        "en": [
+          "CONTROLS SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DE LOS CONTROLES"
+        ],
+        "fr": [
+          "CONFIG.  COMMANDES"
+        ],
+        "it": [
+          "IMPOSTAZIONI CONTROLLI"
+        ],
+        "jp": [
+          "CONTROLS SETUP"
+        ],
+        "kr": [
+          "제어 장치 설정"
+        ],
+        "tw": [
+          "控制設定"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "ui_ordinal": 122,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\controller_edit\\header_profile_controller_setting",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "CONTROLLER-EINRICHTUNG"
+        ],
+        "en": [
+          "CONTROLLER SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DEL CONTROLADOR"
+        ],
+        "fr": [
+          "CONFIGURATION DE LA MANETTE"
+        ],
+        "it": [
+          "IMPOSTAZIONI CONTROLLER"
+        ],
+        "jp": [
+          "CONTROLLER SETUP"
+        ],
+        "kr": [
+          "게임 패드 설정"
+        ],
+        "tw": [
+          "控制器設定"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "ui_ordinal": 124,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\mouse_settings\\header_profile_mouse_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "MAUSEINSTELLUNGEN"
+        ],
+        "en": [
+          "MOUSE SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DEL RATÓN"
+        ],
+        "fr": [
+          "CONFIG. SOURIS"
+        ],
+        "it": [
+          "IMPOSTAZIONI MOUSE"
+        ],
+        "jp": [
+          "MOUSE SETUP"
+        ],
+        "kr": [
+          "마우스 설정"
+        ],
+        "tw": [
+          "滑鼠設定"
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "ui_ordinal": 125,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\audio_settings\\header_profile_audio_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "AUDIOEINSTELLUNGEN"
+        ],
+        "en": [
+          "AUDIO SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DEL SONIDO"
+        ],
+        "fr": [
+          "CONFIG. AUDIO"
+        ],
+        "it": [
+          "IMPOSTAZIONI AUDIO"
+        ],
+        "jp": [
+          "AUDIO SETUP"
+        ],
+        "kr": [
+          "오디오 설정"
+        ],
+        "tw": [
+          "音效設定"
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "ui_ordinal": 126,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\video_settings\\header_profile_video_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "VIDEOEINSTELLUNGEN"
+        ],
+        "en": [
+          "VIDEO SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DE VÍDEO"
+        ],
+        "fr": [
+          "CONFIG. VIDEO"
+        ],
+        "it": [
+          "IMPOSTAZIONI VIDEO"
+        ],
+        "jp": [
+          "VIDEO SETUP"
+        ],
+        "kr": [
+          "비디오 설정"
+        ],
+        "tw": [
+          "視訊"
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "ui_ordinal": 127,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\network_setup\\header_profile_network_settings",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "NETZWERKEINSTELLUNGEN"
+        ],
+        "en": [
+          "NETWORK SETUP"
+        ],
+        "es": [
+          "CONFIGURACIÓN DE RED"
+        ],
+        "fr": [
+          "CONFIG. RÉSEAU"
+        ],
+        "it": [
+          "IMPOSTAZIONI DI RETE"
+        ],
+        "jp": [
+          "NETWORK SETUP"
+        ],
+        "kr": [
+          "네트워크 설정"
+        ],
+        "tw": [
+          "網路設定"
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "ui_ordinal": 129,
+      "path": "ui\\shell\\main_menu\\settings_select\\player_setup\\player_profile_edit\\color_edit\\header_profile_color",
+      "frame_count": 1,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "MULTIPLAYER-FARBE"
+        ],
+        "en": [
+          "MULTIPLAYER COLOR"
+        ],
+        "es": [
+          "COLOR DE MULTIJUGADOR"
+        ],
+        "fr": [
+          "COULEUR MULTIJOUEUR"
+        ],
+        "it": [
+          "COLORE MULTIGIOCATORE"
+        ],
+        "jp": [
+          "MULTIPLAYER COLOR"
+        ],
+        "kr": [
+          "멀티 플레이 색상"
+        ],
+        "tw": [
+          "多人連線遊戲顏色"
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "ui_ordinal": 132,
+      "path": "ui\\shell\\main_menu\\multiplayer_type_select\\connected\\pregame\\header_enlisted_players",
+      "frame_count": 2,
+      "selected_second_frame": false,
+      "target_scale": 4,
+      "captions": {
+        "de": [
+          "TEAMS AUSWÄHLEN",
+          "SPIELER AUFLISTEN"
+        ],
+        "en": [
+          "SELECT TEAMS",
+          "ENLISTED PLAYERS"
+        ],
+        "es": [
+          "SELECCIONAR EQUIPOS",
+          "RECLUTAR JUGADORES"
+        ],
+        "fr": [
+          "SÉLECTIONNER LES ÉQUIPES",
+          "JOUEURS INSCRITS"
+        ],
+        "it": [
+          "SELEZIONA SQUADRE",
+          "GIOCATORI INGAGGIATI"
+        ],
+        "jp": [
+          "SELECT TEAMS",
+          "ENLISTED PLAYERS"
+        ],
+        "kr": [
+          "팀 선택",
+          "참가한 플레이어"
+        ],
+        "tw": [
+          "選擇團隊",
+          "參加的玩家"
+        ]
+      }
+    }
+  ]
+}

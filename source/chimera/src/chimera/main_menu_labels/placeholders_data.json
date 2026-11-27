@@ -1,0 +1,91 @@
+{
+  "origin": "Own Arimo Bold vector words on constant black; twelve identical original references across eight languages",
+  "payload_bytes": 72245,
+  "frames": [
+    {
+      "label": 48,
+      "path": "ui\\mp_map_ui\\beaver_creek",
+      "sha256": "555f31f1c77f13db351e9d795ab93ab8115817fc96556c5d0440a3b6a8c6db25",
+      "compressed_bytes": 8257
+    },
+    {
+      "label": 49,
+      "path": "ui\\mp_map_ui\\bloodgulch",
+      "sha256": "9e885c487547c44bcdc3466c720d6a69c0ef7f8780a6da3bba0ab02a50e53240",
+      "compressed_bytes": 6196
+    },
+    {
+      "label": 50,
+      "path": "ui\\mp_map_ui\\boardingaction",
+      "sha256": "631ef2d05d5aafea32cb4cce4f3538ad19c345f344d2a6c31f5a2f46c734bf27",
+      "compressed_bytes": 8495
+    },
+    {
+      "label": 51,
+      "path": "ui\\mp_map_ui\\carousel",
+      "sha256": "250f111a7c6acd1e9fc75452c66e78e6646bde03e930c2ed37f3a6bffe05d3c7",
+      "compressed_bytes": 5444
+    },
+    {
+      "label": 52,
+      "path": "ui\\mp_map_ui\\chillout",
+      "sha256": "e2aac8ac2ba0eb95a8f1e3795c9cfbe509ac116b7d14120e2971db87b0a798ca",
+      "compressed_bytes": 4399
+    },
+    {
+      "label": 53,
+      "path": "ui\\mp_map_ui\\hangemhigh",
+      "sha256": "485bb4c59d260a6d180de6eb5cc99166170d3a6b83a128b6edfcf4c69c723236",
+      "compressed_bytes": 6452
+    },
+    {
+      "label": 54,
+      "path": "ui\\mp_map_ui\\prisoner",
+      "sha256": "9dcf3370d8e7d6b26f05bd81274619dccbce3866948d3f5ff31bf9f1423010f1",
+      "compressed_bytes": 4337
+    },
+    {
+      "label": 55,
+      "path": "ui\\mp_map_ui\\ratrace",
+      "sha256": "59180bde9f6d7d87f6636a240ea36240dd2649e321416cb28dbf549a7ceba098",
+      "compressed_bytes": 5330
+    },
+    {
+      "label": 56,
+      "path": "ui\\mp_map_ui\\ruinedpain",
+      "sha256": "522635342dff1c936b458b37d6ed9b4e61854ec78025a35290807bf43d8b1765",
+      "compressed_bytes": 5208
+    },
+    {
+      "label": 57,
+      "path": "ui\\mp_map_ui\\sidewinder",
+      "sha256": "21ef9aace5517d0071050a80b0f9a46338160324ead57da5d9fcd9c6cda0b638",
+      "compressed_bytes": 7223
+    },
+    {
+      "label": 58,
+      "path": "ui\\mp_map_ui\\wizard",
+      "sha256": "32659a26d0b6cf0f5e6075b801cace87eac522f661f4564b9a45ef50db783161",
+      "compressed_bytes": 4534
+    },
+    {
+      "label": 59,
+      "path": "ui\\mp_map_ui\\bonus_level",
+      "sha256": "ddfe31de473acebba399b6a5ac96166168615350ebd94faedcae83dfbeb7d282",
+      "compressed_bytes": 6370
+    }
+  ],
+  "include_sha256": "d8d245a65f22c72f7cdf0879f4c661ad1e6e1f9dbd8fc13cbec92901e5f44e11",
+  "reference_metadata_sha256": "2e0a57518130b6a8a07e77482109d38ddc78b4c514503aa5396ad8e8ec7ddeae",
+  "font_sha256": "e43898b143ec826ac8cb4034816458a7047fbe0836558de2a1f8c6223ae3e0ca",
+  "language_aliases": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "jp",
+    "kr",
+    "tw"
+  ]
+}

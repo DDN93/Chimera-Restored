@@ -1,0 +1,501 @@
+{
+  "description": "Build inputs kept outside the public source tree. No input bytes are embedded here.",
+  "files": [
+    {
+      "path": "build-assets/focus/enter.pcm",
+      "sha256": "479a0e1e474aebe7c362c791d57adc878d1ae439cadee006b9ca3802d228aafb"
+    },
+    {
+      "path": "build-assets/focus/exit.pcm",
+      "sha256": "a56b12466806f8621eb6edca4523b0a43773cb25dd1ff3f98ca581956ae92d29"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/fx/EffectCollection_ps_2_0.bin",
+      "sha256": "caa4b80d8a39e91041a48c420de261921c4f377dfb59e06857fa239382d75b27"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/fx/fx.bin",
+      "sha256": "696ef1b937c9671a189d7c74a722d20f1cad7af8555c2e024750ac2c6d55d90c"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/black.cso",
+      "sha256": "5084dc1c28938340513a4ec07d330e0f5bded6e7259706fef430371f53357ed3"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/decal_add.cso",
+      "sha256": "e250b7e6f2a192543f40e530b4e75ba6df99074c780b41b84eddf231d8427e03"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/decal_alpha_blend.cso",
+      "sha256": "c983bf66217b385be9aa33929ed5a619d2e01d73a4d608d3bb0e736aa8eef96e"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/decal_alpha_madd.cso",
+      "sha256": "1b52187caab5d7ce8f7a69411ad1c4397ef173350dd90662fd24085bcd378a8f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/decal_multiply.cso",
+      "sha256": "d5b45163d05676fe8d7166ee68d8dc060079672687f6a68650134e0325babbb7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/decal_multiply2x.cso",
+      "sha256": "1bb9b07cd11b285c5cc6df486dbdb41debb5076ce9e2c16ccdfd4a5e59852bad"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/diffuse.cso",
+      "sha256": "b042eeb135c76c5ab63c90ba16c840aa65b5226bc7a6ff881f29f20306a61f92"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_nlin_tint_add_z.cso",
+      "sha256": "f4e010f05a0b3ab3169f1585b16f2d706cc3671af89480a235a7db72d463ae57"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_nlin_tint_alpha_blend_z.cso",
+      "sha256": "f1637774e6fab1dc2a064ff4f29f9141857dcfd4275bf379482dea054ed5a915"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_nlin_tint_double_mul_z.cso",
+      "sha256": "6ca4df094d5eb9efc6a985a9be5473cd40b17bab4b8afd30aa52b8228aa6c969"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_nlin_tint_mul_add_z.cso",
+      "sha256": "e696d3e1ff636f6e3586a836f37c0394a34d6aaf254961c9a93b14357e3272d8"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_nlin_tint_mul_z.cso",
+      "sha256": "e309692ba176f8bf62a9c04644b4f7ef2752dee4bf37f53632a2554586fc4f86"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_nlin_tint_z.cso",
+      "sha256": "ee7674233b9569d9e41dd4870da412799f2b81d31e18bcbc21ac0a5964ab8002"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_normal_tint_add_z.cso",
+      "sha256": "a6daf04e6ce340080800070b903d978b1c8f60a1d4d04ac467e5645b5ce3b4ed"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_normal_tint_alpha_blend_z.cso",
+      "sha256": "01536a8c2579b48f471376bcf6e7ca1fde0c0411d307ba2f5301495231d6fb8e"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_normal_tint_double_mul_z.cso",
+      "sha256": "440926af9a76d19115cbfb3cf39ec16aaecd7fcd6724b531545626464f1fbe0f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_normal_tint_mul_add_z.cso",
+      "sha256": "8d6d310518b54663dbfd982bf6bac6609ce74b75c43fe80fe4c32af91eb43972"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_normal_tint_mul_z.cso",
+      "sha256": "f5ba2f7388adce022435dd28226f6ea895bfc387061bf6c0cceb3c546414bfae"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/eff_normal_tint_z.cso",
+      "sha256": "69b1a19078057bf99346cf28b468c29078639df6e164dd4b00b650d85d347676"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/fog.cso",
+      "sha256": "5a6a9f16a39b39bec7b9da85641219b374cc58484e4f88d821c59f50cb1b1345"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/fog_akill.cso",
+      "sha256": "2bda6da8333840cc5cc29707f729c11cf86a509557ede09905258aa0ec41d0a5"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/fog_screen.cso",
+      "sha256": "8bb8e2ebec07ae49d024dbfe5bed908d2905588565a1af5c8f995a7ca141edc7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_00",
+      "sha256": "668e3851b646bacaeb01f04f83118bc6daa7d2216e0f0c3e1125dbe78386f145"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_01",
+      "sha256": "8756348715a9b60eab0d6f66b1d9962c7b60d455473c62f42c50c840c03c8e07"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_02",
+      "sha256": "0989e53258a62b2679ae83a20da8a7091e8ba2cc57ded82fa83080d5d8579976"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_03",
+      "sha256": "954dc84a161c03ffda36badadbce92520de0d8a7b9f7b50e3c43ede8f3569a0a"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_04",
+      "sha256": "1e7060c0db3b05bcf2751c4aaadeffea0a1bef4faf4cb84a449a6c1974e6252e"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_05",
+      "sha256": "3ae55e47768b497559dc79a57969d514eb083673a3ecdf0e5663ad339ffa50a6"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_06",
+      "sha256": "4a59344332756c3fbb79daa899b79909e3a636846ef5a5fe8558426b9a62062f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_07",
+      "sha256": "14ce3121d1cd37a80e8be8711cc280f65f630e3e995deb94253bad615abcf02d"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_08",
+      "sha256": "1f563638854b8304b71795aa2877fb6f813d9bef8c9ab912f68ff03ed7b0f87b"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_09",
+      "sha256": "5476b0d1efe7c23ea0a783e2f36546be35a752f61a9cdba82732bc656324ea2c"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0a",
+      "sha256": "261c5da35fc8f7bb6778fb412391361f44c7f4cfe35ff2b06459ee90741e1bbf"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0b",
+      "sha256": "bf892180cd02eea97c4c105646b3c9db9d959edb8cd6c0f3a95bc2d911cba4b0"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0c",
+      "sha256": "a4ba936aad80a45637efd959b790ffe0c75fb39629dc7088c10d2db54878b85f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0d",
+      "sha256": "5500b202ad5f01a44baf7cfa53ae99b4c00f6a2ef56aef188e16bd3031f8c3a5"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0e",
+      "sha256": "e7d0236fdf5c8c7a1a1dc638f80e21724f6bd28e10e618463adc3fd39b198b2a"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0f",
+      "sha256": "b8c34aee7612adb9bb84d40e26415b431173c625cf4a5d8b3e12a0a0e02d3fe0"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_10",
+      "sha256": "d4c641ec0fa5dd8d6ec569e054f0cd6a86dfe6cc96ddc69f9009e5795fa1006d"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_11",
+      "sha256": "d9ddc91f7d180304e59af4587b99b26f8c1d05a0142d9c4a2a857b39d4489659"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_12",
+      "sha256": "0a107144567705f195ae388d4480e869229f91f21c720fadb9786f56e8f38bf9"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_13",
+      "sha256": "e644e8961cf59b3d5c12b16d640c2048a97c5c872e8329ef31bddeb3903a58ce"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_14",
+      "sha256": "9d87e8c8f695175bdc2511e079eaf1b17b6842b3a6037a9fc6248ce85fb74a5e"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_15",
+      "sha256": "4ab8359f21a5dd1e87a0919c2106f48dd909231af9b4c47f2b24aeeb51e1d143"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_16",
+      "sha256": "ac14c4795e0cd8d8165916f282e737bb220e16bc69b4bec298466161bd6fb163"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_17",
+      "sha256": "8599cce12ebdd270ffab8b83f39b3b43660a79bfce9c04adac609ef14b763448"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_18",
+      "sha256": "8599cce12ebdd270ffab8b83f39b3b43660a79bfce9c04adac609ef14b763448"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_19",
+      "sha256": "44d7bcbcbdb79bc784b7cbd9dfdf608c5f2efb5637aa65673fe1aa537104e1d9"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1a",
+      "sha256": "603f4f70768b148348e4fdffcbd0d41518990f949dad1d9cbd4bd3bce53ac8f9"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1b",
+      "sha256": "76f1c3cdfaf2d89341cdcb90198250298211b843c611bc342dec3223e382f835"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1c",
+      "sha256": "e91d26f406624d1e688388a9b0c78d4e3f81250a39c1c638cfb6b1aa036e9e4c"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1d",
+      "sha256": "7bbd285fb3383456d7c3abac1ddfa65a85f77f03b8ca58850b8f6e42143b8398"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1e",
+      "sha256": "9ade64d3c0789d1d3e0d3da0867f9072920512c85dd12021d267422d24152f0a"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1f",
+      "sha256": "95e1e64e68c8a3fd79cacfb296a7bb838a8ef5dd16d5d4778e494afc38a3d6d7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_20",
+      "sha256": "54e60206b640775744c5105b2673c4a3dae5dec57af96582db882f54d4c7ff9e"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_21",
+      "sha256": "d20c06f63e1442de98a6743d137543593095d227851bf0568a26425ba52d7040"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_22",
+      "sha256": "0786336e9953de1b6eee8d542eecfaec8f979628afb2754bf0946415ff496726"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_23",
+      "sha256": "e7a5b9049d901e5170dee587ff94323867abed79b2e72f4ba49b13b2c5586b0d"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_24",
+      "sha256": "7e582985f42ff5eb4d897f0b8f4403395b3f942f5c226d09717fce4d6a083497"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_25",
+      "sha256": "6ecded894cdd59e9d0d6349f3c87368f7e20a3d67f36494c97235acd7da40517"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_26",
+      "sha256": "e72e4c9880fc50d7974f0e9f1df9ad95df2f0d7856066f34f8b2affb94826c5c"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_27",
+      "sha256": "60c1ebdeff6f6575b45979ff3b924c9881d36444b9cc7ac2405eae5a13db10d0"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_28",
+      "sha256": "d46f436da0d8113ffb8557cb56e9cb38e0267f3d38ab7222f8687f39cc0ad008"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_29",
+      "sha256": "4dcdc86e7b6d456044b4aff70ad39bfdbc952363c8ed5788f68c510b3f82f296"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2a",
+      "sha256": "95e1e64e68c8a3fd79cacfb296a7bb838a8ef5dd16d5d4778e494afc38a3d6d7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2b",
+      "sha256": "efa5cf347feb21d37a2558c0e526546c625a6891346a20e58b57d86eb66d9525"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2c",
+      "sha256": "91acbef31ca4324f5c8de3c36c7892fce7b098726836002985a50267f72a06ff"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2d",
+      "sha256": "953d28ffd2e0c872c5b4cdb7727d749c207d1d266892250cb08066dcfd906ffc"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2e",
+      "sha256": "f9901a9f1cebba789beefa7ef0866139c70373b326fda1fcc22a1e5257e6a681"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2f",
+      "sha256": "10065282424c66f5c517533fcd68e657c4741e2876cd45d42212ba5169b9cfea"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_30",
+      "sha256": "c7f0ac819799f4e870ce0fde25579e79b272001e9551a6b16bc9de71b950a6fd"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_31",
+      "sha256": "8599cce12ebdd270ffab8b83f39b3b43660a79bfce9c04adac609ef14b763448"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_32",
+      "sha256": "0bdea37d1ac8426c2a42ca32b7979d70400573836c65a58004ba8f67f2cb99d0"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_33",
+      "sha256": "6a1b9cab7572a1d098cd11daec982610ed847cee166ca8204e817a9e4084d721"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_34",
+      "sha256": "472dc2b00c40b518573e74d997d8bb456d305071bfbcf098dbce8261bdc9e9a2"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_35",
+      "sha256": "6c293807271153486bb33518ad60374e3d2f20b70ac813d6e2bc50ee26089ec7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_36",
+      "sha256": "2b9cb74e407478f5bfb1c2a99d9b117ecf9f0d585c0ed5d649ab680a3d9144d1"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_37",
+      "sha256": "22a428718708aad10e1515db56b8c3e52a01bcd1e270504deb337c7747d5940c"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_38",
+      "sha256": "0623c139b153480350fc6ec580bdfffcd7912a8e8fa0bf1e5461411395a39450"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_39",
+      "sha256": "62309068982278b94efa472bd8b4ed64ec806260656d35fccbdbefea64993ac7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3a",
+      "sha256": "607272b8162eac9a76d8ad812e7105a659b2e8c7f856a45db58a9ffb84063afd"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3b",
+      "sha256": "16a7f17fb5266b0c3498042e5a5c6f778874de258cd83560fded5179fcb5470b"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3c",
+      "sha256": "4e5f0b499106c0afee98d8f4ef7d1475aaa993efe7a5a5e4fe9e4927abee54bd"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3d",
+      "sha256": "a7c8b2387dd830102c431d34f43cce75672904fe2a9d0d6b4dfe4014c90d8628"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3e",
+      "sha256": "2ce2e2c9c3a9d3176db9eb4761f923ab4d8a5b187b5b609511eede3a452dbab2"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3f",
+      "sha256": "e581ee4b5c61a24e20358e988ddbd5aa39924adcb084efd7ed721a55d2650219"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_40",
+      "sha256": "70b319d89289174955e1cf793fd99fbb73210aff915640e4bb9033ab4a4ec630"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_41",
+      "sha256": "84b24a5c2e6b98f9a3da724a423b846a6855b84f7e3643aa9b697080c1d76e19"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/generic_blobs/shader_42",
+      "sha256": "62d152f638cbf797ea4d853494538e41e9e5ec1fcf46934e9e5dab46484e28db"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/hud_meters.cso",
+      "sha256": "c2e486faf7558ad2e2ffe1830c4348f4c0d57805e7d8a341540aeb741c770539"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/modulate.cso",
+      "sha256": "54611d888f2aed142b19c984c2f7b9565943f53485aff6d7dabb5b31c49ba212"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/occlusion_test.cso",
+      "sha256": "57aa5d620330a1b42100646ebc0ac3fd7eba0d88e00ad1b0cc2c524e62fe385d"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/texture.cso",
+      "sha256": "6e9cff4a6db09e73517b977292280fa1105b59f105234ccfd60df0e0116c1cd6"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/transparent_chicago.cso",
+      "sha256": "e000baf96ca38aa636d3e51d9ebc44c0619164b254882f19da1df9da43d37d8f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/transparent_chicago_cube.cso",
+      "sha256": "748a794f9e9339cb07a92f58a9e1f28fe71a2ec64401b0afffa7758eac4a2822"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/transparent_glass_tint.cso",
+      "sha256": "e905ff21ee97fd4490c8b796e0f65c144486468d90e94502c73f6dbd40d9f351"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/white.cso",
+      "sha256": "ba72e0f992f91e8c439ff4edfcc2ae9bb097040a7e28d0b77a3ad5331ef7b286"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/pixel/white_1_1.cso",
+      "sha256": "7f370d2b39806c4b964fe442b7326df43dbd179ab4cf7381fdba42de16f18fac"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic.cso",
+      "sha256": "9119889905a268801e67ca1db4b552f2b1c0bcdde0e90ecfb5df582c010008c7"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_lit_m.cso",
+      "sha256": "6a36592c6d0f34a72c125f1d462d02630bd6242264957bf2e7965cfeb54df3c6"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_m.cso",
+      "sha256": "5d9d49a8d4603a7f6bbd2b2381bd24d8caa8290153f69daacc79c34b3e0bab4f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_object_centered.cso",
+      "sha256": "cd2d5fc4632db2c402d34f106de65106bd395c1333abfb5ba3ea966ee75cdf5f"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_object_centered_m.cso",
+      "sha256": "04956e762483478e380d6799a54279b1512e34897aa920535852b846d0adce95"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_reflection.cso",
+      "sha256": "933334e063f44a89f0161a9f1070b9fb3bdd786681e0e6f83dfe9b9c808bc5ce"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_reflection_m.cso",
+      "sha256": "e2435423e661807dcee1437302d167545ce3c75477299e0b9a88adc9611cf570"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_screenspace.cso",
+      "sha256": "1b62472a07364dad158f682227f16cd46bbf67644f7d980d623894761d889036"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_screenspace_m.cso",
+      "sha256": "c4e8c18089f6c554083d4b2e0993763ff1f2630c81058531eb45893d9eb6f675"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_viewer_centered.cso",
+      "sha256": "c51c1bca6219d499fb1a6867818a06a0c596654577e21d5eb9f590e7df053300"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/transparent_generic_viewer_centered_m.cso",
+      "sha256": "8da04b82ebf76e8a1ce78ebe18a1b184279e69b445d35259528171dbc4188be6"
+    },
+    {
+      "path": "source/chimera/src/chimera/halo_data/shaders/vertex/vsh.bin",
+      "sha256": "92cb2b641c2f51651ea571eb28b847962a9d7a2d9dfdf4b7e9555bc98f4eff22"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/dialog.rc",
+      "sha256": "a315df4fcc597cc826d861cd10bc99acdb8cae53df5957639d9caf4ae57d9e31"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/guidelines.rc",
+      "sha256": "d98c400c1263784105488e44fb4c8eefcab11ae2f8277caa9a492891b2c33b3c"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/halo.ico",
+      "sha256": "780036cb84fcb1706e3de49f39c0c10a90f1b671a9bd387587b7442c871448ca"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/icon.rc",
+      "sha256": "36ff324ab574aaab9a56ce1974d21449ba6271f10669badb9cf1f7caf1de8437"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/splash.bmp",
+      "sha256": "29bc33cbda2a7442aef7e6634233ee8eaf535cb773e49bebe0afaada8f597bee"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/splash.rc",
+      "sha256": "12b35dc3c8db6c799274d71a39d6043760fbefe62d5c525a194b47e79b92915f"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/strings.rc",
+      "sha256": "db183f0c702b05a63e8e83b3273d99e1f48d8146846af7978441d686ae74be57"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/stringtable.rc",
+      "sha256": "217ea8e20e158333da3fe234a77abc8cd85486ddb92eabffe4403039abeda360"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/unknown.rc",
+      "sha256": "04ae1fe4286ae98450143bcda9d99ccfcd42c8f94a1a81d350375d9b2ef51e85"
+    },
+    {
+      "path": "source/chimera/src/monolith/strings/version.rc",
+      "sha256": "3836ec51b142f0068348d2d02d449af2655d3db82257adc9d35890be5f0bc583"
+    }
+  ]
+}

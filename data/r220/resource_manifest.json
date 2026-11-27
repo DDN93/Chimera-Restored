@@ -1,0 +1,98 @@
+[
+  {
+    "language": "de",
+    "file": "loc.map",
+    "bytes": 562764,
+    "sha256": "936f78013014a26c2fd23c87ea1099c1465a9482b8f7ce7e75eb27e70659dae3"
+  },
+  {
+    "language": "de",
+    "file": "bitmaps.map",
+    "bytes": 360584463,
+    "sha256": "d9e40e1baaa6019dc0ecddd55eed5d5005a3d5cf85ae49e97eb610edfd40f0aa"
+  },
+  {
+    "language": "en",
+    "file": "loc.map",
+    "bytes": 512492,
+    "sha256": "877bd83da8d694a20971a8c1f84c1141f0e958312d2016310e8eea3315daba10"
+  },
+  {
+    "language": "en",
+    "file": "bitmaps.map",
+    "bytes": 360617231,
+    "sha256": "cd3d9e5115d7cf29ddbffe8df3e5e7a14104be2529a39d6ffc06883a98427095"
+  },
+  {
+    "language": "es",
+    "file": "loc.map",
+    "bytes": 560932,
+    "sha256": "6349d8b58ef212b54484b4dd10e0f5237e161989fc6f0699a92676cafcd9350c"
+  },
+  {
+    "language": "es",
+    "file": "bitmaps.map",
+    "bytes": 361108751,
+    "sha256": "3fbbdab5272d3bec9953aa58e5441d1bc9c8922a721bd2b82467126fcea4a86f"
+  },
+  {
+    "language": "fr",
+    "file": "loc.map",
+    "bytes": 566024,
+    "sha256": "7dc32b7797ae8556f9c646f7b8584c2c5682b607b14dd9cef14b081b8d75e961"
+  },
+  {
+    "language": "fr",
+    "file": "bitmaps.map",
+    "bytes": 360584463,
+    "sha256": "18ade0bd30eacc5fc6c090e2f7c43fddd3f776ac0af90ea11d519d1d2ae6c09c"
+  },
+  {
+    "language": "it",
+    "file": "loc.map",
+    "bytes": 558856,
+    "sha256": "4ef6611500734b3fd00359941b35217fc534593b7ef26631605a985845f64f9e"
+  },
+  {
+    "language": "it",
+    "file": "bitmaps.map",
+    "bytes": 360802931,
+    "sha256": "75003d1c5b152d72f42465586da75c85bebdc7a3d4231e2bf7a112bb74a69826"
+  },
+  {
+    "language": "jp",
+    "file": "loc.map",
+    "bytes": 1093036,
+    "sha256": "b51c330007ec73f303883843b37d47902175941826906e4ca8f1a8224a1ad8b6"
+  },
+  {
+    "language": "jp",
+    "file": "bitmaps.map",
+    "bytes": 360311411,
+    "sha256": "5bab63535ce88bedbccc299cd553d953ffaf458a3e8f8b86cf3aa0eced126302"
+  },
+  {
+    "language": "kr",
+    "file": "loc.map",
+    "bytes": 1008876,
+    "sha256": "247ac448858757a95a32ce446d79c5b39a3727d494d226a7d20a11b75639b541"
+  },
+  {
+    "language": "kr",
+    "file": "bitmaps.map",
+    "bytes": 360311411,
+    "sha256": "c8ff43bc9fc9372c2dd7e1af394383ff334da376a1791c58065adf205973d0c1"
+  },
+  {
+    "language": "tw",
+    "file": "loc.map",
+    "bytes": 2043660,
+    "sha256": "482ea97074575b708fbdd24669ae78a81d2c8bea72a82e8f08abe27607584132"
+  },
+  {
+    "language": "tw",
+    "file": "bitmaps.map",
+    "bytes": 360311411,
+    "sha256": "443e4af58bd48171adc094d8884cf4ef59ddfccb09a86650a2fb150a0e26aed1"
+  }
+]

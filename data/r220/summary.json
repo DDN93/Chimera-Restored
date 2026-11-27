@@ -1,0 +1,716 @@
+{
+  "release": "r220",
+  "language_count": 8,
+  "total_maps": 240,
+  "total_widget_occurrences": 83136,
+  "comparison_fields": [
+    "type",
+    "bounds",
+    "flags",
+    "text_flags",
+    "list_flags",
+    "justification",
+    "text_offset",
+    "background",
+    "extended_description",
+    "children",
+    "conditional",
+    "game_data_inputs",
+    "search_replace_count",
+    "events",
+    "controller",
+    "name",
+    "font",
+    "string_list",
+    "string_index"
+  ],
+  "per_language": {
+    "de": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "OK",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 13,
+        "descent": 3,
+        "leading": 0,
+        "leading_width": 3,
+        "encoding": 0,
+        "glyph_count": 367,
+        "metrics_sha256": "6ac485578de6b1b3188e16d4423c97ab29b545e8c6181da5c69635edda49168e",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 18,
+        "line_height": 16,
+        "ascent": 13,
+        "descent": 3
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 354,
+        "multiline_or_control_sequence": 46
+      }
+    },
+    "en": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "OK",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 14,
+        "descent": 3,
+        "leading": 3,
+        "leading_width": 3,
+        "encoding": 0,
+        "glyph_count": 224,
+        "metrics_sha256": "79557b7fbc302b8487d350f1ae55056f2dc9f4bd6e7135053914413fa0c9c6aa",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 19,
+        "line_height": 17,
+        "ascent": 14,
+        "descent": 3
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 353,
+        "multiline_or_control_sequence": 47
+      }
+    },
+    "es": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "ACEPTAR",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 13,
+        "descent": 3,
+        "leading": 0,
+        "leading_width": 3,
+        "encoding": 0,
+        "glyph_count": 367,
+        "metrics_sha256": "6ac485578de6b1b3188e16d4423c97ab29b545e8c6181da5c69635edda49168e",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 58,
+        "line_height": 16,
+        "ascent": 13,
+        "descent": 3
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 355,
+        "multiline_or_control_sequence": 45
+      }
+    },
+    "fr": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "OK",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 13,
+        "descent": 3,
+        "leading": 0,
+        "leading_width": 3,
+        "encoding": 0,
+        "glyph_count": 367,
+        "metrics_sha256": "6ac485578de6b1b3188e16d4423c97ab29b545e8c6181da5c69635edda49168e",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 18,
+        "line_height": 16,
+        "ascent": 13,
+        "descent": 3
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 354,
+        "multiline_or_control_sequence": 46
+      }
+    },
+    "it": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "OK",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 13,
+        "descent": 3,
+        "leading": 0,
+        "leading_width": 3,
+        "encoding": 0,
+        "glyph_count": 367,
+        "metrics_sha256": "6ac485578de6b1b3188e16d4423c97ab29b545e8c6181da5c69635edda49168e",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 18,
+        "line_height": 16,
+        "ascent": 13,
+        "descent": 3
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 355,
+        "multiline_or_control_sequence": 45
+      }
+    },
+    "jp": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "OK",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 11,
+        "descent": 2,
+        "leading": 0,
+        "leading_width": 2,
+        "encoding": 0,
+        "glyph_count": 758,
+        "metrics_sha256": "dd440f11469afc1d90a2d80700aa50ab70218cdf0273445d4e4f41f2185481ff",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 17,
+        "line_height": 13,
+        "ascent": 11,
+        "descent": 2
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 360,
+        "multiline_or_control_sequence": 40
+      }
+    },
+    "kr": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "확인",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 11,
+        "descent": 2,
+        "leading": 2,
+        "leading_width": 2,
+        "encoding": 0,
+        "glyph_count": 663,
+        "metrics_sha256": "4d97447f659227f1932975f3a86dcdbf0080bc8e710af3c17f944ed4124d4000",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 26,
+        "line_height": 13,
+        "ascent": 11,
+        "descent": 2
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 363,
+        "multiline_or_control_sequence": 37
+      }
+    },
+    "tw": {
+      "maps": 30,
+      "campaign_maps": 10,
+      "multiplayer_maps": 19,
+      "ui_widgets": 806,
+      "campaign_widgets_each": [
+        343
+      ],
+      "mp_widgets_each": [
+        324
+      ],
+      "total_widget_occurrences": 10392,
+      "unique_widget_paths": 909,
+      "definition_variants_within_language": 0,
+      "font_metric_variants_by_widget_within_language": 0,
+      "distinct_campaign_definition_sets": 1,
+      "distinct_mp_definition_sets": 1,
+      "ui_campaign_common_paths": 264,
+      "ui_campaign_identical_definitions": 264,
+      "video_accept_label": "確定",
+      "video_accept_map_font": {
+        "path": "ui\\small_ui",
+        "ascent": 15,
+        "descent": 4,
+        "leading": 4,
+        "leading_width": 3,
+        "encoding": 0,
+        "glyph_count": 1195,
+        "metrics_sha256": "316fe5e4e6fb861485bc2d6052aadc6edd94a1f63334ca786500db6c83ba746c",
+        "external": false
+      },
+      "video_accept_metrics": {
+        "status": "raw_map_font_advances_only",
+        "advance_width": 40,
+        "line_height": 19,
+        "ascent": 15,
+        "descent": 4
+      },
+      "common_button_bitmap": [
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            1,
+            1,
+            127,
+            21
+          ],
+          "sha256": "b26e4474a8812707b5ceea6c1e24594d40ca746dc418d077ebf41bae0d5dbeaf"
+        },
+        {
+          "width": 128,
+          "height": 32,
+          "registration_point": [
+            64,
+            17
+          ],
+          "format": "A4R4G4B4",
+          "nonzero_alpha_bounds_LTRB_exclusive": [
+            0,
+            0,
+            128,
+            23
+          ],
+          "sha256": "6eba9bb125b4dbaa27c651f012192c8a561e2be13a64f66f0f79023441d71249"
+        }
+      ],
+      "type_counts_unique": {
+        "container": 385,
+        "column list": 89,
+        "text box": 347,
+        "spinner list": 88
+      },
+      "text_metric_statuses_unique": {
+        "no_static_text_metrics": 509,
+        "raw_map_font_advances_only": 366,
+        "multiline_or_control_sequence": 34
+      }
+    }
+  },
+  "differences_from_english": [
+    {
+      "language": "jp",
+      "path": "ui\\shell\\main_menu\\settings_select\\multiplayer_setup\\indicator_options_edit\\indicator_options_friends_on_screen_spinner",
+      "fields": [
+        "font"
+      ],
+      "english": {
+        "font": "ui\\large_ui"
+      },
+      "localized": {
+        "font": "ui\\small_ui"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Halo Custom Edition Restored - preferences
+# Requires [halo] optimal_defaults=1 in chimera.ini.
+# Preserve these custom values; other defaults are applied by Chimera.
+chimera_allow_all_passengers 1
+chimera_deadzones 0
+chimera_devmode 1
+chimera_spam_to_join 1
+chimera_block_loading_screen 0
+chimera_throttle_fps 240
+chimera_show_fps 1
+chimera_widescreen_fix 1
+chimera_safe_zones 32 24

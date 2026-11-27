@@ -1,0 +1,215 @@
+# G5 — Chimera Restored: panels and commands
+
+Halo Custom Edition Restored · r220 portable edition · 25 November 2026 build
+
+Open the in-game panel, adjust fonts and visuals, use the campaign tools and find where Chimera saves its settings. G1 is the general Chimera reference and G2 covers the console and DevMode in more depth.
+
+## 01 · Open the panel and verify the build
+
+### Open the in-game controls
+
+**Before you start**
+
+- Select a player profile and load the scene where you want to check the changes.
+- Close the console before opening the panel.
+
+1. Press **Ctrl+F10** in the Halo window.
+2. Select **Fonts**, **Visual**, **Cheats** or **Maps**.
+3. Hover over a control to read its help.
+4. Press **Esc** or **Ctrl+F10** to close the panel.
+
+> **Result:** Player controls resume when you close the panel.
+
+**Restore:** Use the undo button in the Fonts or Visual tab before saving if you want to discard a change. Spartan Custom values are saved automatically.
+
+### Check which DLL you are using
+
+With `console=1` under `[halo]`, use your keyboard's console key and enter this command.
+
+```text
+chimera
+```
+
+The command shows the version recognized by Chimera. Different builds may share that version number. To identify the exact `strings.dll` file, compare its SHA-256 with the checksum in the Chimera package.
+
+## 02 · Fonts and language presets
+
+If the INI has not yet been initialized, Chimera applies the matching preset at the first launch with a supported language and aspect ratio and saves it as the manual baseline. Later launches keep your saved adjustments.
+
+Automatic initialization applies only to verified original maps and UI. With an unknown custom map or UI, native fonts stay protected and the INI is not initialized automatically. See chapter 09 before enabling an override.
+
+### Adjust one category
+
+1. Open **Ctrl+F10 → Fonts** and choose a category with **<** or **>**.
+2. Switch from **Language preset** to **Edit saved INI** to adjust the values by hand.
+3. Enable **Show text** to highlight visible text in the selected category.
+4. Change one value at a time. Check **Loaded** to see the font actually in use.
+5. Select **Save to INI** when you are happy with the preview.
+
+| Control | Effect |
+| --- | --- |
+| **All text** | Switches all text between native and replacement fonts while retaining category values. |
+| **Category** | Switches native or replacement text for the selected category. |
+| **Family / Match native** | Search and preview a font, or let Chimera match a replacement family to the native font. |
+| **Size, Width, Weight** | Adjust replacement size, width and weight. **Width 0** uses automatic width for replacement fonts. |
+| **Offset X/Y, Shadow X/Y** | Move the text and shadow respectively. |
+| **Reset category** | Restores the selected category to its saved values. |
+| **Apply language preset** | Applies the preset for the loaded language to all six categories and saves it to the INI. |
+
+> **Result:** The preview updates immediately. Saving keeps the values in `chimera.ini`.
+
+**Restore:** Use **Undo edits** before saving. **Load from INI** rereads the file values in manual mode. **Apply language preset** replaces all six categories, so keep a copy of the INI first.
+
+## 03 · Field of view, FPS and HUD
+
+### Adjust the view
+
+1. Open **Ctrl+F10 → Visual → Camera & FPS**.
+2. Choose **FOV Auto** to adapt to the aspect ratio, **Game FOV** to let Halo control it, or set a manual value between **30 and 150 degrees**.
+3. Choose a widescreen HUD layout. **Off** is unavailable when the HUD font system is active. **Lock weapon FOV** keeps the weapon model's field of view stable when the camera FOV changes.
+4. Select **Show FPS** and, if needed, enable an **FPS limit** between **30 and 1000**. Driver limits and VSync may still apply.
+5. Save to the INI.
+
+### Position the HUD
+
+Open **Visual → HUD**. **Restored** uses horizontal and vertical margins of **32/24**, **OG Xbox** uses **48/36**, and **PC** uses **8/8**. Use **Manual** to adjust the margins in HUD units. Margin guides and HUD visibility apply to the session.
+
+> **Result:** Chimera loads the saved `[visual]` and `[hud_layout]` sections on the next launch. Resolution and refresh rate remain under `[video_mode]`.
+
+**Restore:** Undo restores the latest saved or loaded settings. Reloading the INI discards the preview and reads the file again.
+
+## 04 · Campaign, Spartan and shields
+
+### Choose Spartan effects
+
+1. In a loaded campaign, open **Ctrl+F10 → Cheats → Spartan**.
+2. Choose **Original**, **Books** or **Custom**. Books applies preset values. Changing one of them switches to Custom.
+3. Adjust melee damage and push separately. Open **Overshield settings** to configure temporary effects while overshield is active.
+4. Close the panel to resume control.
+
+| Control | Effect |
+| --- | --- |
+| **Gentle push** | Adds a small push on melee hits. |
+| **Launch on kill / Launch every hit** | Launches targets on a lethal hit or on nonlethal hits as well, respectively. |
+| **Melee instant kill** | Greatly raises melee damage on eligible targets. Engine rules and immunities still apply. |
+| **Melee energy shields** | Lets a player on foot use melee to bring down ground-based Covenant energy barriers. |
+
+### Use Melee energy shields
+
+**Books** enables the option. In **Custom**, turn it on or off directly. A hit on a compatible barrier applies **70%** of the weapon's melee damage, followed by the Spartan multiplier. In the `b30` trial with a plasma rifle equipped and a fully charged shield, it took **3 hits at 1×**, **2 in Books**, and **1 at 3×**. The shield recharges. The weapon and conditions affect the number of hits.
+
+> **Result:** These controls operate in campaign. Custom retains its values in `[spartan_custom]`, while the game always starts in **Original**.
+
+**Restore:** Select **Original** for normal Spartan effects. **Cheats OFF** clears the cheat toggles. Reset camera, wireframe and game speed using their own controls. Objects already spawned remain.
+
+### Explore a map
+
+Use **Maps** to select and load an installed campaign map. Select a profile and save your progress first. **Camera** opens free-camera and wireframe controls. Camera and wireframe also work in solo local-host sessions. Teleporting to the camera is a campaign feature.
+
+**Game − / +** changes global simulation speed in campaign. Click the center value to return to **1×**. The player character follows the same global speed.
+
+## 05 · Campaign slow motion
+
+Slow motion temporarily slows down the whole game, including the player. It works only in the campaign.
+
+### Enable slow motion and bind a key
+
+1. Open **Ctrl+F10 → Cheats**. Look for slow motion below the **Game** controls. Click **Slow motion: OFF** to enable it.
+2. Click **Assign key**, then press a free key. To bind **Ctrl** or **Shift**, press and release it by itself. **Esc** cancels assignment. **Clear key** removes the current binding.
+3. Set the values with **−** and **+**. Changes are saved immediately in the `[focus]` section of `chimera.ini`.
+
+| Control | Range and default |
+| --- | --- |
+| **Duration** | **2.5 to 10 s** of real time at full charge, in steps of **0.5 s**. Default **2.5 s**. |
+| **Speed** | **0.10× to 0.95×**, in steps of **0.05×**. Default **0.75×**. |
+
+The factor applies to the current global speed. At **1×**, choosing **0.50×** halves the speed. The effective floor is **0.10×**, and the starting speed must be above it for slow motion to activate.
+
+### Start, stop and recharge
+
+Close the panel and press your assigned key during play. When the HUD is visible, look for the blue clock and charge bar below the shield meter in stock missions. With other HUDs it appears at the bottom center. Press the same key to stop and keep the unused charge. The previous speed returns when you stop, run out of charge, open the panel or pause. With slow motion off, an empty bar refills in **20 s** of active play. Changing the duration preserves the charge percentage.
+
+With **Cues: ON**, you hear a sound when slow motion starts and when it ends in play.
+
+**Restore:** Click **Slow motion: ON** to turn it off while keeping your key and settings.
+
+## 06 · Console and map downloads
+
+### Check DevMode
+
+The Fonts and Visual panels work with DevMode off. Check the console state before changing it. The portable package ships with an initial DevMode preference.
+
+```text
+chimera_devmode
+chimera_devmode 0
+```
+
+> **Result:** The first line reads the current state and the second disables it. The command saves the state in `preferences.txt`.
+
+**Restore:** If you need developer commands again, use `chimera_devmode 1`.
+
+### Download a missing map
+
+Join the server as usual. Chimera displays in-game progress for a missing map. If the standard source cannot provide the file, Chimera tries the configured fallback sources and validates the file before installing it. A failure is reported when no usable copy is available.
+
+In the standard portable configuration, maps go in `My Games\Halo CE\chimera\maps`. The `[halo] download_map_path` key can change that destination. The `map_fallback.log` file is in the Chimera data directory. To turn off only the alternative sources, close Halo and set `enabled=0` in the optional `map_fallback.ini` file beside the log.
+
+Fallback defaults and the HaloNet map index are embedded in the DLL. External configuration and index files are optional overrides, not installation requirements. Raw MAP, ZIP, RAR/RAR5 and 7z payloads are checked before installation; an unavailable or invalid map is rejected.
+
+## 07 · Saved settings, updates and rollback
+
+| File or folder | Contents |
+| --- | --- |
+| `strings.dll` beside `haloce.exe` | Client Chimera build. |
+| `chimera.ini` | Configuration, fonts, visuals and Spartan Custom values. |
+| `fonts` | Fonts used by the portable build. |
+| `My Games\Halo CE` | Profiles and saved games in this package's standard location. |
+| `My Games\Halo CE\chimera\preferences.txt` | Client command preferences. |
+
+### Update or return to an earlier build
+
+1. Close Halo. Back up the DLL, INI, fonts and profiles before changing files.
+2. Compare the new DLL against the checksum in the Chimera package.
+3. Copy the DLL beside your edition's client executable and keep your custom INI and profile folder.
+4. Start the game, open the panel and try one change first.
+
+**Restore:** Close the game and restore the corresponding files from your backup, including the INI or fonts if changed. Keep Dedicated Server files separate.
+
+## 08 · Technical notes
+
+This guide covers the tested Chimera Restored build dated **25 November 2026**, included in the r220 portable edition. English button names help identify controls when the panel shows them in English. See the edition README and the DLL documentation for build and verification details. Refer to G1–G4 for general Chimera commands, the native console and dedicated server administration.
+
+Verified original menu and title artwork is restored at runtime, including its glow, without changing maps or clickable areas. This is separate from your Fonts adjustments. Custom UI artwork is not replaced blindly. F1/F2 client headings follow the loaded language and F2 uses fitted columns; server-supplied message text is not translated.
+
+## 09 · Custom maps, UI and font protection
+
+### Find and load installed single-player content
+
+Open **Ctrl+F10 → Maps**. Select **Campaigns**, **Firefight** or **Other levels**, use **Refresh**, select a group and mission, then press **Load selected** and confirm. Select a player profile first; loading can discard unsaved progress. This action does not enable cheats.
+
+The browser scans the main and configured download folders for valid single-player maps. Multiplayer, UI and resource maps are excluded. Unclassified single-player maps appear under **Other levels**. An optional local `custom_content.json` beside `chimera.ini` can define campaign or Firefight groups and an explicit mission order. Missing missions cannot be loaded. Names alone do not identify Firefight, and this browser does not download campaigns.
+
+Mission transitions remain the mod author's scripts. There is no universal automatic ending or guessed next mission. Use the mission selector when the mod requires manual loading. Use resource files compatible with your Shared or English Individual edition; OpenSauce/YELO and SPV3 requirements are not removed by Chimera.
+
+### Custom fonts and optional Universal UI
+
+Unknown content keeps native fonts. To opt in for this map only, use **Maps → Custom fonts → Override ON**. It uses manual INI values; changing maps resets permission. **Match native** still needs a recognized font. For an unknown font, turn Match off and choose Family manually. Your saved presets are retained.
+
+Only the English Individual package includes inactive **Universal UI 1.1** under `Optional Add-ons`. Its English PDF explains backup and manual installation of `maps/ui.map`. Original UI remains active by default. The add-on's buttons and “Coming Soon” labels remain those of 2014; current links do not rewrite them. Use **Maps** for later compatible maps. No custom missions are included with the add-on.
+
+## 10 · Optional official Chimera backup
+
+Chimera Restored remains active by default. The unmodified **official Chimera 1.0.0r1326 DLL** (1 November 2026) is provided for comparison or fallback, with its original license and README. The ZIP contains these three files only; it does not include a default INI or fonts. It is not enabled automatically.
+
+Find the archive under `Optional Add-ons\Chimera Official`:
+
+`Chimera 1.0.0r1326 - Official Backup.zip`
+
+1. Close Halo. Save the active Restored `strings.dll` and your `chimera.ini` in a separate backup folder.
+2. Extract the ZIP elsewhere. Copy only its `strings.dll` beside the client `haloce.exe`; keep your existing fonts.
+3. Keep your existing INI, `fonts`, `My Games`, network settings, DXVK and Dedicated Server files. Do not overwrite them with the official defaults.
+4. Start Halo and check the version with the `chimera` console command. The Restored Ctrl+F10 panel is no longer available.
+
+Official Chimera retains its standard features, but not the Restored panels, language presets/Match, native artwork restoration, geometric text corrections, custom-font protection, Maps browser, Spartan/shield effects, slow motion or enhanced multiserver downloader. It reads standard font family, size, weight, offsets and shadows; Restored width, Match and panel settings are ignored. The appearance can differ, and map/UI compatibility is not guaranteed.
+
+**Return to Restored:** Close Halo and restore the saved Restored DLL. Restore its matching INI too if you changed it. Your maps and profiles do not need replacement.

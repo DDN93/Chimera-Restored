@@ -1,0 +1,3728 @@
+{
+  "dll_sha256": "7599d8cc0f6b44930e13f0610268f0a2b28bfe68db94e70f13be00b1a23e4c01",
+  "kind": "Approved F10 Fonts, Cheats and Maps layout; eight-language help",
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "ce0bcbf81b0d3ba30672b8c9c291dc630659ad9a603ab5061867fb7b36fe0d59"
+    },
+    {
+      "path": ".github/workflows/build.yaml",
+      "sha256": "c52c6939318195f4cb5afbc8d7bad2ddeb14fcb5172231a245d552caa96456a3"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "2b3f98c3e5f029c1f9babfd56660a43da6c108aeafe55827466f85e4a60c8344"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "864b03f64b1b4e0b892428a20a054be66a21efafb8640580fa7ee449a6f36485"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "README.md",
+      "sha256": "36f37857ebe2e5b80bf6d37637b96e99a4c94cb22e7a8f263e52ae5ccafe5f58"
+    },
+    {
+      "path": "chimera.ini",
+      "sha256": "8702a5081beefccc37cc0717697e3904c6ff461efc11a7c1f1fbe53ca39c0393"
+    },
+    {
+      "path": "cmf-source-version.cmake",
+      "sha256": "c533bccee21767f66350b6c431cb519b5821ae81e993ebcd4ea8a93603ec5ef0"
+    },
+    {
+      "path": "compressor/CMakeLists.txt",
+      "sha256": "1892ad36b27d7234ed34607e737ed2e9415203dd6d29e96abf55922716df7f1f"
+    },
+    {
+      "path": "compressor/main.cpp",
+      "sha256": "ada92c5021c3d39e5233ab61259151d3e249634ac4ee39cafd83aa49a489afe4"
+    },
+    {
+      "path": "compressor/version.rc",
+      "sha256": "05352e342bf449ef5fcbe4df60007f435b040abf2776da6ccf011b1d2e5f1dc2"
+    },
+    {
+      "path": "contrib/tag-release",
+      "sha256": "b697aeb8d557c49246dece7fd66d28b8b943aad699534862d8549fde42b2042a"
+    },
+    {
+      "path": "controller_config/README.md",
+      "sha256": "4ca1ac3cdcb88a16a4cc6fd247cef3c77eb7d9be9273a4e339708e4372884d6e"
+    },
+    {
+      "path": "controller_config/linux/README.md",
+      "sha256": "fd645cbfc888c1645052e2cf33ea9e2aba9526a05805cf13c5fe4216b5e9d9fc"
+    },
+    {
+      "path": "controller_config/linux/xbox_360.txt",
+      "sha256": "4458d7df6cc90b638da5dc6566414eda20fdcc92c2bb2dcaba40407684672536"
+    },
+    {
+      "path": "controller_config/linux/xbox_og.txt",
+      "sha256": "fa815af0d927d1fb32f4832e5b791e6f68c72716056261119ff8698471be242c"
+    },
+    {
+      "path": "controller_config/linux/xbox_one.txt",
+      "sha256": "1aa411931f2b7d7ac1bc55cadaf7add65a8dfef102c182bd3fe323503352e698"
+    },
+    {
+      "path": "controller_config/windows/README.md",
+      "sha256": "293ec00d5b974e2c6a22e459030c1c57c9d478fb32038ad64a6b306b4a5454cf"
+    },
+    {
+      "path": "controller_config/windows/dualshock_4.txt",
+      "sha256": "1abf4ab735b2e5d5c54dc25515b0a6bb17535744bdfd4c8f9e0368ee67d8197e"
+    },
+    {
+      "path": "controller_config/windows/dualshock_4_ds4windows.txt",
+      "sha256": "9a8d5bbca837be6c8f4d83315d2fca5c15dc16124594be084d5955ef1700a75f"
+    },
+    {
+      "path": "controller_config/windows/switch_pro.txt",
+      "sha256": "c0c5ea337a029cad784bbf3316a8b023836eefa7d15385aa813218a0ddf96457"
+    },
+    {
+      "path": "controller_config/windows/xbox_360.txt",
+      "sha256": "7da7cfa749183d09960d61ee347fdd83639dc3aa37441f5198273183147442dd"
+    },
+    {
+      "path": "controller_config/windows/xbox_one.txt",
+      "sha256": "d8c4f967b9a20ceb18e8c6f48c86166f580bb9c212fbebeebb78a14a8f42c60d"
+    },
+    {
+      "path": "dependencies.cmake",
+      "sha256": "879f3ca310acbd7d14e7653d606b4d20ce821ebd62834e363132707ad5885b62"
+    },
+    {
+      "path": "dxvk.conf",
+      "sha256": "5356369a415580387a3b0ef9e7af6ab9a66dfe8ae3aadab3e1d14169ae9405d7"
+    },
+    {
+      "path": "fonts/ChupathingyTitles-Regular.ttf",
+      "sha256": "99cc3ef32dbf14754f0d2ddedd33af9990b5f9cd8f87d3dd72fdae43cfc24658"
+    },
+    {
+      "path": "fonts/Hack-Bold.ttf",
+      "sha256": "5bbf531eff7f8a0c2559c9a0656718e2828a012a9b1f60b5f54006d59a4de8d4"
+    },
+    {
+      "path": "fonts/hack-license.md",
+      "sha256": "1f61bb7c790c59b4b0ecdf304628b94e42ae4c8020094a8c3da73381ab212623"
+    },
+    {
+      "path": "fonts/interstate-license.md",
+      "sha256": "32f23f39723860e900df285154eb46eb4b584c33db2d768b987789532194d6c3"
+    },
+    {
+      "path": "fonts/licenses/ChupathingyTitles-OFL.txt",
+      "sha256": "7637d4bfb7437ee32d1d95585be3bf6feb0b0aa38d911b232d3d03e93047de17"
+    },
+    {
+      "path": "fonts/licenses/Newtown-LICENSE.txt",
+      "sha256": "e28f8bcb667dde8ce739d3e5f45848ddc002aececbcd277ff4f8d13da19ca101"
+    },
+    {
+      "path": "icon/chimera.ico",
+      "sha256": "ac65f67c72fc0c0fd0ab55c2e274fabfc5aa8a396fb96143f12ef6deaea71bea"
+    },
+    {
+      "path": "icon/chimera.jxl",
+      "sha256": "3577b7076de329311a089fc1e03323dc98307bfb6efcef57c89185200808c838"
+    },
+    {
+      "path": "src/blake3/LICENSE_A2.txt",
+      "sha256": "00fcc7a934ddbc9ece2a7cc063ac788e284b703b1d705ccbba72d462aa97921e"
+    },
+    {
+      "path": "src/blake3/blake3.c",
+      "sha256": "b118ddf7cf9e6e5ef3fded72dcb1acf9dfdc4ea923cbe4605900ad6ee9afe1af"
+    },
+    {
+      "path": "src/blake3/blake3.cmake",
+      "sha256": "a7412df46d6bb83bb79332d9c59d321121dc5ec1f038a362f2cf894f84b8ebb0"
+    },
+    {
+      "path": "src/blake3/blake3.h",
+      "sha256": "df32c1e80577eabaab8ca9ba3b8be273bc2201a8cff6276c62cd8deba15f9348"
+    },
+    {
+      "path": "src/blake3/blake3_dispatch.c",
+      "sha256": "134f21550138c0af6312925c988aeee35df287e4119e8ad1d206fccdb2238fe3"
+    },
+    {
+      "path": "src/blake3/blake3_impl.h",
+      "sha256": "d388dca3574602c8849805ea3c8c0a12d082ac0e428756f305e111942f099af4"
+    },
+    {
+      "path": "src/blake3/blake3_portable.c",
+      "sha256": "2bc25b0dad67b4329d0b49cfa075ab2b0d04e424addbddc4e9c389c52a192524"
+    },
+    {
+      "path": "src/chimera/annoyance/auto_get_list.S",
+      "sha256": "533ae086c3fbf15c28cde62ff5e1be4f1badd0b3f5f008cf8a8eb848a3846a1c"
+    },
+    {
+      "path": "src/chimera/annoyance/auto_get_list.cpp",
+      "sha256": "00a930dc8b28a07581a6fc81adc1895ba7acf43b08561da8638f82c604e9b239"
+    },
+    {
+      "path": "src/chimera/annoyance/auto_get_list.hpp",
+      "sha256": "4b7697b5a186a04a4019f6b2ac5a142649e7a045b925d9a597d5579f11120456"
+    },
+    {
+      "path": "src/chimera/annoyance/drm.S",
+      "sha256": "edb3cbe731df9af189cb069c8ccacb57ae5482756cd07f3d26b764c285ff8d31"
+    },
+    {
+      "path": "src/chimera/annoyance/drm.cpp",
+      "sha256": "16d5595271c65b22c3dc0ccf921aefbfc7f9501ef88724a8a601b75193ad6ed5"
+    },
+    {
+      "path": "src/chimera/annoyance/drm.hpp",
+      "sha256": "45abbe7a53ade1e21385322b44163ff36c2134592a821404272a0b1111042e7c"
+    },
+    {
+      "path": "src/chimera/annoyance/exception_dialog.cpp",
+      "sha256": "f2d91d098e0573cd181a1f98a8be96aaaac367e3a91e98e15e064b4971cd44b1"
+    },
+    {
+      "path": "src/chimera/annoyance/exception_dialog.hpp",
+      "sha256": "73457bcdb7507f8b06984bdfc7b1ca12d6f687bf7edc1d0bbed0b33baafd0573"
+    },
+    {
+      "path": "src/chimera/annoyance/keystone.cpp",
+      "sha256": "a4e56c0f1906cc8477d2e346dd483ada3eaef140387d1d240b88dca61be5179a"
+    },
+    {
+      "path": "src/chimera/annoyance/keystone.hpp",
+      "sha256": "9e653e958c63c848a299093be74d4adc2f3ccdc25deaa51144459e478e0169e7"
+    },
+    {
+      "path": "src/chimera/annoyance/multi_instance.cpp",
+      "sha256": "5de98db6f95c7815bfcccf9285ddc95d3ee24bd1871e216602e7062bf9ec18e5"
+    },
+    {
+      "path": "src/chimera/annoyance/multi_instance.hpp",
+      "sha256": "2bdf836f2422fceb930b98a9708cb7b58a0c4aa61a852de19abbceb8f24aa079"
+    },
+    {
+      "path": "src/chimera/annoyance/novideo.cpp",
+      "sha256": "5e03d04ac6cd772845a72947b82163bf3d80c801d96e4d305ee95233f0067d85"
+    },
+    {
+      "path": "src/chimera/annoyance/novideo.hpp",
+      "sha256": "6182dfc018e5809ee27446b0895492b068f5d2f61f08a24b3e5f8e0eb55ca996"
+    },
+    {
+      "path": "src/chimera/annoyance/registry.cpp",
+      "sha256": "d5af386992f90700c5239b71fec8fd9a99443118027fee52b82b7b094532dd77"
+    },
+    {
+      "path": "src/chimera/annoyance/registry.hpp",
+      "sha256": "01201f9362fe54b05d981a72ed4dd917d29209c71d9289312e3a534cc2412381"
+    },
+    {
+      "path": "src/chimera/annoyance/tab_out_video.S",
+      "sha256": "65c88604b71d829adb284c9a07e19982f60832c2ff880f3b774e97495e253916"
+    },
+    {
+      "path": "src/chimera/annoyance/tab_out_video.cpp",
+      "sha256": "be4c9d5b60826fe406ef567fccafcf510e30e470d8ab133e10cb67f01bc0f363"
+    },
+    {
+      "path": "src/chimera/annoyance/tab_out_video.hpp",
+      "sha256": "d7f8b05bdc3eb826d353de747144c747ed71698360fa0d81d1a63e5c9e3f5899"
+    },
+    {
+      "path": "src/chimera/annoyance/update.S",
+      "sha256": "94b149a1dceed6f4a760ddbfbdf8d94e4372d8ced3d2d852790d0de59639912e"
+    },
+    {
+      "path": "src/chimera/annoyance/update.cpp",
+      "sha256": "101965edb74640d9c9aa17b826d090de923efe5990c572e1799bce6404f0909f"
+    },
+    {
+      "path": "src/chimera/annoyance/update.hpp",
+      "sha256": "752be52ca388ac48986e353f2ab06431dacb9072cc555cfcd98a8a288d36ee84"
+    },
+    {
+      "path": "src/chimera/annoyance/watson.cpp",
+      "sha256": "8ace6bdd1ec24add81f22b69d780f34902c5610f1e73d1f5bbb9986817ffbaba"
+    },
+    {
+      "path": "src/chimera/annoyance/watson.hpp",
+      "sha256": "8447a1b41b818f605efe55f8148529901f8dada367407d71cea34a431da96ba2"
+    },
+    {
+      "path": "src/chimera/bookmark/bookmark.cpp",
+      "sha256": "76eaf7ff38df1e6e0c51a6b3a1dc70293557a9dc87a57a3af96ba29416b14d43"
+    },
+    {
+      "path": "src/chimera/bookmark/bookmark.hpp",
+      "sha256": "6f5e9f6ce7be1d0d8562dfaf7b924d8edeba47b463a3f63c44412ce621988030"
+    },
+    {
+      "path": "src/chimera/chimera.cmake",
+      "sha256": "2ab539259775af45846a953fa0d3f302921829f9596f1c305eff3b0c0bd8ef8f"
+    },
+    {
+      "path": "src/chimera/chimera.cpp",
+      "sha256": "5a0351cf48aabb5e688764aa4bf3b7bb723be23d5fb41549ffa6102a051373e1"
+    },
+    {
+      "path": "src/chimera/chimera.hpp",
+      "sha256": "6f678f0114dd513ab3d707c8fedc0c96e619ed7ecce674c811387106aecfcaa0"
+    },
+    {
+      "path": "src/chimera/command/client/controller/aim_assist.cpp",
+      "sha256": "b9b99eeda2c796b28f5f9dbff2fffa89813e8ef27149e0684a263d6c459c2c33"
+    },
+    {
+      "path": "src/chimera/command/client/controller/auto_uncrouch.S",
+      "sha256": "3fb690e534f0ccd25ae4f09bc366c1b97646cebe2672837dac478a2c49005154"
+    },
+    {
+      "path": "src/chimera/command/client/controller/auto_uncrouch.cpp",
+      "sha256": "62d32e37b8b089be699af5b8fd7bb339c8792e3ef9fe78ee2ff5ad947d72922d"
+    },
+    {
+      "path": "src/chimera/command/client/controller/block_button_quotes.cpp",
+      "sha256": "80d0d2bdd5ee99fd65b4af0591660a1514e932335550b5d973114ef8a966ffce"
+    },
+    {
+      "path": "src/chimera/command/client/controller/deadzones.S",
+      "sha256": "f8743b09456dda09e66065828164c450c0aa311de15fc76d266265431594798b"
+    },
+    {
+      "path": "src/chimera/command/client/controller/deadzones.cpp",
+      "sha256": "b04bcbc7ee495705a90fbefd4145e62d199263d755910124cb1518aa6ecb64dd"
+    },
+    {
+      "path": "src/chimera/command/client/controller/diagonals.cpp",
+      "sha256": "635a13c68d454867499a18d4b24b2f018e18ba3eb0c16926013f867978883fce"
+    },
+    {
+      "path": "src/chimera/command/client/custom_chat/chat_block_ips.cpp",
+      "sha256": "826f07ff7030bc54261132ce00ff4922be948e22c256452edfc63c334db93c31"
+    },
+    {
+      "path": "src/chimera/command/client/custom_chat/chat_block_server_messages.cpp",
+      "sha256": "557d7855d4e8df03f6df7e86bca4a229d9812e2ac3dc706385c97eebb4b06b9e"
+    },
+    {
+      "path": "src/chimera/command/client/custom_chat/chat_color_help.cpp",
+      "sha256": "2cb66a408e877f8f9e355a3db2e9d4aaa96faf6dc8eb1d487fc44ef473134c81"
+    },
+    {
+      "path": "src/chimera/command/client/debug/budget.cpp",
+      "sha256": "49cda99fa76a03fc9a6202c0d1757e3719643e74724f8b64429dff3fa17ac827"
+    },
+    {
+      "path": "src/chimera/command/client/debug/load_ui_map.cpp",
+      "sha256": "65c772229b9a48921c360dfc86be30c1b05464464a74f5df2faa9c0983332b38"
+    },
+    {
+      "path": "src/chimera/command/client/debug/map_config_flags.cpp",
+      "sha256": "431ffbf9f8bb1a0fbce3bd314e230438ffbd4f956885f8987de5e641f16359eb"
+    },
+    {
+      "path": "src/chimera/command/client/debug/send_chat_message.cpp",
+      "sha256": "21034883886080fd72a543d431321b101d839480b8e3bf3ddc609366597de728"
+    },
+    {
+      "path": "src/chimera/command/client/debug/show_coordinates.cpp",
+      "sha256": "469b83a9bf8fee01d9e2b876c8759f0a4c489ae9f2d15f14a843b79249fef758"
+    },
+    {
+      "path": "src/chimera/command/client/debug/show_fps.cpp",
+      "sha256": "d476ddc04f654f322f2486f1344788b095da1c9f9c0a9144c5ef83d4e7294398"
+    },
+    {
+      "path": "src/chimera/command/client/debug/show_timer.cpp",
+      "sha256": "703a524a1a57b1f0a4971e0d88abc52e34a4711f6ab5c31719760cee7d669329"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/block_all_bullshit.cpp",
+      "sha256": "3854e5fbd2b7abdcd421298be3b164f5bfbba3ba08dcc9d43126700d93e337ce"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/block_extra_weapon.S",
+      "sha256": "f1eef6b04d183d2f8c2702628cc495e8b8187062fa83a64dfa54391b0c58e4fd"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/block_extra_weapon.cpp",
+      "sha256": "c9adf7e891eeb730e8ee99c85521aa54a02116f4020b17b274c46c3a237e0144"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/fp_reverb.cpp",
+      "sha256": "3588810a98468af3556fdd7ca83f59dd91c7e1297a8d7ba13c36347d6f8dc0b9"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/set_color.S",
+      "sha256": "5ddd9513880648eee4a03f08c39353098c33f10432c99789587ea294c3b81e73"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/set_color.cpp",
+      "sha256": "d11e564553152fd12fc51dfbf20c7918d85dc7dbc74d785ece2fc39d96552afb"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/set_name.cpp",
+      "sha256": "b15e693fe8a3aa626a730e4349a534b902a971cff5e7293e24ea021ceaee958b"
+    },
+    {
+      "path": "src/chimera/command/client/enhancement/throttle_fps.cpp",
+      "sha256": "8fda2db6c5b652a1020417e67fc01f3242204ceb93eae45db89875d90c492138"
+    },
+    {
+      "path": "src/chimera/command/client/lua/reload_scripts.cpp",
+      "sha256": "44a73d7a2e3c70202733cea1aed120a9a555409bf6216bfe361e28dd585d4b77"
+    },
+    {
+      "path": "src/chimera/command/client/mouse/block_mouse_acceleration.cpp",
+      "sha256": "4dca53bca74724ed998d3aa9d7555b2f566ccd8d0fe29a36d2e4d53787bc1710"
+    },
+    {
+      "path": "src/chimera/command/client/mouse/mouse_sensitivity.cpp",
+      "sha256": "e43a33e9faea675403420175d8edf9fe5a5d858ee56a09328ad3751d9eb22224"
+    },
+    {
+      "path": "src/chimera/command/client/server/master_server.cpp",
+      "sha256": "63a58287e3bdd15227ab3d432524096c8ab0ff46005a10e12ffc60efada5ba6f"
+    },
+    {
+      "path": "src/chimera/command/client/server/spam_to_join.S",
+      "sha256": "616ef9ce9789a9a943db438aff33317adc468a7a064ff5e99f83a349fe41689d"
+    },
+    {
+      "path": "src/chimera/command/client/server/spam_to_join.cpp",
+      "sha256": "feca3f3e3ff3fe3a5de943ea764762943e525f04c8544b34609a671ddb367f5f"
+    },
+    {
+      "path": "src/chimera/command/client/server/spectate.S",
+      "sha256": "70e3b5b7335ac02c6eb1aecbdf745a15439262d53fbcecbbf6ab389a782d20a7"
+    },
+    {
+      "path": "src/chimera/command/client/server/spectate.cpp",
+      "sha256": "3d72c9fbe4eddd643e8a21d6ca529e4c4f8c9d0a9b1a838b3a3e67fc3075b165"
+    },
+    {
+      "path": "src/chimera/command/client/visual/af.cpp",
+      "sha256": "5ec1697a5813a42beef41a347f44314d653e80ed1370d4a50f7c16415f119b83"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_auto_center.cpp",
+      "sha256": "86a9ee33360d41069b162e727895bb14b0e6dd1ad8dcc6a54bcea303a4574eb2"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_camera_shake.cpp",
+      "sha256": "e2b9c1ac57f76360ebd7beda6aff598610fe247f2a70eba1ad848654ceee4925"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_gametype_indicator.cpp",
+      "sha256": "d9d408114aa29ed8969d09a781417489fbe2f3a522e4f38b1d6156f2c71b321f"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_gametype_rules.cpp",
+      "sha256": "4de5366e43c67a8d15ec388990cfa85231a31177c76c141603b96cc73db0ee06"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_hold_f1.cpp",
+      "sha256": "6f59767c377580c8d60f7bbd2dc50f462038fce0d10843fbd86012bc2aef12d8"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_letterbox.cpp",
+      "sha256": "e276a4c32ca91ee745f87b7f2148f5c17d13ef85386e62b8260cc0e396318d6f"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_loading_screen.cpp",
+      "sha256": "98ad22d0d2ed8d3cbe72da5e708ad3dddff3241dd7d4a5356cd985a6561bac78"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_multitexture_overlays.cpp",
+      "sha256": "4024184e9c218abe4b5a112fde6bdbf10ef5e2c1d24b04222c0ceb397ccc6a00"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_server_ip.cpp",
+      "sha256": "32330610d10aa1f2f555c8696e24d8cad4792026975539f019dc14b026d9fcef"
+    },
+    {
+      "path": "src/chimera/command/client/visual/block_zoom_blur.cpp",
+      "sha256": "f1d998663e031f0d1b40ac486bb3fac6a228cf814f1920da94bb15b3eaae076a"
+    },
+    {
+      "path": "src/chimera/command/client/visual/camo_fix.cpp",
+      "sha256": "6f19500098841426b813642cc10ad4dbac2e1c2102620e0aeedadafba68d85cf"
+    },
+    {
+      "path": "src/chimera/command/client/visual/console_prompt_color.cpp",
+      "sha256": "0a5f37e02ed8017f49db47d3a3197c04fbd4527b8a23cf05d31b7203878cb822"
+    },
+    {
+      "path": "src/chimera/command/client/visual/fov.cpp",
+      "sha256": "04e03937f8f15fdaa497cfb973548524b111fa21053acaf39019bdc73689e995"
+    },
+    {
+      "path": "src/chimera/command/client/visual/interpolate.cpp",
+      "sha256": "6b58cae135659cafabe15b401ec7cef61b0eeddbb3163454976860bf28aaf1af"
+    },
+    {
+      "path": "src/chimera/command/client/visual/meme_zone.cpp",
+      "sha256": "799fb0bf6dc64433ce28a528049c6b86dac077d7ad134c24f76c8b47de2398dc"
+    },
+    {
+      "path": "src/chimera/command/client/visual/model_detail.cpp",
+      "sha256": "e114d41a1c40d46acaf44094806b1de33e510a00040235d9b152a638a5f49ef5"
+    },
+    {
+      "path": "src/chimera/command/client/visual/safe_zone.cpp",
+      "sha256": "f8ec40231646ddaa6e9fe16f9751cdd10ff56a849745dbad8cee42f3fec96004"
+    },
+    {
+      "path": "src/chimera/command/client/visual/shrink_empty_weapons.cpp",
+      "sha256": "cee29660a72cb53dd3bed249c2b2c0214c32402591a134ba82f8dbe18bf4a047"
+    },
+    {
+      "path": "src/chimera/command/client/visual/simple_score_screen.cpp",
+      "sha256": "99fab8882faeb7c994baaa23532f26338e288d79216b6f786d6e1cd7d9b29357"
+    },
+    {
+      "path": "src/chimera/command/client/visual/split_screen_hud.cpp",
+      "sha256": "6bb2edf5d774fc8368af9f8e1ffd1fe61087c0a5aef84ab7d2347566c2034024"
+    },
+    {
+      "path": "src/chimera/command/client/visual/uncap_cinematic.cpp",
+      "sha256": "b36f6ca464730c2ad3e74cbe18de3efe509ed7087e47e04b5acd7d22ebc91ece"
+    },
+    {
+      "path": "src/chimera/command/client/visual/widescreen_fix.cpp",
+      "sha256": "278fafabfe06be907af84d8191d98cc3b33ffa9f1d2062c29988633ab1658aad"
+    },
+    {
+      "path": "src/chimera/command/command.cmake",
+      "sha256": "465a51749111254d101b4783f81858851c8728408bf2608fc821d8203d70d23d"
+    },
+    {
+      "path": "src/chimera/command/command.cpp",
+      "sha256": "a92261e77494b9acc2f3d040138dfa7a6587ae5e611d0dbbe4a6b884064f0129"
+    },
+    {
+      "path": "src/chimera/command/command.hpp",
+      "sha256": "32ddea44d3c7c81737ab6f54607cfcb4c2efd4e1bd4c36da124dbc0f91606b35"
+    },
+    {
+      "path": "src/chimera/command/core/chimera/about.cpp",
+      "sha256": "82703ea694c37b47635eee54fd68fa4edde82ba5c7e5b09bc643fd586bcd4b9f"
+    },
+    {
+      "path": "src/chimera/command/core/chimera/chimera.cpp",
+      "sha256": "cb6162c30227036ffb746b8a37c2bd8082ce59bcfd0c63a115807a0f3e3dfd16"
+    },
+    {
+      "path": "src/chimera/command/core/chimera/language.cpp",
+      "sha256": "1b4738111252ec38d26b84d7ce12c4909084bd9497b63d2b0f702ec72e7a5d98"
+    },
+    {
+      "path": "src/chimera/command/core/chimera/signature_info.cpp",
+      "sha256": "a479fe8401d576aefd413d073db7599f945ea5a1bb15e7a9f1f97555a3a033fb"
+    },
+    {
+      "path": "src/chimera/command/core/debug/apply_damage.cpp",
+      "sha256": "f6735017a3835bd363aaa0418795885ed5f82dc21bf5aa82d4c874be4240424c"
+    },
+    {
+      "path": "src/chimera/command/core/debug/block_damage.cpp",
+      "sha256": "e65c0c6832d0c96ed9f4011b5c4e5e0c4f7c10c5d84fd2560958044a763d8ab6"
+    },
+    {
+      "path": "src/chimera/command/core/debug/devmode.cpp",
+      "sha256": "9ffaebf0a2d45f7d666107e97d72329f640a8eb8b8dcd6b92f2bc9897025ff91"
+    },
+    {
+      "path": "src/chimera/command/core/debug/map_info.cpp",
+      "sha256": "ea5ba7c29bb896e2e5e4d637a83b03faf10bbd1ef5d701bc830c140f13c3c3d5"
+    },
+    {
+      "path": "src/chimera/command/core/debug/player_info.cpp",
+      "sha256": "2da4ee2ab03cf29a1fd1d3fdb4a6f6d4a77d0b91693346886236d543bd20bbb0"
+    },
+    {
+      "path": "src/chimera/command/core/debug/teleport.cpp",
+      "sha256": "a9ea539b5e49cfdd3230208f8acb7190dcd87349450e4d12d4ead249c362a421"
+    },
+    {
+      "path": "src/chimera/command/core/debug/tps.cpp",
+      "sha256": "7676a70986d044a3d5bf95df7ed104605fee0ed747a36534dada1b09053a4dec"
+    },
+    {
+      "path": "src/chimera/command/core/server/allow_all_passengers.cpp",
+      "sha256": "e0f6baeffffb25aae4a89d9eaeb810a2213752861e7dc5fb5c58c6677b117664"
+    },
+    {
+      "path": "src/chimera/command/core/server/block_equipment_rotation.S",
+      "sha256": "5ca8bc2e97336264bc7ed835451383e6c9420121d0377d87db4792369eb8f4df"
+    },
+    {
+      "path": "src/chimera/command/core/server/block_equipment_rotation.cpp",
+      "sha256": "ce352335d253988e194af830e46ef309542bfcf4bd984cc933e160012aa92709"
+    },
+    {
+      "path": "src/chimera/command/core/server/delete_empty_weapons.cpp",
+      "sha256": "407c30619533936224ba08d82e4c1d56e1047ac3bc8310d6e2a059c055f6cb5f"
+    },
+    {
+      "path": "src/chimera/command/core/server/player_list.cpp",
+      "sha256": "9d9cc9517bd0ae0e68650faf3e55d9bcc8e8d81250e373c9b2383bf47750d904"
+    },
+    {
+      "path": "src/chimera/command/hotkey.cpp",
+      "sha256": "4468447e61910bf1cba64763b6e3f655b0f34251f4e1acad85db0e6229a5c06e"
+    },
+    {
+      "path": "src/chimera/command/hotkey.hpp",
+      "sha256": "3660ba32380565d260c87424d5d943144eaf41cedbbfc74dfacb857ef5828755"
+    },
+    {
+      "path": "src/chimera/config/config.cpp",
+      "sha256": "ea0a97e68075789dbc98aa7b4cb7144e15516916277d716f65228ce2e93d9866"
+    },
+    {
+      "path": "src/chimera/config/config.hpp",
+      "sha256": "a8b9583ad2fc7a17e42d06584e69cff592912d77924f48dd6112cf2739ca09ae"
+    },
+    {
+      "path": "src/chimera/config/ini.cpp",
+      "sha256": "5edd783434a94bb10bcc5a5a509b92f892d53989f8553ed8ff0782cff89f15da"
+    },
+    {
+      "path": "src/chimera/config/ini.hpp",
+      "sha256": "b45eeabd296584505c1099cfe14676deb70ebda95215b808d6b7b2e6aa6d436d"
+    },
+    {
+      "path": "src/chimera/console/console.S",
+      "sha256": "1a3c1009c726a6ac08c08d280283d99f0efb18d2d289fc13113801e925f76f05"
+    },
+    {
+      "path": "src/chimera/console/console.cpp",
+      "sha256": "dbf1c3afc83dcd4e0ceab088114dda5d0105acd9ac08c25525dca9d153dc86a4"
+    },
+    {
+      "path": "src/chimera/console/console.hpp",
+      "sha256": "274083cb7936496435ad3909cc898648649054fd1574e6b3a0dfde25d2c7b671"
+    },
+    {
+      "path": "src/chimera/custom_chat/custom_chat.S",
+      "sha256": "f186462debd8f202ece891c61fe0243f148863920ad0e0e7f1031d2fe2af47f7"
+    },
+    {
+      "path": "src/chimera/custom_chat/custom_chat.cpp",
+      "sha256": "b73b227ae4b44a9b8ee77bfb2eca01049f7189873a14a88b96e9a0115aa93843"
+    },
+    {
+      "path": "src/chimera/custom_chat/custom_chat.hpp",
+      "sha256": "45b7a8e0fc81a3cea2afdf7f4b2459c3e9c1ef98470dee77d29eb76162994331"
+    },
+    {
+      "path": "src/chimera/custom_chat/emoji_map.hpp",
+      "sha256": "3adcd39418763a7bbf168c719790ac7d19db66611ca55b0f5be7c505289a20dd"
+    },
+    {
+      "path": "src/chimera/diagnostics/perf_trace.hpp",
+      "sha256": "d96cbaa58812a27cefb46ac5b927725270c20128436c4ec00acf9e0b3b262715"
+    },
+    {
+      "path": "src/chimera/event/camera.cpp",
+      "sha256": "1a5dab32ce2790e28b90445c4cfbc7549447caf3b40afca0f046f71281b8dacf"
+    },
+    {
+      "path": "src/chimera/event/camera.hpp",
+      "sha256": "e3417309cb22f2b4390f0a8090cae5f2aca9689f173de3098008cfb29c269cbc"
+    },
+    {
+      "path": "src/chimera/event/command.cpp",
+      "sha256": "ea15786f1a360cba7954b5e45d18f81704db86458fb7cbc3f2fa6bdd69c5358a"
+    },
+    {
+      "path": "src/chimera/event/command.hpp",
+      "sha256": "714b55aed9e30ca21eaab08cb2a3bfd02b88b1582f9a6a55efbeef582787b199"
+    },
+    {
+      "path": "src/chimera/event/connect.S",
+      "sha256": "508ca8e243a9c8f82fe66e1c94e2cc0d8991fed840a36dd1f1b256f3d78541be"
+    },
+    {
+      "path": "src/chimera/event/connect.cpp",
+      "sha256": "45142d52797a80eaea5c3e5f143589615f66147a68e64b1192bdc87edde8a8fd"
+    },
+    {
+      "path": "src/chimera/event/connect.hpp",
+      "sha256": "64e45409e6c18c162f5e2421b5ee19a4b4488eecf812aa962ac448c58d0233bd"
+    },
+    {
+      "path": "src/chimera/event/d3d9_end_scene.S",
+      "sha256": "03633928f91fc2b27ff391982dad1e33e9100c8422188561f57591fc39115d39"
+    },
+    {
+      "path": "src/chimera/event/d3d9_end_scene.cpp",
+      "sha256": "f8b71c8e6e57fad521c4d2a21e304438996138226fc9daa2d59d881c84f220ba"
+    },
+    {
+      "path": "src/chimera/event/d3d9_end_scene.hpp",
+      "sha256": "02673627eb342df3072b80550d69f21a03b10b6f4f0bfc3e49b822b6f119a683"
+    },
+    {
+      "path": "src/chimera/event/d3d9_reset.S",
+      "sha256": "34d87ca7a52b23c3774f1a4442944ec1c6956bd29cb3133805599c4d3257dda2"
+    },
+    {
+      "path": "src/chimera/event/d3d9_reset.cpp",
+      "sha256": "3155b9ec0d648538d9a1fb0016eb24734a4aa3ab4be21d3b07dbd43829c0f26c"
+    },
+    {
+      "path": "src/chimera/event/d3d9_reset.hpp",
+      "sha256": "4feddb6ba2e2ad07edc82bb79ef3b17db31ab7bc55b2528eaa54b0307e981891"
+    },
+    {
+      "path": "src/chimera/event/damage.S",
+      "sha256": "d4abf8b22ca6e307ef3b84e807b992cec51a18d515d6a89d8c3dcd322170a99f"
+    },
+    {
+      "path": "src/chimera/event/damage.cpp",
+      "sha256": "d98f267e5054b9be0a345b4ba64bdc21a7164f7aae7e20c3b65732174adfa172"
+    },
+    {
+      "path": "src/chimera/event/damage.hpp",
+      "sha256": "4bcfa4f9ad85aaa28e0df8c25e2b362284a0e9c4b35c305113dfa4ef4f98a932"
+    },
+    {
+      "path": "src/chimera/event/event.hpp",
+      "sha256": "cd384b5d5b8d9aa6748573cf745666a944fda6bc0a07d2b46032def715d2f2da"
+    },
+    {
+      "path": "src/chimera/event/frame.cpp",
+      "sha256": "f27c6a5b9522bfb3e3c8def6eeefd3b12929db30e4c8212774df2433406c8790"
+    },
+    {
+      "path": "src/chimera/event/frame.hpp",
+      "sha256": "47c5dc711c073a73f37422174c038573c98a539a9fca4efac91c62b278379347"
+    },
+    {
+      "path": "src/chimera/event/game_loop.cpp",
+      "sha256": "4969b739a37d0bc68e240508cdc3fbb2839f5b2a5b0c1618441979f895d63330"
+    },
+    {
+      "path": "src/chimera/event/game_loop.hpp",
+      "sha256": "2cc985a8fcd6e239826cf7527508a31877cc395befa7e442404fe12c6c47412c"
+    },
+    {
+      "path": "src/chimera/event/map_load.cpp",
+      "sha256": "d585b97ca300f6471564fc9a4e7e3d5ca27156fe1fee70db1818e4aae39312e1"
+    },
+    {
+      "path": "src/chimera/event/map_load.hpp",
+      "sha256": "d8bb62a2676712fe3a85ca246345ef51d7c62c119b4999840774c7df21dcb57f"
+    },
+    {
+      "path": "src/chimera/event/rcon_message.cpp",
+      "sha256": "1e6b1cda6117b67dff8307da5e8d7fc2fb0b5fb42c3f9b8db0e63bc9423dbde5"
+    },
+    {
+      "path": "src/chimera/event/rcon_message.hpp",
+      "sha256": "643ec601dba46548b1926c728c4e43ee6406b9170095f780502043976269eefb"
+    },
+    {
+      "path": "src/chimera/event/revert.cpp",
+      "sha256": "b3ffdace7f5ccfbb3e8c4eda635b29d5e6f857552ccab8145f11cbaaae3b54b5"
+    },
+    {
+      "path": "src/chimera/event/revert.hpp",
+      "sha256": "2645c35e95fe37160de4e71c144a196e6ec3e0eff0823a48394c2478be9a5822"
+    },
+    {
+      "path": "src/chimera/event/tick.cpp",
+      "sha256": "26c7255ec8b78e3bee975026b6a8f9c3e967862cd70f97795c62439b0b1f3c43"
+    },
+    {
+      "path": "src/chimera/event/tick.hpp",
+      "sha256": "e238cd316b8d8497d23d2aed26b3fb378161922b2454e64f6c270e147939d19c"
+    },
+    {
+      "path": "src/chimera/fix/abolish_safe_mode.S",
+      "sha256": "8a31b209f794be1ba2c23004a788213e5bf88deb7cbe54d2285a9ebcee485069"
+    },
+    {
+      "path": "src/chimera/fix/abolish_safe_mode.cpp",
+      "sha256": "e043d97fbf3896cd02c181b7bca3b0d0b44933a4001972afaabc560cc0dd4d1e"
+    },
+    {
+      "path": "src/chimera/fix/abolish_safe_mode.hpp",
+      "sha256": "fd1e322831223aa9d736507f34798a6f93397add822de8580b6953c541003e4e"
+    },
+    {
+      "path": "src/chimera/fix/af.S",
+      "sha256": "b7779a9550b6bc9e96cfd18b1ba164d0128ee18e6ac10f49c54b0280af250d33"
+    },
+    {
+      "path": "src/chimera/fix/af.cpp",
+      "sha256": "53cec9c25bd4b2ee56694fa740b56f4409dc4dd2894df9c0465e689cc8cdfb39"
+    },
+    {
+      "path": "src/chimera/fix/af.hpp",
+      "sha256": "c69f8c17e9ec7b7e6a95831a69d6ec735671460abbbd5ae16070fa0c2c5d554e"
+    },
+    {
+      "path": "src/chimera/fix/aim_assist.S",
+      "sha256": "ffea807557c1d72078b3f034d5d61faaa600d1b599b66661e2b676a9381319c4"
+    },
+    {
+      "path": "src/chimera/fix/aim_assist.cpp",
+      "sha256": "9599fb083be4cadb7114c9ec97cb059c1ae8ba4593ab8723dc4e751961762f52"
+    },
+    {
+      "path": "src/chimera/fix/aim_assist.hpp",
+      "sha256": "6f68e6f241f8a273e425e5028697f03e4dd3b0ae718d476c1c6db66cfd676e46"
+    },
+    {
+      "path": "src/chimera/fix/auto_center.cpp",
+      "sha256": "b9ef28367c0e5f8f704134b69371b67a98328853aa3cb25e0ed0dc7f5476fa12"
+    },
+    {
+      "path": "src/chimera/fix/auto_center.hpp",
+      "sha256": "5342420fd7e186cc00f343f234d5a4d355f853622769a0a82a68879d27f8a6de"
+    },
+    {
+      "path": "src/chimera/fix/biped_ui_spawn.cpp",
+      "sha256": "5b9f348c8baf8e033580a5421e6ce4892088836adb0679a7c38a2041b3dc2886"
+    },
+    {
+      "path": "src/chimera/fix/biped_ui_spawn.hpp",
+      "sha256": "ebea1afe646c76bce1274e6d305a71f75c998a23f2f165aa0db4e7e718cbfe54"
+    },
+    {
+      "path": "src/chimera/fix/bitmap_formats.S",
+      "sha256": "9acbbdb42d6eefc46e17af62eacac9783e416f36a01b56614e2b35bde0d300d0"
+    },
+    {
+      "path": "src/chimera/fix/bitmap_formats.cpp",
+      "sha256": "3c82cedf4ee0634d62e45a815d274e9fc28d41ad1a3c544c7400b67d412f1b28"
+    },
+    {
+      "path": "src/chimera/fix/bitmap_formats.hpp",
+      "sha256": "9d3e322fb30309eafbacf5f7bbe534cc10441c67e096932c57e349c84cacf3b0"
+    },
+    {
+      "path": "src/chimera/fix/blue_32bit_color_fix.cpp",
+      "sha256": "8143e99c82026e5a8b5d0788ebcdb1e31e169887a77eb39e7d912c37107e9caf"
+    },
+    {
+      "path": "src/chimera/fix/blue_32bit_color_fix.hpp",
+      "sha256": "595ff29c21bd3aefc3b22ac3aed4c4d4a2e50540eb3f95a5903aa4692cf65bb7"
+    },
+    {
+      "path": "src/chimera/fix/bullshit_server_data.S",
+      "sha256": "dd74f57a00cdc690fb11a282c2dca28413ca1be1d909ca249a40bd30fbee0133"
+    },
+    {
+      "path": "src/chimera/fix/bullshit_server_data.cpp",
+      "sha256": "3b685b147f2cb9d18b7b99de458fbf4b29d9fcb40e9c7e112da9fa70261912d3"
+    },
+    {
+      "path": "src/chimera/fix/bullshit_server_data.hpp",
+      "sha256": "ee8465d458561b77d03712fb48eb2b9e15aede07c3768969203670f62a77fe93"
+    },
+    {
+      "path": "src/chimera/fix/camera_shake_fix.S",
+      "sha256": "00996fe1585aa291fad329b7423c810ccb3ce852fb8d9e62b6d019ab8687aee7"
+    },
+    {
+      "path": "src/chimera/fix/camera_shake_fix.cpp",
+      "sha256": "e2e2b7218dc7ba8db6084c069ff0208521ae579a223bfbaf1ebaadccc63f602e"
+    },
+    {
+      "path": "src/chimera/fix/camera_shake_fix.hpp",
+      "sha256": "f35048a448143fd15de851e95dabb8cb912b729d476ffbe261399435f199a958"
+    },
+    {
+      "path": "src/chimera/fix/checkpoint_fix.S",
+      "sha256": "3e6db5a5aa4dcf06ee1baf68cae0f2f1dd6fdb03995dfcaebbaca05af0dfbf14"
+    },
+    {
+      "path": "src/chimera/fix/checkpoint_fix.cpp",
+      "sha256": "f64df4445a51876013a525e331a8f018d94e80c237f51a6adbb2e1f491d5847a"
+    },
+    {
+      "path": "src/chimera/fix/checkpoint_fix.hpp",
+      "sha256": "f419358018d77078f90f2077e61980f39815ee0bb500afd3a81796ea4aa59969"
+    },
+    {
+      "path": "src/chimera/fix/chicago_fix.S",
+      "sha256": "a0399ccd1d4516ad7c0f2d29e3be137041418153b1c8ea3b708a4be978a22dd2"
+    },
+    {
+      "path": "src/chimera/fix/chicago_fix.cpp",
+      "sha256": "66d5c494163aef93f4aafc1f89b490c96516c24599bfa8ddb884bcb9e51e18d8"
+    },
+    {
+      "path": "src/chimera/fix/chicago_fix.hpp",
+      "sha256": "4ce54370b7e9a0ebd107a0792c9990b32d78f3b169f88250cd1231eefffdb432"
+    },
+    {
+      "path": "src/chimera/fix/contrail_fix.S",
+      "sha256": "04024f2bcc304c4ac8215f76de698e0c0f7177a5e9c0cccae762f5b835c8a5e2"
+    },
+    {
+      "path": "src/chimera/fix/contrail_fix.cpp",
+      "sha256": "62a7576300d0a5aa9ca30bc8284b0af2196945686864917fd74c09bd73380691"
+    },
+    {
+      "path": "src/chimera/fix/contrail_fix.hpp",
+      "sha256": "cf7b90bba5dc219419dc534bc1a460e1284d0d4a612bdc44b7bbbfdfd03c6faa"
+    },
+    {
+      "path": "src/chimera/fix/countdown_timer_fix.S",
+      "sha256": "49cac5f9d6c4f72f0520cb5a13728c2b2cc36630dbe8e60c1bf7335f358b9617"
+    },
+    {
+      "path": "src/chimera/fix/countdown_timer_fix.cpp",
+      "sha256": "90fd0e934322f1dd1dd39f1d851e36048b906942b568caa93e7170f32215266a"
+    },
+    {
+      "path": "src/chimera/fix/countdown_timer_fix.hpp",
+      "sha256": "06dda366e820f4b5fb586666971b228d12edfd2d48e1d709463bc09354e1c53e"
+    },
+    {
+      "path": "src/chimera/fix/custom_map_lobby_fix.cpp",
+      "sha256": "9c414c861e5d8131d629a90465a407aa3384773a48a25fb653d5618922526abf"
+    },
+    {
+      "path": "src/chimera/fix/custom_map_lobby_fix.hpp",
+      "sha256": "5f129f2035f1bcb4607a96256075530b0c9c508cdef84f04bf71a565f24ae080"
+    },
+    {
+      "path": "src/chimera/fix/death_reset_time.cpp",
+      "sha256": "b4a45fc425f5c03025e00050558c30a2bf74b465c372adc3d2fc88aff982f191"
+    },
+    {
+      "path": "src/chimera/fix/death_reset_time.hpp",
+      "sha256": "cc7c249b71f55651bf5454cb868b172cf9980f4263adba18a04688566a740f61"
+    },
+    {
+      "path": "src/chimera/fix/decal_fix.S",
+      "sha256": "d76cc41c005438c79a079e3db65f901f8a49647534b68168029cb5a6e62f6cea"
+    },
+    {
+      "path": "src/chimera/fix/decal_fix.cpp",
+      "sha256": "e3cb45c55b8e29682c7899cc336d5103a4920a070e37eea45c908b47d8dff8d5"
+    },
+    {
+      "path": "src/chimera/fix/decal_fix.hpp",
+      "sha256": "487c5b8dc4a23d87c4b6a78d8fda6fe6c9812a390ff0cc93f0b30128d67721ef"
+    },
+    {
+      "path": "src/chimera/fix/descope_fix.cpp",
+      "sha256": "4c0545e6a4b90ea4e553d6ee489ac840d8a8a990ce529d7f7e9c7f478ed9f84e"
+    },
+    {
+      "path": "src/chimera/fix/descope_fix.hpp",
+      "sha256": "c301985c9e9e8a990d19bb136359210a413edc40c66881a8c1c568cc9fb452f8"
+    },
+    {
+      "path": "src/chimera/fix/effect_shader_fix.S",
+      "sha256": "582b2d26fb82216beb2a6194a598e8890e6b8f75e4269b6e4f8164cedd078391"
+    },
+    {
+      "path": "src/chimera/fix/effect_shader_fix.cpp",
+      "sha256": "8382d79c44d27c39e45104ca7876c9e52de91ab3d91492c254b0a3c1e534e3a9"
+    },
+    {
+      "path": "src/chimera/fix/effect_shader_fix.hpp",
+      "sha256": "e1541c7e829fab0f3df39809cf3be82ad6c9f95740d644979a9ff4183bcd8118"
+    },
+    {
+      "path": "src/chimera/fix/extend_limits.S",
+      "sha256": "401b1e776c36750318a455eeee0dcb7b8ed20abbffd3a785765cd33a914ac798"
+    },
+    {
+      "path": "src/chimera/fix/extend_limits.cpp",
+      "sha256": "085b01af14970b5dd73c1f9ddc7480ee7bcad1eabed7d9d5dae2ea9961aaafe2"
+    },
+    {
+      "path": "src/chimera/fix/extend_limits.hpp",
+      "sha256": "1ca1d55587fbd526c0473d1089cc49ad28e7059550e8cb8acbddf8724bacdcb7"
+    },
+    {
+      "path": "src/chimera/fix/extended_description_fix.cpp",
+      "sha256": "c68b9d510d34dba2db305e9735dddf9da3d3b7f28ec5f423988a330de3f629e3"
+    },
+    {
+      "path": "src/chimera/fix/extended_description_fix.hpp",
+      "sha256": "a7a09ed945d33545ad2e8021756eddc8db821381675fed80240fb73025c44057"
+    },
+    {
+      "path": "src/chimera/fix/fixed_function.cpp",
+      "sha256": "bd1e392ba99ded8d2421790a0dbade82ab4aa79f9bafff51f38b74cc0943996c"
+    },
+    {
+      "path": "src/chimera/fix/fixed_function.hpp",
+      "sha256": "b78f5381b7e0ca830185fef62813ee29dd7b82b59c6733466db2ed70b17c21fd"
+    },
+    {
+      "path": "src/chimera/fix/force_crash.cpp",
+      "sha256": "bc1a3119e9f3987e884c25991535bcb9393f9996010bcae1cd4ac9ea8e934595"
+    },
+    {
+      "path": "src/chimera/fix/force_crash.hpp",
+      "sha256": "1f0f8bad251e1475e66724510df4c1aacafde1f27299bbc02f6d4327f4e30437"
+    },
+    {
+      "path": "src/chimera/fix/fov_fix.cpp",
+      "sha256": "ed2797fa3c0186afdca10f380dbe082c355261fb08f93f640492df2a6b72ae67"
+    },
+    {
+      "path": "src/chimera/fix/fov_fix.hpp",
+      "sha256": "c7b577eb65ad2bf50639e827cac4fc30156e3a15d7bbca6056fdb535bbb05f39"
+    },
+    {
+      "path": "src/chimera/fix/fp_model.S",
+      "sha256": "1f1982a34f63b9d7f17f3af7d00119124988ab4ea05a5ef9e93e89e9932f27df"
+    },
+    {
+      "path": "src/chimera/fix/fp_model.cpp",
+      "sha256": "7dcb84f5d0bf3ea6ddad87e98400a8dd5dfb029e33bc644e42da21ff2aecf40d"
+    },
+    {
+      "path": "src/chimera/fix/fp_model.hpp",
+      "sha256": "b151ab1398dfcbb7ad0ceb0f95753a6ad2f3194424e235aa4cfe8ae9423d4914"
+    },
+    {
+      "path": "src/chimera/fix/fp_reverb.S",
+      "sha256": "08f5a1131dcd64e55e6e72f3517d6574081339c808edc23e15bf02d9e92ca8e6"
+    },
+    {
+      "path": "src/chimera/fix/fp_reverb.cpp",
+      "sha256": "7865e673d8bfafcbd21d1fd823d27289da6f701e6393664877bce0b00547d1fe"
+    },
+    {
+      "path": "src/chimera/fix/fp_reverb.hpp",
+      "sha256": "c60cf58c9e7add7dd0654ac5758af0795078d19dd2ef710efa2eecb7f0ff53ee"
+    },
+    {
+      "path": "src/chimera/fix/gametype_indicator_memes.S",
+      "sha256": "cb4a1221988ca97b3e84dd36f9c9b9780fde2c37712449eec4163b75c4d62dfc"
+    },
+    {
+      "path": "src/chimera/fix/gametype_indicator_memes.cpp",
+      "sha256": "f6f1924a7c05d72444696947e40b4b90cab797e4a9ffa606d41032fd74ca00c4"
+    },
+    {
+      "path": "src/chimera/fix/gametype_indicator_memes.hpp",
+      "sha256": "093f6ce64404f0cbbd5fbe8c37f3393a887ca86305c476348ae8eb74d3d9fd7b"
+    },
+    {
+      "path": "src/chimera/fix/glass_fix.S",
+      "sha256": "4ae548b9218c373700c3a8b6226bc9d8ca77bedc49311edb3e8d8276ccf5cbed"
+    },
+    {
+      "path": "src/chimera/fix/glass_fix.cpp",
+      "sha256": "f9b4da2c52c4cd780eeeb8205d847847bd6799ec82a6d9e33c64fcf287a29d72"
+    },
+    {
+      "path": "src/chimera/fix/glass_fix.hpp",
+      "sha256": "90404f2b1f6d99624d82d7758091e95fe7d4c3a0231c14156fcb46e93ad41354"
+    },
+    {
+      "path": "src/chimera/fix/hud_bitmap_scale.S",
+      "sha256": "28dadfd91152ceb9af8504a99903d94b6b6e4ae732bc97e65c38c0d81cbde0cf"
+    },
+    {
+      "path": "src/chimera/fix/hud_bitmap_scale.cpp",
+      "sha256": "0a9328e1957717c0fca745ad734bd89493aa6040bbe56cb279f688482134f5c3"
+    },
+    {
+      "path": "src/chimera/fix/hud_bitmap_scale.hpp",
+      "sha256": "3fc1b2560f5bd60746f11ab5750c71a6a6255a0a4b8e192067a0af5590895298"
+    },
+    {
+      "path": "src/chimera/fix/hud_meters.S",
+      "sha256": "1e6858cbd83146f4fe7e26c3b65e295280245f5dd31c713f91ae0e3e529a1d2f"
+    },
+    {
+      "path": "src/chimera/fix/hud_meters.cpp",
+      "sha256": "edcc370e1c1e15e538490d91fddf655305d983f851c47cec1f94c120a58118f7"
+    },
+    {
+      "path": "src/chimera/fix/hud_meters.hpp",
+      "sha256": "e808d14b75ef3dae5021d7ba11bbea04b1908a194ad1d8c628d75a66b5af22d6"
+    },
+    {
+      "path": "src/chimera/fix/index_buffer_fix.cpp",
+      "sha256": "83add07b2755f78d131bac1d777e30e9bf8c505fb552e40827159561f5528dd6"
+    },
+    {
+      "path": "src/chimera/fix/index_buffer_fix.hpp",
+      "sha256": "8f0b70d43e71c4d71b99cf104b9467a5eda92b05392bbfaa84492ff0ff14a5f9"
+    },
+    {
+      "path": "src/chimera/fix/internal_shaders.S",
+      "sha256": "799c4449c23ce837906617449f45061a5331a7ca2bc8b352801dbe2197355ae8"
+    },
+    {
+      "path": "src/chimera/fix/internal_shaders.cpp",
+      "sha256": "6a861f195b9516ccc4b496949b665deadc29a2cb22af9b1cb90d8e2e9d523e03"
+    },
+    {
+      "path": "src/chimera/fix/internal_shaders.hpp",
+      "sha256": "c04d7b553f372a8392fea141b800eeaf03ff8f3b9312bb0f81eaa86638b6ab42"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/antenna.cpp",
+      "sha256": "ec24e7a2f1111f4b6c2bd86c1a5c73d625d4d6983cf7b0f028c24e6cf55a882d"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/antenna.hpp",
+      "sha256": "cde800358848a2e131ea7faf079be77e934ee091b9c817d6a23ace088522276b"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/camera.cpp",
+      "sha256": "da9d2e4e35303d6c05175615cd071091b34cd21285efa10d8e7af78b57738014"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/camera.hpp",
+      "sha256": "8e8b197706c2b1a520acd2760a48001aaa254291a8d25af8323d3e2b7a34f009"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/flag.cpp",
+      "sha256": "6117f50cbb234cd3e602f52facec976dea0332f2e7ff4ef946c2e9cde31ada56"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/flag.hpp",
+      "sha256": "f31065a2ecb6869431e55b937a9b149a5de6d729a8404b411baa906e10c8c127"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/fp.cpp",
+      "sha256": "d7e60b311cfd93e422d0ef981ee0e4c8fbdb364b5397fbf21b7acb3a7491b699"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/fp.hpp",
+      "sha256": "d28e3d069b3b7f5e8e3a8aab1663f71ac5a74415fbe0386e2b835f768156f6a6"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/interpolate.cpp",
+      "sha256": "66fa3fe44e508ef6a876aeab3b0c01f4f834cdecb157a60a096c7796020d8ffa"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/interpolate.hpp",
+      "sha256": "7088e8f0aa826abacbd5043950f14a13020e023ed9e9a73871c27bac0aadd0c7"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/light.cpp",
+      "sha256": "3722e75ef6c4ec2297b3fe0426d67523ab640fcdb9fe0d5584c3b3d873603905"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/light.hpp",
+      "sha256": "607527369d726fd17fc67fb91f6cc93fa255cf6adbaa9fe68745baec821c5d6a"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/object.cpp",
+      "sha256": "ada9d825ed8b74126d7eb9cab6fb4d8914553fec5a9724fd886484f41469dec7"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/object.hpp",
+      "sha256": "494c4a5092d20e9b5e7aae88b6efb7b3ce3dbe23808e02573f23c4f6c352e10d"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/particle.cpp",
+      "sha256": "2e7ba11c2e785608da73e27558e146bda66181df7e467ee53ebfc97565308398"
+    },
+    {
+      "path": "src/chimera/fix/interpolate/particle.hpp",
+      "sha256": "69938d03ff87efaf32a82f14e6f3b058c7432f768c46263b0ba05e6b10ddfea9"
+    },
+    {
+      "path": "src/chimera/fix/invalid_command_crash.S",
+      "sha256": "752671e69458e380e9eee7846a41cfee78092e872b617868ceda1ac617c69398"
+    },
+    {
+      "path": "src/chimera/fix/invalid_command_crash.cpp",
+      "sha256": "2ba0c03efe3acca6d748014c38c1b69c45ea3ca0a64f0723da3426f6d48c6a68"
+    },
+    {
+      "path": "src/chimera/fix/invalid_command_crash.hpp",
+      "sha256": "5e21c075886d8e12e02fcb2677d6820fee3593fd44d959a7fbec15280dbeb31a"
+    },
+    {
+      "path": "src/chimera/fix/jason_jones_hacks.cpp",
+      "sha256": "e0f875f38ebaf1a6123a2d42b097f6216eadb3e4d9f025f468f48cf08b87ebb1"
+    },
+    {
+      "path": "src/chimera/fix/jason_jones_hacks.hpp",
+      "sha256": "839c4b83973203199e891c657d5ac6d13bb674c75452f5607d618fed5682fbe6"
+    },
+    {
+      "path": "src/chimera/fix/leak_descriptors.cpp",
+      "sha256": "f685ab3b4e0a139d21742ea7aa22bdd70f21e2bd9d66ebc477c8a0aed341d157"
+    },
+    {
+      "path": "src/chimera/fix/leak_descriptors.hpp",
+      "sha256": "f011593b6b2f02d622b307124797c9364bf2d765976463547258e677feab01ef"
+    },
+    {
+      "path": "src/chimera/fix/map_hacks/map_hacks.cpp",
+      "sha256": "695d5b542501999a16ed3171007c9c134bec7e908d4b28c7d749ecaacc087684"
+    },
+    {
+      "path": "src/chimera/fix/map_hacks/map_hacks.hpp",
+      "sha256": "9b15b7aee380e1513d6bab309f741cf15c30576a9a96154f67028d3468d91f98"
+    },
+    {
+      "path": "src/chimera/fix/map_hacks/map_hacks_config.json",
+      "sha256": "ab8c8c709cadc211cc605c509130b7247a413905e522131b4e6ba75e0fb64bb8"
+    },
+    {
+      "path": "src/chimera/fix/map_hacks/map_hacks_config_generate.py",
+      "sha256": "1b6848988008c06ef2a41d32e430a07f308f52b7ce41bdb6036a37a14ce4c78a"
+    },
+    {
+      "path": "src/chimera/fix/model_detail.S",
+      "sha256": "b20ad3ef55fa169900827ac1d5be09578d8f873f4bcede4d2300f1eced0bab62"
+    },
+    {
+      "path": "src/chimera/fix/model_detail.cpp",
+      "sha256": "3a34437660c8aabde5d8ada5fbfff8ff25549d2aa18171b2f42b0a0020224399"
+    },
+    {
+      "path": "src/chimera/fix/model_detail.hpp",
+      "sha256": "d90bb66ae026668fee31b994d891f2f1a1997520068e4721cd6a77a96d62043e"
+    },
+    {
+      "path": "src/chimera/fix/motion_sensor_fix.S",
+      "sha256": "97b89ec30d5e3d3a1729a7707de36fd4afd56f76817f60c8df840c501107990c"
+    },
+    {
+      "path": "src/chimera/fix/motion_sensor_fix.cpp",
+      "sha256": "a26629b9b11039d49f672d9f3f4a6acde998d41931e27af8fabff93462cc20b6"
+    },
+    {
+      "path": "src/chimera/fix/motion_sensor_fix.hpp",
+      "sha256": "214b20ffb6a2ae2e3baf41f330888ab66e15b1059065801c9a531f44a5c4e3ef"
+    },
+    {
+      "path": "src/chimera/fix/multitexture_overlay_fix.S",
+      "sha256": "e3f5a70604ce368e4e69b9ef3319e23770100baba5c2bf653ebb88768e19c9b8"
+    },
+    {
+      "path": "src/chimera/fix/multitexture_overlay_fix.cpp",
+      "sha256": "653bbf1d11475632463cfe1c9692210ae79dac09746fbc1b75784c637b16e704"
+    },
+    {
+      "path": "src/chimera/fix/multitexture_overlay_fix.hpp",
+      "sha256": "4178d97622cb9799e0cf757caefbfe18a231fe07975b8d217fd531833746a0b9"
+    },
+    {
+      "path": "src/chimera/fix/name_fade.S",
+      "sha256": "8a5da484d2e2f37d5812b120b6f925063a97b4470ccefbc94a2867f7fc2678aa"
+    },
+    {
+      "path": "src/chimera/fix/name_fade.cpp",
+      "sha256": "b28f58a7ba2ddb36ce12b690c26f161935e58f16c73fc1fd13fc41bd886f1aa6"
+    },
+    {
+      "path": "src/chimera/fix/name_fade.hpp",
+      "sha256": "2bc1085351bb0a75eb2c671710bfccb14c8035f0f0286d65f23a68d7d0998571"
+    },
+    {
+      "path": "src/chimera/fix/pas_crash_fix.S",
+      "sha256": "8c6b46b4c4e1fb61010c7f138bf48649a01f15759ba3c3f5df2415a05c57e2f8"
+    },
+    {
+      "path": "src/chimera/fix/pas_crash_fix.cpp",
+      "sha256": "7687cda10b3bbc90cd3dd3abe5d2df9f03c0f0401f45713f72e723f53f14efe8"
+    },
+    {
+      "path": "src/chimera/fix/pas_crash_fix.hpp",
+      "sha256": "dc4228e2a2798721120216ad4c01638459d35b3fa8bc828724ab8e991912dea6"
+    },
+    {
+      "path": "src/chimera/fix/sane_defaults.S",
+      "sha256": "7fb3e1b21c1382d5bac92580c26b2d932a1f5c9e4f0bf8e1de3ff4a3078a17d4"
+    },
+    {
+      "path": "src/chimera/fix/sane_defaults.cpp",
+      "sha256": "c1e2a0c48918402fc4e6ee77e3cb7ae7bc3a1a70c2dc26430823a58542340c64"
+    },
+    {
+      "path": "src/chimera/fix/sane_defaults.hpp",
+      "sha256": "c26f1bdca91396295bcd5dd508583a5f944c883676f27657ce1b3de813464b1d"
+    },
+    {
+      "path": "src/chimera/fix/scoreboard_fade_fix.S",
+      "sha256": "7520d32f3d3e90d9e84884812ebb28075e09566568094955460a20872330900e"
+    },
+    {
+      "path": "src/chimera/fix/scoreboard_fade_fix.cpp",
+      "sha256": "f0dd718ded61e1efb2e186d461a0f6853c9dea55c8ee052506665147e9a7294b"
+    },
+    {
+      "path": "src/chimera/fix/scoreboard_fade_fix.hpp",
+      "sha256": "7981f536887eb98677c37e75cbd4d511c7069846cdcff1b072f2092323f9bc96"
+    },
+    {
+      "path": "src/chimera/fix/screen_effect_fix.S",
+      "sha256": "a28b0efabd3dd02fe2cb6a12279dab90165b045458e4a9abd1080b5dbb3ebc87"
+    },
+    {
+      "path": "src/chimera/fix/screen_effect_fix.cpp",
+      "sha256": "261760312b5bab6e15abdb150dfc9f946cbd8fef6c9b23d238cfcef4c55311d8"
+    },
+    {
+      "path": "src/chimera/fix/screen_effect_fix.hpp",
+      "sha256": "c0c64142d0e20d139327288b3ed6898dceaefde712369fd118c86561d23df60d"
+    },
+    {
+      "path": "src/chimera/fix/shader_environment_fix.S",
+      "sha256": "6e2a1ae73fa32d6d4a861d077537ee33acfb35e4069f978eb19b56fcc6627e13"
+    },
+    {
+      "path": "src/chimera/fix/shader_environment_fix.cpp",
+      "sha256": "6ef0e7d1cdc7471edb90b275276d8a863f10756472ddd83663a34f4a5f34a8aa"
+    },
+    {
+      "path": "src/chimera/fix/shader_environment_fix.hpp",
+      "sha256": "dc2dba5e7230890cb986681cac998f2c6465e74cc5e78a87d2ae5fa14645eb8c"
+    },
+    {
+      "path": "src/chimera/fix/sun_fix.cpp",
+      "sha256": "efd469c81826f5bb88ec8895e1324a2efc032427ead8239625bf4964551e4dba"
+    },
+    {
+      "path": "src/chimera/fix/sun_fix.hpp",
+      "sha256": "dadbf2b759adb067ce7607ae66da439113219564675f4d079c5bf119d6de0867"
+    },
+    {
+      "path": "src/chimera/fix/timer_offset.cpp",
+      "sha256": "225f17813395a5df05578da5faed811e290f8fc3f1960f23d0386c25be1cb7f0"
+    },
+    {
+      "path": "src/chimera/fix/timer_offset.hpp",
+      "sha256": "504f94163baa4529c3b1f672c0c94c2f34cf7f5e0c59e9bdc1ed7d30d032bb9c"
+    },
+    {
+      "path": "src/chimera/fix/uncompressed_sound_fix.cpp",
+      "sha256": "691cc69861d56a80f08b785153babc91e9fad58e5db8f1e9737c94fc5f3ada32"
+    },
+    {
+      "path": "src/chimera/fix/uncompressed_sound_fix.hpp",
+      "sha256": "595247576e3d80d38122aeee3c3e2a741299c7cc27d52d12601d0136a37586c8"
+    },
+    {
+      "path": "src/chimera/fix/vehicle_team_desync.S",
+      "sha256": "c49622031dea5dee653e21b805156390e278eb991cb3a2123206b143b5aaedd3"
+    },
+    {
+      "path": "src/chimera/fix/vehicle_team_desync.cpp",
+      "sha256": "5589d89841d030af98a0cc705c99ee87c1617bec2016a7102c6a1f736ac053fb"
+    },
+    {
+      "path": "src/chimera/fix/vehicle_team_desync.hpp",
+      "sha256": "a1b8b741b057d29298d2e7bba11ac7a656d37a1bf6e86bbd7037003101f23b72"
+    },
+    {
+      "path": "src/chimera/fix/video_mode.S",
+      "sha256": "3b2781c8b50fa20c9673a10db1d25150021a3e01e2672fb4b8164b45dceb079a"
+    },
+    {
+      "path": "src/chimera/fix/video_mode.cpp",
+      "sha256": "9390d5f3aff8fa13928adf9b98656fe24bc283a62921627cf82fd4a43dce8e50"
+    },
+    {
+      "path": "src/chimera/fix/video_mode.hpp",
+      "sha256": "82769deac9efe502617c26e01d301ca62f804b1a424f9efd605fecae0b35c878"
+    },
+    {
+      "path": "src/chimera/fix/water_fix.S",
+      "sha256": "b431d6de2d7af0ec3a1822725eda36f387bd98ea5c916a982f5510c95348e49d"
+    },
+    {
+      "path": "src/chimera/fix/water_fix.cpp",
+      "sha256": "3d8e3eb33802ba5d92316b35d6f4867b01e436d8b11e117042ad6f2d5114785a"
+    },
+    {
+      "path": "src/chimera/fix/water_fix.hpp",
+      "sha256": "3ae80ecc265d4cacccb159fbfa27b3680bd9e51e151b72169a83143f84a8efe5"
+    },
+    {
+      "path": "src/chimera/fix/weapon_swap_ticks.S",
+      "sha256": "ef51e400eb6de818d5a5f6e64c1e7b8afe2e1fae7ad8e520b0399b5da57e403c"
+    },
+    {
+      "path": "src/chimera/fix/weapon_swap_ticks.cpp",
+      "sha256": "5816344cc9f2244cf2aaa5f241878769c1686a76c54e06ae87fcffee28b59b5c"
+    },
+    {
+      "path": "src/chimera/fix/weapon_swap_ticks.hpp",
+      "sha256": "2b1ef6e11db6a389e1f3ecbf3115ac852c87a95c586788208aaf6a0a82b8d1d4"
+    },
+    {
+      "path": "src/chimera/fix/weather_fix.S",
+      "sha256": "5bf3dbfc4929c34d6426489329c9610a981a094388074fe0e0dd1f19ba8bff9d"
+    },
+    {
+      "path": "src/chimera/fix/weather_fix.cpp",
+      "sha256": "8d12b4cb0fd5f966dda2fdc9a699b854247226bcb713626b8b49a00626f0fac6"
+    },
+    {
+      "path": "src/chimera/fix/weather_fix.hpp",
+      "sha256": "f42dabba4d9d49bede832608cef38ba353da0d6d250fbcaaea75fcba880bb01e"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_element_reposition_hud.S",
+      "sha256": "16cc430ef740264cae00850fe42cf14c9c20eb595c5a9d2f88a57415106c3f82"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_element_reposition_letterbox.S",
+      "sha256": "8263c73c08a54123c8dab694f26c965cdf5d3cd8a475e967108ac89953a47ca4"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_element_reposition_menu.S",
+      "sha256": "62c9f60e548525f48f8df7f4334e7fe8d61063a3bbef83ce1bc8683ef3fccb93"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_element_reposition_menu_text.S",
+      "sha256": "d8410e13120aa780d104607a21f57044277841d751e9736764f24bd8854a45d5"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_fix.cpp",
+      "sha256": "51f497837e026f9e82046b970c6914ee11eec9eb0d8a439af38a63e74425cacc"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_fix.hpp",
+      "sha256": "566718e6f67d398231cefa312b7ba8dc644eb6018d3c3c4378df33d00885297e"
+    },
+    {
+      "path": "src/chimera/fix/widescreen_mouse.S",
+      "sha256": "2e951631d7967a7b2cb0fdd0cd6a4fd9573eb44aad58f5acd1406baffe244a8e"
+    },
+    {
+      "path": "src/chimera/fix/xbox_channel_order.S",
+      "sha256": "0aa4fbcf63db16fa161b8e35e1d97417b36294f44fca8e9a2d20f8c5e3eea32b"
+    },
+    {
+      "path": "src/chimera/fix/xbox_channel_order.cpp",
+      "sha256": "ace16b98f539923d50934708478463574a88bd836d3170345eb3aa799ce06ee2"
+    },
+    {
+      "path": "src/chimera/fix/xbox_channel_order.hpp",
+      "sha256": "1b7f9dc6deffd90d0ecbaf82d7f2f4ad2aeb3c7c800c0cda9f23cbd3819766c1"
+    },
+    {
+      "path": "src/chimera/fix/z_fighting.S",
+      "sha256": "1b731c5d53374cc6d3b2efe98aca4f89efddb1831e970a505b4a5a9115ae189d"
+    },
+    {
+      "path": "src/chimera/fix/z_fighting.cpp",
+      "sha256": "2990a57cc59d23ca3de445a5ba404e23513ac027f843d6cca9d72e3070f13041"
+    },
+    {
+      "path": "src/chimera/fix/z_fighting.hpp",
+      "sha256": "ac389430c6f741fae9970d016d8f4ce6ad911d763e5de8af416fe1d143ccd329"
+    },
+    {
+      "path": "src/chimera/font_categories/README_FONT_POLICY.txt",
+      "sha256": "011e916d08742cca19635ee1161c8efb072809a09e805c3dd94645fb1183c444"
+    },
+    {
+      "path": "src/chimera/font_categories/cheats_layout.hpp",
+      "sha256": "d3469f1566a715ce2f5ae08a30b916be2d4c54a29837fcd4f1760b026524397c"
+    },
+    {
+      "path": "src/chimera/font_categories/cheats_text.hpp",
+      "sha256": "576864ae134912383a98ae220e781467a7ab6015de4a9ebcfc3e2749a8c93e8a"
+    },
+    {
+      "path": "src/chimera/font_categories/config.cpp",
+      "sha256": "21680c2aa74cb46b8801d5b5b6a1f298f18784bb6310e96264daa60c257bca77"
+    },
+    {
+      "path": "src/chimera/font_categories/editor.cpp",
+      "sha256": "76c59cc7fe8b8d56969fb5231ebe23d79a58cf40f620c067e32a0c9cbe7cbc76"
+    },
+    {
+      "path": "src/chimera/font_categories/editor.hpp",
+      "sha256": "b92502f39fc0eb2ca69eda86d5a6505eedd00b3d4940c48bc357b49b68afc2e0"
+    },
+    {
+      "path": "src/chimera/font_categories/extra_panels.inc",
+      "sha256": "1081004b7bb418c910543c68d1ee0290ec13b7de7bfcc7524057ea3c9a5b20e0"
+    },
+    {
+      "path": "src/chimera/font_categories/focus_hud.hpp",
+      "sha256": "33061fe10b9c260185675b407802e3bf68ce054d76504bf1c8d0fbe3dbeaff39"
+    },
+    {
+      "path": "src/chimera/font_categories/focus_text.hpp",
+      "sha256": "b74ef9ec9d9052e605cac66a5de760503752b01ebc31337af606f957f4d6a3ee"
+    },
+    {
+      "path": "src/chimera/font_categories/font_categories.cpp",
+      "sha256": "b21f409c3f56654d455f6aabaddde12a498a8a0906f50cde753e1c0cf05ef675"
+    },
+    {
+      "path": "src/chimera/font_categories/font_categories.hpp",
+      "sha256": "d988e985ab153be8c9ebcaa57dc8a2dde7fa6b41e24ac297dcc87b465fb329a4"
+    },
+    {
+      "path": "src/chimera/font_categories/font_family_matches.hpp",
+      "sha256": "2d8c2392109d0793b38a30d0bc78b0169c1329a53da8e61bd5c511e3edc67679"
+    },
+    {
+      "path": "src/chimera/font_categories/font_policy.hpp",
+      "sha256": "aaf9cc39c6364115b6b954b3bded7283355a36d1da5ed15833afb113fc6a84e8"
+    },
+    {
+      "path": "src/chimera/font_categories/font_policy_references.inc",
+      "sha256": "23493a58054ba73c9184909c9516959fad7180b380d99d924809d923a9c91ef8"
+    },
+    {
+      "path": "src/chimera/font_categories/font_policy_references.json",
+      "sha256": "b8705919c8477eb56830f216c75afd239946c150bbe4d2d2c4640626f9171fb5"
+    },
+    {
+      "path": "src/chimera/font_categories/font_policy_runtime.inc",
+      "sha256": "df1294a0580c3203edba793be3964eee172aaa3a026de04600dbaa3e1c57abb9"
+    },
+    {
+      "path": "src/chimera/font_categories/generate_font_policy_references.py",
+      "sha256": "b71a949259bb7679efc42d1148001b412b6daed1d10dff6e3a23e92ac93a195c"
+    },
+    {
+      "path": "src/chimera/font_categories/highlight.hpp",
+      "sha256": "8e647c2447a7feb8f7874975613b6b9aa5c6f6728565958dde39aabfe92ac737"
+    },
+    {
+      "path": "src/chimera/font_categories/map_manager_panel_draw.inc",
+      "sha256": "fad9b282f1389fbf9b7f94fa02160ff331ca9def914be0033bc143b410476422"
+    },
+    {
+      "path": "src/chimera/font_categories/map_manager_panel_state.inc",
+      "sha256": "92a2bb9e85d17e4e31784038ae25384a978a36b948c0dc8ffd55900a950714d3"
+    },
+    {
+      "path": "src/chimera/font_categories/map_manager_search_input.inc",
+      "sha256": "4a2c62597061702415d35b5d12f02c837ad26e27b90c3d554708cb03d7686e77"
+    },
+    {
+      "path": "src/chimera/font_categories/model.hpp",
+      "sha256": "f30af9dceee74774ce7c9d8a3b85b652aba23c945a6695ce3713d2402aaf0904"
+    },
+    {
+      "path": "src/chimera/font_categories/panel_help.hpp",
+      "sha256": "f03a677a422727cdff081acb0fb9cc8876c64e293927df82f690e03e8b742ffa"
+    },
+    {
+      "path": "src/chimera/font_categories/panel_input.hpp",
+      "sha256": "04367335194abd89e7bb509b3e005dcb8d2365d331a97e2d4d7130a7b0b6a59f"
+    },
+    {
+      "path": "src/chimera/font_categories/panel_layout.hpp",
+      "sha256": "1d573359cfc2034745f7e00c692d38073359ab839a2823a78130ef732988b721"
+    },
+    {
+      "path": "src/chimera/font_categories/presets.cpp",
+      "sha256": "c15c999dd7859a96292ec4cb1aa23a9af93d6911514919eb91d0a21336f4322d"
+    },
+    {
+      "path": "src/chimera/font_categories/presets_data.hpp",
+      "sha256": "2ea8aa2b6822908461797f8ab514731aaba0365a7bcb25ef55376f8898640708"
+    },
+    {
+      "path": "src/chimera/font_categories/server_columns.hpp",
+      "sha256": "b206a565f33c31ddebcb4042dba1d44c6e40b2ce27fa54715313f5beaa28a1d5"
+    },
+    {
+      "path": "src/chimera/halo_data/ai_defs.hpp",
+      "sha256": "db7aab0efceb3d264f3c94a7bdb2f908ceaeb15ccda48fa70da6b4936aaa054f"
+    },
+    {
+      "path": "src/chimera/halo_data/antenna.cpp",
+      "sha256": "0b1fef6d1214cf0857ee886f6823a89714110ced764eef33914d228c2648624a"
+    },
+    {
+      "path": "src/chimera/halo_data/antenna.hpp",
+      "sha256": "ad9f310aaae3b1e37de92ba5042d93e9f515f10c1fde6bb1fd737a01ac1578c7"
+    },
+    {
+      "path": "src/chimera/halo_data/bitmap_lookup.hpp",
+      "sha256": "f771d06d67db2ca3e850e7e321f21258870242fd222f8afcea09ecb62cf2793d"
+    },
+    {
+      "path": "src/chimera/halo_data/bitmaps.cpp",
+      "sha256": "0af5d96a4ba6b551ccc2af77edded45926d10b48b3e2494db415cfce7f7a087b"
+    },
+    {
+      "path": "src/chimera/halo_data/bitmaps.hpp",
+      "sha256": "abd474adf481b1edec05e7ddf9a0e5ff5dd1015a12743085326143cd97871c50"
+    },
+    {
+      "path": "src/chimera/halo_data/camera.cpp",
+      "sha256": "dc83efb4b83fe1cadb29f9ed2e64433070f49c62ea1f33bbb2e32481a432b921"
+    },
+    {
+      "path": "src/chimera/halo_data/camera.hpp",
+      "sha256": "da45c7d6ed3f51dff63cd4f3d19a7e4e791af6c32d813e7265976551af9555c7"
+    },
+    {
+      "path": "src/chimera/halo_data/chat.S",
+      "sha256": "6b2b5ba5c0e835aca47d2ab3cc297fd8380840c2edeb9320b82a1b26be60efc4"
+    },
+    {
+      "path": "src/chimera/halo_data/chat.cpp",
+      "sha256": "c871589d2dd6c7ba44f94b0cc5aa642d9653da84edf8a4207e51d71f0b790afe"
+    },
+    {
+      "path": "src/chimera/halo_data/chat.hpp",
+      "sha256": "0fd9e5cdd7d264967f8382e5d0ee5713a7b2f4603fd457efa628697f36738ecd"
+    },
+    {
+      "path": "src/chimera/halo_data/config.hpp",
+      "sha256": "cd1a78d1f99653bae9d6aefad6d3c58c10f362299a42ce829665fda68e5ec947"
+    },
+    {
+      "path": "src/chimera/halo_data/contrail.cpp",
+      "sha256": "3f57bb5fe60d9e6ab590195a42cab3476f66ce567318afc9643b647a7f71f88d"
+    },
+    {
+      "path": "src/chimera/halo_data/contrail.hpp",
+      "sha256": "58771c1645ac62c019f98fe1c2eabedd597dea0066b6dec2519d697ca55d15c4"
+    },
+    {
+      "path": "src/chimera/halo_data/controls.cpp",
+      "sha256": "d82d10abe1511f7c9f56d0ff0a604ef19863472839d98b77025c02bb45ad4d4f"
+    },
+    {
+      "path": "src/chimera/halo_data/controls.hpp",
+      "sha256": "bc33e1c8fabfb15024f16b0a04d5f8e4a94c2b68443d3ec6f0b3b03d12452a2c"
+    },
+    {
+      "path": "src/chimera/halo_data/cutscene.cpp",
+      "sha256": "7b635bf545b2afbdb99d4ac50a2ddf3981c4392e2e832cfd654e52e6c26eaac9"
+    },
+    {
+      "path": "src/chimera/halo_data/cutscene.hpp",
+      "sha256": "ecd36ccf500c0a54d2bafb61ae02e1c119c205ca74b600fb60403ec29afa907f"
+    },
+    {
+      "path": "src/chimera/halo_data/damage.S",
+      "sha256": "4b818cf72b56e5c20c91231359c12dec8c273c3ccdcf60de0d4a92b5f5921362"
+    },
+    {
+      "path": "src/chimera/halo_data/damage.cpp",
+      "sha256": "7ac703c03da39639ec7984330e4366eba13111c0afb0a3276a0ded8a8865ccab"
+    },
+    {
+      "path": "src/chimera/halo_data/damage.hpp",
+      "sha256": "a5e183a5938a5782d0d8d3d6fac7d7f2e7e43dce7e72497f94e67162675ffd60"
+    },
+    {
+      "path": "src/chimera/halo_data/decal.cpp",
+      "sha256": "8c44ae7aa60049397a3c1cb20c78b513be5d7b1d8556367418e731771db4c5f0"
+    },
+    {
+      "path": "src/chimera/halo_data/decal.hpp",
+      "sha256": "35fd33c85829edc022a45a6d7c4936932c48bce4d4c838458b8dc5d58e9f652c"
+    },
+    {
+      "path": "src/chimera/halo_data/effect.cpp",
+      "sha256": "9ebf2dc5751f1c0cd9c49604c6f75f50e9f61d385b7e71eba64fd7aefc563777"
+    },
+    {
+      "path": "src/chimera/halo_data/effect.hpp",
+      "sha256": "7677f6bf4a945748baa244ef0b1962b12544e967a9d3ba5a0bfe9c7885f586cd"
+    },
+    {
+      "path": "src/chimera/halo_data/flag.cpp",
+      "sha256": "5dd3f2935ceb4f07f3db8edf20d61784d9c74d31c7adb20de6422ce92226e661"
+    },
+    {
+      "path": "src/chimera/halo_data/flag.hpp",
+      "sha256": "8e4a9a3d56eb3a424639804cdc1d757736a770017e70f0bfb60ed0d93306e2ba"
+    },
+    {
+      "path": "src/chimera/halo_data/font.hpp",
+      "sha256": "fd05c505b61d61bfd641c3677ab99c2d34f5c64afa9aefa001510af14d4c400e"
+    },
+    {
+      "path": "src/chimera/halo_data/game_engine.cpp",
+      "sha256": "e048b0184b64190da9975cca382848afad0bc4a81e61ed73d69108dd7d387485"
+    },
+    {
+      "path": "src/chimera/halo_data/game_engine.hpp",
+      "sha256": "34b35340566dd4d2df69e2ae02793380f100d00602affc19aa50ed2bba88afdb"
+    },
+    {
+      "path": "src/chimera/halo_data/game_functions.S",
+      "sha256": "09a2b874c68ebdee8d43ff4ca17b5737f29d21e9ded73b7973ae8f972519da03"
+    },
+    {
+      "path": "src/chimera/halo_data/game_functions.cpp",
+      "sha256": "fdea2992d35c71a65adad094f0d88f40c87745b7895a291f13ee979669b30626"
+    },
+    {
+      "path": "src/chimera/halo_data/game_functions.hpp",
+      "sha256": "e16c13ff916a60fc0fcd3c6c4cad4de8033a4359dccf15c0270810e923253195"
+    },
+    {
+      "path": "src/chimera/halo_data/game_variables.cpp",
+      "sha256": "9faa0e84af4c960eef1ae32ff4a41d7172f5a20a1db32eea47e6ad00efd03383"
+    },
+    {
+      "path": "src/chimera/halo_data/game_variables.hpp",
+      "sha256": "f1d1a8bb2177919f96511a73317dc3359ff06ba511aca2e97d2750ed49e84804"
+    },
+    {
+      "path": "src/chimera/halo_data/globals.cpp",
+      "sha256": "19e35c969fbed0e740d381371d48124818fb3f5f64fd4c01339789303a329cd0"
+    },
+    {
+      "path": "src/chimera/halo_data/globals.hpp",
+      "sha256": "1881d6dbd3bc0fcddcc92471d12f5c5afcb6cd925c872fd0cd46a9ab119d7498"
+    },
+    {
+      "path": "src/chimera/halo_data/hud_defs.hpp",
+      "sha256": "45547a5fc0ed1e5e12a3811c9a44cad522563de07d2b293dc9688c0027b6c6da"
+    },
+    {
+      "path": "src/chimera/halo_data/hud_fonts.S",
+      "sha256": "a0054053e54fc47025248bed5f15e8b49f243a7578a5c007b6d4dbad55c867f0"
+    },
+    {
+      "path": "src/chimera/halo_data/hud_fonts.cpp",
+      "sha256": "f1d0b6394b0471223f7130af7b778e662a30541385dffa5b8982c163c446148b"
+    },
+    {
+      "path": "src/chimera/halo_data/hud_fonts.hpp",
+      "sha256": "25ca9fa8288b9b97ae70eb4d03535f7213b048a18055ebeb85123e0361862214"
+    },
+    {
+      "path": "src/chimera/halo_data/keyboard.cpp",
+      "sha256": "74f0b7f73c1286a6eec2f0ad8763cc02ea34c9a666716ffebc51c0776bd13326"
+    },
+    {
+      "path": "src/chimera/halo_data/keyboard.hpp",
+      "sha256": "ae2b8b3f220a7dee8917e8d3145291f3f0ca8714337081f8458e7a5eb3b04437"
+    },
+    {
+      "path": "src/chimera/halo_data/light.cpp",
+      "sha256": "136de3d23e6366c7f1fddcc8c0e4c0035afcfcfe9470d10165c91e3174736e23"
+    },
+    {
+      "path": "src/chimera/halo_data/light.hpp",
+      "sha256": "8844fb17fbbf13883d5b166ef73af3995b503317b69e369d3ddc9406448334a7"
+    },
+    {
+      "path": "src/chimera/halo_data/main_menu_music.cpp",
+      "sha256": "5e224eff59bf1c5d1731fc6557098a313538ad2c932b331755c7571c85fd260f"
+    },
+    {
+      "path": "src/chimera/halo_data/main_menu_music.hpp",
+      "sha256": "fe0f9255584989dbedd55b07577a052a6eeaa5cfdfb437a1c30f725bd5933b9d"
+    },
+    {
+      "path": "src/chimera/halo_data/map.S",
+      "sha256": "293929233c5a7855f0d27dac2aa076d5406ca3dcc02b629503d644c1da1cfe4d"
+    },
+    {
+      "path": "src/chimera/halo_data/map.cpp",
+      "sha256": "71c3655790de0de68f1d89e57c4850956f8bfd66512c6da235aaa648d0004b29"
+    },
+    {
+      "path": "src/chimera/halo_data/map.hpp",
+      "sha256": "101f04237e58bdfaee2588d3df9fd97773f48a7ac3bc63fc05d83640ea95aa4e"
+    },
+    {
+      "path": "src/chimera/halo_data/menu.S",
+      "sha256": "d378c3a9cffaf303843f32c31939627b131ccb6204d533c7e20be15ff3c1b53a"
+    },
+    {
+      "path": "src/chimera/halo_data/menu.cpp",
+      "sha256": "ccf27c867b5b36e81a9ec97c9db10352e9f3dbfbc49b64ee000c060db426486f"
+    },
+    {
+      "path": "src/chimera/halo_data/menu.hpp",
+      "sha256": "6631a96dd7d14b6889cc5edcc7381f070a2e488140e761cf42b6263d736bb11f"
+    },
+    {
+      "path": "src/chimera/halo_data/multiplayer.cpp",
+      "sha256": "763ae9522d844a965b8cb4e91824bf7124802c2aa100605d1a081c4116a37e1d"
+    },
+    {
+      "path": "src/chimera/halo_data/multiplayer.hpp",
+      "sha256": "e7a056ff1a267c6cdc6089246cb9499269b1b9d96ecbec6975cfe4d8faa764a9"
+    },
+    {
+      "path": "src/chimera/halo_data/multiplayer_labels.hpp",
+      "sha256": "dc62ff9d31559bc446207ca9239e271d9407f946c625c390dfe26f35131eec3a"
+    },
+    {
+      "path": "src/chimera/halo_data/object.S",
+      "sha256": "be318fcd0dd29e2faab8e52e1a8e95a62e81d81122fca688bd07440395b53b6c"
+    },
+    {
+      "path": "src/chimera/halo_data/object.cpp",
+      "sha256": "f5efa70d31a54accddfa6944ca6f8cace1b59ec15e365dbd51437abd2018ea4c"
+    },
+    {
+      "path": "src/chimera/halo_data/object.hpp",
+      "sha256": "a12e686d89656f13d1575a266083d161d1c261cfaba8441a9c4d339c193b8548"
+    },
+    {
+      "path": "src/chimera/halo_data/pad.hpp",
+      "sha256": "b03245b502aab3f3aa8fdf24a770795baae0f5adfff359e7bfce59fe68547c16"
+    },
+    {
+      "path": "src/chimera/halo_data/particle.cpp",
+      "sha256": "d9c7195dfc0644ac24f6a2afb85391c889ef73542d994e0a3623fd89150bda9e"
+    },
+    {
+      "path": "src/chimera/halo_data/particle.hpp",
+      "sha256": "0aea5dd681359458d35c397b5b7209b339cf986ad8030e05b5098ad2408d0185"
+    },
+    {
+      "path": "src/chimera/halo_data/path.cpp",
+      "sha256": "334cb571d04dc6f6f1304489402d70f0da76a305a2ac94daa0d11b888a953300"
+    },
+    {
+      "path": "src/chimera/halo_data/path.hpp",
+      "sha256": "b6ea0b3817e6d8d2a79cc785e681fc3660fb26064f5574a769d5bb3d6eeafa0a"
+    },
+    {
+      "path": "src/chimera/halo_data/pause.cpp",
+      "sha256": "aeaa98baabc6dc12f72295351644f7f603fa8048bbca5f7b45ff623fefb1d64b"
+    },
+    {
+      "path": "src/chimera/halo_data/pause.hpp",
+      "sha256": "22ab5e13f4f6714f2a439add2444020326927b1c2b502df934c1b8115bace815"
+    },
+    {
+      "path": "src/chimera/halo_data/player.cpp",
+      "sha256": "3f2c330920f2d143cc6713c202f1c9c6abbb7fbabf26ba1d698e401183f2f054"
+    },
+    {
+      "path": "src/chimera/halo_data/player.hpp",
+      "sha256": "51c39deae84adf89031a1deacf7c41fc019045df8ef4cc8e5f23e352fbdc2293"
+    },
+    {
+      "path": "src/chimera/halo_data/port.cpp",
+      "sha256": "827a32048cc625c0b1c4ef2728570e59c04327cdc8662ac34e82dd17319bfdfa"
+    },
+    {
+      "path": "src/chimera/halo_data/port.hpp",
+      "sha256": "c8315f29f7079660a04e776286e49dc95f286e1d8f99e96ecd2c666c4edd20d8"
+    },
+    {
+      "path": "src/chimera/halo_data/rasterizer_common.hpp",
+      "sha256": "8d38f3aa035cf901731676115f71c6de90dc76b07b69ec6cb7e10b104db26dd9"
+    },
+    {
+      "path": "src/chimera/halo_data/resolution.cpp",
+      "sha256": "cef4bd6d78b71f39f176b1b046d405bf2728e5dbd547153f09bbb12cd816b70d"
+    },
+    {
+      "path": "src/chimera/halo_data/resolution.hpp",
+      "sha256": "4c7020936e78eb6a59b870afe775adbef5d29261f97f9ff152eadc3e2491310e"
+    },
+    {
+      "path": "src/chimera/halo_data/resource_map.hpp",
+      "sha256": "d32c5ecae69b974fa57ea9b5026fd24a41e7dd34ce451e4f189a253c95de518d"
+    },
+    {
+      "path": "src/chimera/halo_data/script.S",
+      "sha256": "ccc93477a0179fd1410e3814ea2713a2233e6a224bd1b42b0c16305c1f70f8d3"
+    },
+    {
+      "path": "src/chimera/halo_data/script.cpp",
+      "sha256": "292990db5e3bf9fe5bf7efce7d41867e4d2fd9fa1c504c972dd48acbdbfa5b1a"
+    },
+    {
+      "path": "src/chimera/halo_data/script.hpp",
+      "sha256": "1c9f65ef76f1514c3d0da4e032311d0993c14da9b0c6f8dd193755f8c9297ad4"
+    },
+    {
+      "path": "src/chimera/halo_data/server.cpp",
+      "sha256": "11e83bc4a20aeaffaaefbc13a0e395108a2f68e7a0b437d15bf7a3452da4d3cf"
+    },
+    {
+      "path": "src/chimera/halo_data/server.hpp",
+      "sha256": "f292354e40fa16aa3053c4b71c6b9ae05630f91d7da6330fdf7ed07395bbec3e"
+    },
+    {
+      "path": "src/chimera/halo_data/shader_defs.hpp",
+      "sha256": "a45eef343efba7b9bf3e6707a9a466296b7f0100ec02455d5af9f1e1cb2b90ea"
+    },
+    {
+      "path": "src/chimera/halo_data/shader_effects.hpp",
+      "sha256": "ee8146ebd5f4522f4c67accf30b0d23b9fb0877e8bdb5f50c07edf3ba0707214"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/fx/EffectCollection_ps_2_0.bin",
+      "sha256": "caa4b80d8a39e91041a48c420de261921c4f377dfb59e06857fa239382d75b27"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/fx/fx.bin",
+      "sha256": "696ef1b937c9671a189d7c74a722d20f1cad7af8555c2e024750ac2c6d55d90c"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/generate_shader_blobs.py",
+      "sha256": "fa9750599178f25728a29c496899e13adb9d64f919e3a1e05e59173709f64bc0"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/generate_shader_transparent_generic_blobs.py",
+      "sha256": "5808568585c743ba48dd6e124ce7741351a55f4e8bcb6d121f2f3f36e3c2ac8a"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/black.cso",
+      "sha256": "5084dc1c28938340513a4ec07d330e0f5bded6e7259706fef430371f53357ed3"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/decal_add.cso",
+      "sha256": "e250b7e6f2a192543f40e530b4e75ba6df99074c780b41b84eddf231d8427e03"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/decal_alpha_blend.cso",
+      "sha256": "c983bf66217b385be9aa33929ed5a619d2e01d73a4d608d3bb0e736aa8eef96e"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/decal_alpha_madd.cso",
+      "sha256": "1b52187caab5d7ce8f7a69411ad1c4397ef173350dd90662fd24085bcd378a8f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/decal_multiply.cso",
+      "sha256": "d5b45163d05676fe8d7166ee68d8dc060079672687f6a68650134e0325babbb7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/decal_multiply2x.cso",
+      "sha256": "1bb9b07cd11b285c5cc6df486dbdb41debb5076ce9e2c16ccdfd4a5e59852bad"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/diffuse.cso",
+      "sha256": "b042eeb135c76c5ab63c90ba16c840aa65b5226bc7a6ff881f29f20306a61f92"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_nlin_tint_add_z.cso",
+      "sha256": "f4e010f05a0b3ab3169f1585b16f2d706cc3671af89480a235a7db72d463ae57"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_nlin_tint_alpha_blend_z.cso",
+      "sha256": "f1637774e6fab1dc2a064ff4f29f9141857dcfd4275bf379482dea054ed5a915"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_nlin_tint_double_mul_z.cso",
+      "sha256": "6ca4df094d5eb9efc6a985a9be5473cd40b17bab4b8afd30aa52b8228aa6c969"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_nlin_tint_mul_add_z.cso",
+      "sha256": "e696d3e1ff636f6e3586a836f37c0394a34d6aaf254961c9a93b14357e3272d8"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_nlin_tint_mul_z.cso",
+      "sha256": "e309692ba176f8bf62a9c04644b4f7ef2752dee4bf37f53632a2554586fc4f86"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_nlin_tint_z.cso",
+      "sha256": "ee7674233b9569d9e41dd4870da412799f2b81d31e18bcbc21ac0a5964ab8002"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_normal_tint_add_z.cso",
+      "sha256": "a6daf04e6ce340080800070b903d978b1c8f60a1d4d04ac467e5645b5ce3b4ed"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_normal_tint_alpha_blend_z.cso",
+      "sha256": "01536a8c2579b48f471376bcf6e7ca1fde0c0411d307ba2f5301495231d6fb8e"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_normal_tint_double_mul_z.cso",
+      "sha256": "440926af9a76d19115cbfb3cf39ec16aaecd7fcd6724b531545626464f1fbe0f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_normal_tint_mul_add_z.cso",
+      "sha256": "8d6d310518b54663dbfd982bf6bac6609ce74b75c43fe80fe4c32af91eb43972"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_normal_tint_mul_z.cso",
+      "sha256": "f5ba2f7388adce022435dd28226f6ea895bfc387061bf6c0cceb3c546414bfae"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/eff_normal_tint_z.cso",
+      "sha256": "69b1a19078057bf99346cf28b468c29078639df6e164dd4b00b650d85d347676"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/fog.cso",
+      "sha256": "5a6a9f16a39b39bec7b9da85641219b374cc58484e4f88d821c59f50cb1b1345"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/fog_akill.cso",
+      "sha256": "2bda6da8333840cc5cc29707f729c11cf86a509557ede09905258aa0ec41d0a5"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/fog_screen.cso",
+      "sha256": "8bb8e2ebec07ae49d024dbfe5bed908d2905588565a1af5c8f995a7ca141edc7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_00",
+      "sha256": "668e3851b646bacaeb01f04f83118bc6daa7d2216e0f0c3e1125dbe78386f145"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_01",
+      "sha256": "8756348715a9b60eab0d6f66b1d9962c7b60d455473c62f42c50c840c03c8e07"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_02",
+      "sha256": "0989e53258a62b2679ae83a20da8a7091e8ba2cc57ded82fa83080d5d8579976"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_03",
+      "sha256": "954dc84a161c03ffda36badadbce92520de0d8a7b9f7b50e3c43ede8f3569a0a"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_04",
+      "sha256": "1e7060c0db3b05bcf2751c4aaadeffea0a1bef4faf4cb84a449a6c1974e6252e"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_05",
+      "sha256": "3ae55e47768b497559dc79a57969d514eb083673a3ecdf0e5663ad339ffa50a6"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_06",
+      "sha256": "4a59344332756c3fbb79daa899b79909e3a636846ef5a5fe8558426b9a62062f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_07",
+      "sha256": "14ce3121d1cd37a80e8be8711cc280f65f630e3e995deb94253bad615abcf02d"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_08",
+      "sha256": "1f563638854b8304b71795aa2877fb6f813d9bef8c9ab912f68ff03ed7b0f87b"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_09",
+      "sha256": "5476b0d1efe7c23ea0a783e2f36546be35a752f61a9cdba82732bc656324ea2c"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0a",
+      "sha256": "261c5da35fc8f7bb6778fb412391361f44c7f4cfe35ff2b06459ee90741e1bbf"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0b",
+      "sha256": "bf892180cd02eea97c4c105646b3c9db9d959edb8cd6c0f3a95bc2d911cba4b0"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0c",
+      "sha256": "a4ba936aad80a45637efd959b790ffe0c75fb39629dc7088c10d2db54878b85f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0d",
+      "sha256": "5500b202ad5f01a44baf7cfa53ae99b4c00f6a2ef56aef188e16bd3031f8c3a5"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0e",
+      "sha256": "e7d0236fdf5c8c7a1a1dc638f80e21724f6bd28e10e618463adc3fd39b198b2a"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_0f",
+      "sha256": "b8c34aee7612adb9bb84d40e26415b431173c625cf4a5d8b3e12a0a0e02d3fe0"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_10",
+      "sha256": "d4c641ec0fa5dd8d6ec569e054f0cd6a86dfe6cc96ddc69f9009e5795fa1006d"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_11",
+      "sha256": "d9ddc91f7d180304e59af4587b99b26f8c1d05a0142d9c4a2a857b39d4489659"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_12",
+      "sha256": "0a107144567705f195ae388d4480e869229f91f21c720fadb9786f56e8f38bf9"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_13",
+      "sha256": "e644e8961cf59b3d5c12b16d640c2048a97c5c872e8329ef31bddeb3903a58ce"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_14",
+      "sha256": "9d87e8c8f695175bdc2511e079eaf1b17b6842b3a6037a9fc6248ce85fb74a5e"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_15",
+      "sha256": "4ab8359f21a5dd1e87a0919c2106f48dd909231af9b4c47f2b24aeeb51e1d143"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_16",
+      "sha256": "ac14c4795e0cd8d8165916f282e737bb220e16bc69b4bec298466161bd6fb163"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_17",
+      "sha256": "8599cce12ebdd270ffab8b83f39b3b43660a79bfce9c04adac609ef14b763448"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_18",
+      "sha256": "8599cce12ebdd270ffab8b83f39b3b43660a79bfce9c04adac609ef14b763448"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_19",
+      "sha256": "44d7bcbcbdb79bc784b7cbd9dfdf608c5f2efb5637aa65673fe1aa537104e1d9"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1a",
+      "sha256": "603f4f70768b148348e4fdffcbd0d41518990f949dad1d9cbd4bd3bce53ac8f9"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1b",
+      "sha256": "76f1c3cdfaf2d89341cdcb90198250298211b843c611bc342dec3223e382f835"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1c",
+      "sha256": "e91d26f406624d1e688388a9b0c78d4e3f81250a39c1c638cfb6b1aa036e9e4c"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1d",
+      "sha256": "7bbd285fb3383456d7c3abac1ddfa65a85f77f03b8ca58850b8f6e42143b8398"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1e",
+      "sha256": "9ade64d3c0789d1d3e0d3da0867f9072920512c85dd12021d267422d24152f0a"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_1f",
+      "sha256": "95e1e64e68c8a3fd79cacfb296a7bb838a8ef5dd16d5d4778e494afc38a3d6d7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_20",
+      "sha256": "54e60206b640775744c5105b2673c4a3dae5dec57af96582db882f54d4c7ff9e"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_21",
+      "sha256": "d20c06f63e1442de98a6743d137543593095d227851bf0568a26425ba52d7040"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_22",
+      "sha256": "0786336e9953de1b6eee8d542eecfaec8f979628afb2754bf0946415ff496726"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_23",
+      "sha256": "e7a5b9049d901e5170dee587ff94323867abed79b2e72f4ba49b13b2c5586b0d"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_24",
+      "sha256": "7e582985f42ff5eb4d897f0b8f4403395b3f942f5c226d09717fce4d6a083497"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_25",
+      "sha256": "6ecded894cdd59e9d0d6349f3c87368f7e20a3d67f36494c97235acd7da40517"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_26",
+      "sha256": "e72e4c9880fc50d7974f0e9f1df9ad95df2f0d7856066f34f8b2affb94826c5c"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_27",
+      "sha256": "60c1ebdeff6f6575b45979ff3b924c9881d36444b9cc7ac2405eae5a13db10d0"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_28",
+      "sha256": "d46f436da0d8113ffb8557cb56e9cb38e0267f3d38ab7222f8687f39cc0ad008"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_29",
+      "sha256": "4dcdc86e7b6d456044b4aff70ad39bfdbc952363c8ed5788f68c510b3f82f296"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2a",
+      "sha256": "95e1e64e68c8a3fd79cacfb296a7bb838a8ef5dd16d5d4778e494afc38a3d6d7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2b",
+      "sha256": "efa5cf347feb21d37a2558c0e526546c625a6891346a20e58b57d86eb66d9525"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2c",
+      "sha256": "91acbef31ca4324f5c8de3c36c7892fce7b098726836002985a50267f72a06ff"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2d",
+      "sha256": "953d28ffd2e0c872c5b4cdb7727d749c207d1d266892250cb08066dcfd906ffc"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2e",
+      "sha256": "f9901a9f1cebba789beefa7ef0866139c70373b326fda1fcc22a1e5257e6a681"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_2f",
+      "sha256": "10065282424c66f5c517533fcd68e657c4741e2876cd45d42212ba5169b9cfea"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_30",
+      "sha256": "c7f0ac819799f4e870ce0fde25579e79b272001e9551a6b16bc9de71b950a6fd"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_31",
+      "sha256": "8599cce12ebdd270ffab8b83f39b3b43660a79bfce9c04adac609ef14b763448"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_32",
+      "sha256": "0bdea37d1ac8426c2a42ca32b7979d70400573836c65a58004ba8f67f2cb99d0"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_33",
+      "sha256": "6a1b9cab7572a1d098cd11daec982610ed847cee166ca8204e817a9e4084d721"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_34",
+      "sha256": "472dc2b00c40b518573e74d997d8bb456d305071bfbcf098dbce8261bdc9e9a2"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_35",
+      "sha256": "6c293807271153486bb33518ad60374e3d2f20b70ac813d6e2bc50ee26089ec7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_36",
+      "sha256": "2b9cb74e407478f5bfb1c2a99d9b117ecf9f0d585c0ed5d649ab680a3d9144d1"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_37",
+      "sha256": "22a428718708aad10e1515db56b8c3e52a01bcd1e270504deb337c7747d5940c"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_38",
+      "sha256": "0623c139b153480350fc6ec580bdfffcd7912a8e8fa0bf1e5461411395a39450"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_39",
+      "sha256": "62309068982278b94efa472bd8b4ed64ec806260656d35fccbdbefea64993ac7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3a",
+      "sha256": "607272b8162eac9a76d8ad812e7105a659b2e8c7f856a45db58a9ffb84063afd"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3b",
+      "sha256": "16a7f17fb5266b0c3498042e5a5c6f778874de258cd83560fded5179fcb5470b"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3c",
+      "sha256": "4e5f0b499106c0afee98d8f4ef7d1475aaa993efe7a5a5e4fe9e4927abee54bd"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3d",
+      "sha256": "a7c8b2387dd830102c431d34f43cce75672904fe2a9d0d6b4dfe4014c90d8628"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3e",
+      "sha256": "2ce2e2c9c3a9d3176db9eb4761f923ab4d8a5b187b5b609511eede3a452dbab2"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_3f",
+      "sha256": "e581ee4b5c61a24e20358e988ddbd5aa39924adcb084efd7ed721a55d2650219"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_40",
+      "sha256": "70b319d89289174955e1cf793fd99fbb73210aff915640e4bb9033ab4a4ec630"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_41",
+      "sha256": "84b24a5c2e6b98f9a3da724a423b846a6855b84f7e3643aa9b697080c1d76e19"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_blobs/shader_42",
+      "sha256": "62d152f638cbf797ea4d853494538e41e9e5ec1fcf46934e9e5dab46484e28db"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/generic_hashes.txt",
+      "sha256": "ae6ac9c2fb60f83c302c8b9952c45bb2dcb95f7c1e45b6fd8fe61ce89a7bd990"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/decal_shader.psh",
+      "sha256": "c57ae63b9b44d0baabab7a56d1cf26caef7d65736091d16686f4a8a293be00a8"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/fog.psh",
+      "sha256": "4822d131afdc4893ed567283d45001be6dbb89541bfe617898b170ad2c0d0bb5"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/fog_akill.psh",
+      "sha256": "0456266673e1f3f08a483b35d398520104530f63876e725391fce3bc174a7d07"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/fog_screen.psh",
+      "sha256": "f61cffcf97e410c643e1350e183713b04852f26899e88bdd0042093ec74cc8cb"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/hud_meters.psh",
+      "sha256": "9a3d0761399090feee46790d041203c0eec6748a58c8fd096a45b2411f156fc2"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/shader_transparent_generic.psh",
+      "sha256": "52b260820c90a46920a64f146e1a4450eeeaa7d9ab83b36c491ec88f38629e5a"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hlsl/shader_transparent_generic_2_0.psh",
+      "sha256": "06cd93818da75a6b930729cbd9e09f7f67f452d016ca582e01c4bab4e8dd2c43"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/hud_meters.cso",
+      "sha256": "c2e486faf7558ad2e2ffe1830c4348f4c0d57805e7d8a341540aeb741c770539"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/modulate.cso",
+      "sha256": "54611d888f2aed142b19c984c2f7b9565943f53485aff6d7dabb5b31c49ba212"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/occlusion_test.cso",
+      "sha256": "57aa5d620330a1b42100646ebc0ac3fd7eba0d88e00ad1b0cc2c524e62fe385d"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/texture.cso",
+      "sha256": "6e9cff4a6db09e73517b977292280fa1105b59f105234ccfd60df0e0116c1cd6"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/transparent_chicago.cso",
+      "sha256": "e000baf96ca38aa636d3e51d9ebc44c0619164b254882f19da1df9da43d37d8f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/transparent_chicago_cube.cso",
+      "sha256": "748a794f9e9339cb07a92f58a9e1f28fe71a2ec64401b0afffa7758eac4a2822"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/transparent_glass_tint.cso",
+      "sha256": "e905ff21ee97fd4490c8b796e0f65c144486468d90e94502c73f6dbd40d9f351"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/white.cso",
+      "sha256": "ba72e0f992f91e8c439ff4edfcc2ae9bb097040a7e28d0b77a3ad5331ef7b286"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/pixel/white_1_1.cso",
+      "sha256": "7f370d2b39806c4b964fe442b7326df43dbd179ab4cf7381fdba42de16f18fac"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/shader_blob.hpp",
+      "sha256": "01bc79f34d0b4b572ce1b528a0abf9bde338d59c0bdd79528952dd5caf4a4fb4"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/shader_transparent_generic_blobs.hpp",
+      "sha256": "18b06b776401e3326b3cd330b79e8077913f30feeb15ecd93f8f3f00265ca525"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic.cso",
+      "sha256": "9119889905a268801e67ca1db4b552f2b1c0bcdde0e90ecfb5df582c010008c7"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_lit_m.cso",
+      "sha256": "6a36592c6d0f34a72c125f1d462d02630bd6242264957bf2e7965cfeb54df3c6"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_m.cso",
+      "sha256": "5d9d49a8d4603a7f6bbd2b2381bd24d8caa8290153f69daacc79c34b3e0bab4f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_object_centered.cso",
+      "sha256": "cd2d5fc4632db2c402d34f106de65106bd395c1333abfb5ba3ea966ee75cdf5f"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_object_centered_m.cso",
+      "sha256": "04956e762483478e380d6799a54279b1512e34897aa920535852b846d0adce95"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_reflection.cso",
+      "sha256": "933334e063f44a89f0161a9f1070b9fb3bdd786681e0e6f83dfe9b9c808bc5ce"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_reflection_m.cso",
+      "sha256": "e2435423e661807dcee1437302d167545ce3c75477299e0b9a88adc9611cf570"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_screenspace.cso",
+      "sha256": "1b62472a07364dad158f682227f16cd46bbf67644f7d980d623894761d889036"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_screenspace_m.cso",
+      "sha256": "c4e8c18089f6c554083d4b2e0993763ff1f2630c81058531eb45893d9eb6f675"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_viewer_centered.cso",
+      "sha256": "c51c1bca6219d499fb1a6867818a06a0c596654577e21d5eb9f590e7df053300"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/transparent_generic_viewer_centered_m.cso",
+      "sha256": "8da04b82ebf76e8a1ce78ebe18a1b184279e69b445d35259528171dbc4188be6"
+    },
+    {
+      "path": "src/chimera/halo_data/shaders/vertex/vsh.bin",
+      "sha256": "92cb2b641c2f51651ea571eb28b847962a9d7a2d9dfdf4b7e9555bc98f4eff22"
+    },
+    {
+      "path": "src/chimera/halo_data/structure_bsp.cpp",
+      "sha256": "9705681b6ecd649a11acff091c4496d13919386514ab07bc4ed1aafe0e03484d"
+    },
+    {
+      "path": "src/chimera/halo_data/structure_bsp.hpp",
+      "sha256": "72a348acbad2ddd7e1eb659b2f5649db3ba501d09d7bfb8ab850fbb14f4fb882"
+    },
+    {
+      "path": "src/chimera/halo_data/table.hpp",
+      "sha256": "939e5ccdf2d4239b2788cfee072145f3cad7fd1a8174a7e72b982a6f90aae625"
+    },
+    {
+      "path": "src/chimera/halo_data/tag.cpp",
+      "sha256": "5e25cf850b9d86b1a664a4f2b34b9efda931e2e180ce7b83555b2b0878375b50"
+    },
+    {
+      "path": "src/chimera/halo_data/tag.hpp",
+      "sha256": "3a2dcd0fb775ecf78024942e8807b06bc74547aeb7704e53f2b4c769a0545018"
+    },
+    {
+      "path": "src/chimera/halo_data/tag_class.cpp",
+      "sha256": "85dc29d61ab904c7fcaf75cc6a18decc413d764f38894a536dff229026dfa283"
+    },
+    {
+      "path": "src/chimera/halo_data/tag_class.hpp",
+      "sha256": "e7adc8c165be4788590d5aee0dfc5aa41f0421d318732f12cd91c72c37ef37e3"
+    },
+    {
+      "path": "src/chimera/halo_data/type.hpp",
+      "sha256": "2bd4ec3cebe65767121a94815080a499aa9182604e4f61b7cf53ddb10e9ad1b5"
+    },
+    {
+      "path": "src/chimera/halo_data/vertex_defs.hpp",
+      "sha256": "5874e54c4a7a0877974a40105ec1b6f5bd24a818f800ea7b6b4f7f3605d6b94c"
+    },
+    {
+      "path": "src/chimera/localization/language/0",
+      "sha256": "e86c3d6282deb7a9c74af31f6d1fdc0363bd86e76e3f46a18d62061df99a5ad0"
+    },
+    {
+      "path": "src/chimera/localization/language/1",
+      "sha256": "efad0f0c6ce9d97a77e8db16217cd760d0d4021e98ea368a88b251505d9351c5"
+    },
+    {
+      "path": "src/chimera/localization/language/2",
+      "sha256": "b0a72a4e16553dc0cc54ffb22d01a0742f70b4766705e788504f30d1a99cc987"
+    },
+    {
+      "path": "src/chimera/localization/localization.cpp",
+      "sha256": "35238fade5d51ae690485b1832b2e7bfc9552b64c550bb5a3f2e03c60916ec7d"
+    },
+    {
+      "path": "src/chimera/localization/localization.hpp",
+      "sha256": "eed8be3bbd9e9b318d097815860747265516ab183a5d2fe78ce685907fb53606"
+    },
+    {
+      "path": "src/chimera/localization/localizer.py",
+      "sha256": "4242fd128ae96e241bceb619b0351970bf23518adb82236c39b2bca8b997b3d9"
+    },
+    {
+      "path": "src/chimera/lua/lua_callback.cpp",
+      "sha256": "11971719f76edef8f4d0b8503caaad3409697d7d3cb35482ce15a7d059b99754"
+    },
+    {
+      "path": "src/chimera/lua/lua_callback.hpp",
+      "sha256": "4d722a51873f9f86b6ee573429a1f7c987832718cb721197586b8adcba9725d0"
+    },
+    {
+      "path": "src/chimera/lua/lua_filesystem.cpp",
+      "sha256": "7e9815eef622cf9bb158c5cb186068c966cc628c571ebeb022ea8a29cfdcb22d"
+    },
+    {
+      "path": "src/chimera/lua/lua_filesystem.hpp",
+      "sha256": "8686c91d18ff04a77d946c0156b1a900327ff01725db12b92026bee6b368f344"
+    },
+    {
+      "path": "src/chimera/lua/lua_game.cpp",
+      "sha256": "d5cbd28e93ff3c7009bfc795055115cccb2665739584d191e223ef32e379eb1d"
+    },
+    {
+      "path": "src/chimera/lua/lua_game.hpp",
+      "sha256": "1ae1e78e7a8a60a55b028af4fd297974f2727116051e414cb881d207de96fe16"
+    },
+    {
+      "path": "src/chimera/lua/lua_io.cpp",
+      "sha256": "30b09475f00578e7f07a5769fc22d9d13974584f215eecaa009b51c567106ec5"
+    },
+    {
+      "path": "src/chimera/lua/lua_io.hpp",
+      "sha256": "c66b445b0b6f27d23071695f5e549e31188a284ad99b2570fe9dddc5ad4e9dcd"
+    },
+    {
+      "path": "src/chimera/lua/lua_script.cpp",
+      "sha256": "714c3b69de897425aff21088060e44365f6ec549c9e678eba1325d77607ebbbb"
+    },
+    {
+      "path": "src/chimera/lua/lua_script.hpp",
+      "sha256": "45b6006a1abd825718d7d42fcce9893e19e2b4a2b1366735d8751ec9fab09a1b"
+    },
+    {
+      "path": "src/chimera/lua/lua_variables.cpp",
+      "sha256": "573a8e6a04376f724c9139988dad03df1afbb45766033beccb4051dc559c8e7f"
+    },
+    {
+      "path": "src/chimera/lua/lua_variables.hpp",
+      "sha256": "569455d5fbe3a01bd8ccbbd33a55893caa848807fc0a68a7ef7bd42b2a8eb6e4"
+    },
+    {
+      "path": "src/chimera/lua/scripting.cpp",
+      "sha256": "51dd1135917fa37ff5bf445375fae37675cec6558c1a9c53d695476bbc5a5b77"
+    },
+    {
+      "path": "src/chimera/lua/scripting.hpp",
+      "sha256": "919194cf2fc8aa4e2374a1a50a16e4ac28a8daf06997da0d294ba65080d6afdb"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/atlas.cpp",
+      "sha256": "ed32934289c92e3871dc942aaab807f262312434bf63a8ca86a45478df4ebbbb"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/atlas.hpp",
+      "sha256": "cf1e607fe27acb275e61c3950d9e86bc631ed4dea22d1a5845f8582b981c8f11"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/atlas_data.inc",
+      "sha256": "7266a2905074a367d3990a7b38a6651047a6dfbdc6aee0c25dbec8c0a955bfab"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/atlas_data.json",
+      "sha256": "bf7267a05838defb0a81cdbdd5755f7eaff933521ca42dfe4d3a430d8adba23f"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/bind.S",
+      "sha256": "4fb91e738b01aa2bf345dd899f630baea92e5fac9c8554b954988334ea30a094"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/catalog.inc",
+      "sha256": "2bb390c0cb6b4a0a75b493e45e00dbba3c71c61a1fadd306bef45ed297e7f99e"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/compiled.cpp",
+      "sha256": "53e6d6499f19e5eecfb133f8d31da8a280a985327810ae4e9ccaa546cae1c851"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/compiled.hpp",
+      "sha256": "df83d148ae8196a395b0ba3bc370caf004691cd315adef4a0b632b5081b95fb2"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/compiled_data.inc",
+      "sha256": "626077aac69e06aea0ee8ef5a37837654e4164b91b488fc26130fd381fb2f5ec"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/compiled_data.json",
+      "sha256": "7f05b1a473939997cb34db7b71ecf7d60dc80c2cbdcf8f277d4e9210a862da54"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/compiled_references.tsv",
+      "sha256": "c9925615804dfd788a5c0be5f0370f0e26d68a6fad17f82461a61e438b9d40dd"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/digital.cpp",
+      "sha256": "bd22f09b5b9c8347354c35600dfb012a977ebfb666f1bf846bcb493acea76842"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/digital.hpp",
+      "sha256": "085d2889e86686a962d94cfb185bcd1402de79586bdbb828571148b6a0a5275b"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/digital_data.inc",
+      "sha256": "42c4d7a05e9fa1649c77976859a14179e680894e26ad54ba61fe0394550f55c8"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/digital_data.json",
+      "sha256": "6f96c69ab2c91117d96e1e973b6f06b26df9a56314aec342fd3b2c7386ecb0cf"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/image.cpp",
+      "sha256": "1ede234cf692e17ba90afd9df774f37dcdcac3e3e41ab051ab2de7d2f69a0edd"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/image.hpp",
+      "sha256": "29a86c0cdfced1224a526e47a5bcc3a061fe1c665fa84d9a692c0cd51b301e12"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/mixed.cpp",
+      "sha256": "389f312bc338ecf463f9d957f7ce93dbe4e8b07439e0e5d6dfbd12da9294ae6c"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/mixed.hpp",
+      "sha256": "6b4ad318d1251ef89874e019d13e89c2efdc6e7fc7df03ed1441436f21a466f6"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/mixed_data.inc",
+      "sha256": "f30944e3e6db124bebcbd3d3f4d322c95884f1e26121190a236142ab9ff8f9d7"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/mixed_data.json",
+      "sha256": "5b6603a5115e7485cd8a405cae0cce1306237f68c4f1a6c7dc042bfe0f940018"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/mixed_references.json",
+      "sha256": "fbec0b1e9b7d0b3b187ae25d2dd7f88d037e6f1267589e0901ee5236a168d0a1"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/placeholders.cpp",
+      "sha256": "967ffea66f949e6747a58fa2ab824e32fd7e8b873b92a2ab1f37f51823965cab"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/placeholders.hpp",
+      "sha256": "26599a0c34aceb2687f7af99e75346576e60d3d66c48b217fdff8b596832a926"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/placeholders_data.inc",
+      "sha256": "d8d245a65f22c72f7cdf0879f4c661ad1e6e1f9dbd8fc13cbec92901e5f44e11"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/placeholders_data.json",
+      "sha256": "53913c11d703f9620d66364cbe10d64cadc6d923c8ad54dc80eb44f1ccd9aa74"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/placeholders_references.json",
+      "sha256": "2e0a57518130b6a8a07e77482109d38ddc78b4c514503aa5396ad8e8ec7ddeae"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/runtime.cpp",
+      "sha256": "32cdbb616bc2a700474cada68ca034c27ed34970454cf4496fb6a5a4a469c4ed"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/runtime.hpp",
+      "sha256": "5f1ec16b4dd3827548fbed9bdf12365b30ef9bbdc0d2778bc9f0682decd5df2f"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/README.txt",
+      "sha256": "25306dcb81460fe69ffdc1ff4404b55676dda987e3142f96f9b3e9a3885b8196"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/README_atlas.txt",
+      "sha256": "94509042ebc5fa91e68ff3f377ed7c1576a561fc6f2748cb13d7e6a62dcab9c0"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/README_decoder.txt",
+      "sha256": "907d5d31bffe1c8baa16f2aeb89a8b21eeeeea776eee19b5539973c29e3e7b3d"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/README_placeholders.txt",
+      "sha256": "4af2cdea700c998e49e479f7acaa1048155590470fc9a359acdd4be128d56985"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/atlas_assets_test.cpp",
+      "sha256": "9fbe0f8cabe26d8bf736d8abd29f14feee5aebdf38cf98d75c13e9677b2b0659"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/atlas_catalog.json",
+      "sha256": "d9b741de84845776341b52ce4835cb38dfe34587d1dedad5ad38efc84b21552e"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/atlas_vector_tool.cpp",
+      "sha256": "27f2496561598b2df5a5f20915c5fb39cac0c6047807f9c6ab6851ab790c53b8"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/bilinear_reference.hpp",
+      "sha256": "464b58b9099c69b83836998734460a74930dd4218690fb6610c00609c5993517"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/compiled_assets_test.cpp",
+      "sha256": "a806ca6bc19e4c9ddd492adce01f8705f3095d39a96fd2a8124f0de1c889ad65"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/compress_benchmark.cpp",
+      "sha256": "4ee5659caedd3755b551deb1001bd180e3b3d5fe058e8cd0c02bcde2e0ca1ff6"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/digital_assets_test.cpp",
+      "sha256": "9142d1c39f883067576aa4f7dfcb22b3c2988871cfd43078c89e508589b1fc28"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/digital_catalog.json",
+      "sha256": "e0a0d7cd4bc0266781b24d72fd50b1e3bca2aae6abaa51e9b32ee8eb5954b986"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/generate_atlas_assets.py",
+      "sha256": "647e0d4ecd4e5b3bac0f5d22593c768da5af1e297c4836bfe12b39ac1c812cc2"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/generate_compiled_assets.py",
+      "sha256": "53d82fd10da9d1438a7b55fbc38a5f21d487dac13127f30c76d3b78be5d81f59"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/generate_digital_assets.py",
+      "sha256": "bf1a5543190267e8be690e31e1c5d64d86115c24596c6cbaa8c269349a06e289"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/generate_mixed_assets.py",
+      "sha256": "50d45408704520a70ec30d137fb98771c5232e17ef28a3968ee464d6aa1a5bb3"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/generate_placeholder_assets.py",
+      "sha256": "dc1205b61fae12375cd3230e15881319a995be80bd0a3f901a606da81afa6d83"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/generate_title_catalog.py",
+      "sha256": "031d28142caceef2e22168586bbf9298a955b8f0acc8ed828a2c64f8334403de"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/header_reference_test.cpp",
+      "sha256": "061767742108a2f82ff3dd3f3deb8ffc6528917557c3f6563d0208c8861e3076"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/image_decode_test.cpp",
+      "sha256": "633051d07a3e7531294b17fec66613beedae91508a8358ebba0ef6c668c83a3b"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/mixed_assets_test.cpp",
+      "sha256": "171817802f9267e18db9956eab807ff525e3232645843d8260ee156a9a6e3387"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/mixed_vector_asset_tool.cpp",
+      "sha256": "27b8748c9774e8bc941913c3ce23cf7cff0d20fb65e8deaf12ba623e0f9809bc"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/native_halo_styles.json",
+      "sha256": "bc0aa6d2be481faf1c70b5a9bb4054002d36f757d98c0cfd70dce6b0658b3101"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/native_titles_catalog.json",
+      "sha256": "5210710daed5ebe099f72602bda63c7fad2f8f26969bb180bf9f3c1b6e9d0e15"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/placeholder_assets_test.cpp",
+      "sha256": "fea6d01c8875512b4bfc4fd7682f2ed1b15e07c306740fe6f94d443da29b06d0"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/restore_navy_halo.py",
+      "sha256": "ce204966d4263c33c25fe9524ebd3e71ebb8a86ec101a14e25b00def8d03e3d1"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/vector_asset_tool.cpp",
+      "sha256": "9a5e9d2144c43786f384464b8bdeecc60f2c8234edaf18e9abfac0f2a9b8e610"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/tools/vector_generation_test.cpp",
+      "sha256": "ef9aa4c3e27b96d433581545743c6e6dabee04d707b45b13872a947324b86420"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/vector.cpp",
+      "sha256": "95c410063d73668aaf7efc5d8d2278467efc43d23c4f30397c30b5d03945eb24"
+    },
+    {
+      "path": "src/chimera/main_menu_labels/vector.hpp",
+      "sha256": "717bcc165d32174dfe870c629a810a74f72c3e8ebed4de281c0d1e12bd86db30"
+    },
+    {
+      "path": "src/chimera/map_loading/compression.cpp",
+      "sha256": "93b26e733d6c0897e490853c2dd91e64f314d79c8529f0cdd72982e38d28e7bc"
+    },
+    {
+      "path": "src/chimera/map_loading/compression.hpp",
+      "sha256": "ccae02c60a6eb4fd9638358423c92d966ed15377e9d32d7b5f7a8e5f70ee2f03"
+    },
+    {
+      "path": "src/chimera/map_loading/crc32.c",
+      "sha256": "db73a42374cf82172c7473319fb83b9e2132a611c649e8369808f16efc4cac33"
+    },
+    {
+      "path": "src/chimera/map_loading/crc32.hpp",
+      "sha256": "4a9d24be37ced7b9d3783849952a6c35f34ac870bb9ab48b75dcb76daa6f9fb6"
+    },
+    {
+      "path": "src/chimera/map_loading/download_overlay_layout.hpp",
+      "sha256": "b28b7ee9f203792caf257006f6dd676dd2ab4dbdd4527f80e6174dd78c5b1853"
+    },
+    {
+      "path": "src/chimera/map_loading/fast_load.S",
+      "sha256": "9d8f49cfe93e5548c9fbc3291a20e5974d7a307d7d3083e78c1fead8e52abfb5"
+    },
+    {
+      "path": "src/chimera/map_loading/fast_load.cpp",
+      "sha256": "5055239fc581e57a3338d6a8e6a2a61e10115c75035b344f936792a55f4d5e14"
+    },
+    {
+      "path": "src/chimera/map_loading/fast_load.hpp",
+      "sha256": "1c17b9b759aefd5d0e3abb593a810b090019c0e31f66ecb7d835b07b476698d4"
+    },
+    {
+      "path": "src/chimera/map_loading/get_file_name_from_handle.c",
+      "sha256": "dc73d0f1103c2032e60e1fc4e792ca485659f16011189a9fe6bc9db64cb9e177"
+    },
+    {
+      "path": "src/chimera/map_loading/get_file_name_from_handle.h",
+      "sha256": "a31f4d7a8178784a714a259227dc902f68c33079edc171d26cddff7f537981b4"
+    },
+    {
+      "path": "src/chimera/map_loading/laa.cpp",
+      "sha256": "b117a9fa8d30ecebda8ed6009a6c2466e06b0dd6a65d9a037dceaa4483b9a202"
+    },
+    {
+      "path": "src/chimera/map_loading/laa.hpp",
+      "sha256": "8de11480ba52f27120c206ae4d1eae8f3b3002495d54e9cd57f129f6811cbd1d"
+    },
+    {
+      "path": "src/chimera/map_loading/map_loading.S",
+      "sha256": "adbd42d28d1ae11d700b0ffbbc66b1f8f326f040ade61fc8d7791864d31801e1"
+    },
+    {
+      "path": "src/chimera/map_loading/map_loading.cpp",
+      "sha256": "1ae1cfca4cffb9e7eb3aa4b80f49c6023bf4e16016ffaf00300db2841881ef37"
+    },
+    {
+      "path": "src/chimera/map_loading/map_loading.hpp",
+      "sha256": "acdd2aafbe9e4faa0156c36ee48cb9e17b6c8341e70199ea7b1445b8b53b0018"
+    },
+    {
+      "path": "src/chimera/map_loading/source_identity.hpp",
+      "sha256": "59e1e4c44c8f24c9c557b6cc5e66284890f15ee76d70746cc248edac70ea1704"
+    },
+    {
+      "path": "src/chimera/master_server/master_server.cpp",
+      "sha256": "d4e5644ba328cbb414b89784a79347aa7144b4b99af2c3b0748e47dc84e2f4c5"
+    },
+    {
+      "path": "src/chimera/master_server/master_server.hpp",
+      "sha256": "281ea5ea3eeb888ba33b9a41a2b83d2fe5ecbd2aa0ecc29f6363d0714d5f8072"
+    },
+    {
+      "path": "src/chimera/math_trig/math_trig.cpp",
+      "sha256": "bbec1fa9945626f1ab7d78ec0bbba69fa9d2b85f4dc3a0f40c8545085e566026"
+    },
+    {
+      "path": "src/chimera/math_trig/math_trig.hpp",
+      "sha256": "ff2a8186cba6d0075946c4d7aeda6ccb70d588f32e608354fcfe2bec8190ec6d"
+    },
+    {
+      "path": "src/chimera/miscellaneous/controller.S",
+      "sha256": "588194230c9141f0d56e12bc804ff807252de2afb38cf5e7cadb7e287ffb171b"
+    },
+    {
+      "path": "src/chimera/miscellaneous/controller.cpp",
+      "sha256": "48117b90a21f859093cd23845c82c87e806160ada56307b0926b46fa77ba67fa"
+    },
+    {
+      "path": "src/chimera/miscellaneous/controller.hpp",
+      "sha256": "842151f2365ab03b85332888ce2863f85de1190a1ad3b46af3ea3dfe288f3653"
+    },
+    {
+      "path": "src/chimera/output/category_font_bridge.inc",
+      "sha256": "550e2eb46c02f46d3ea7760670c8655f3f255499c8da748906be4f3cb06b4af2"
+    },
+    {
+      "path": "src/chimera/output/color_codes",
+      "sha256": "49444372d88df995be90f065c1c2ee74fa0d780375baedee85815e3ba4582090"
+    },
+    {
+      "path": "src/chimera/output/color_codes_generator.py",
+      "sha256": "244857545f9b1d7c4fd9a8049b775453db4118a83843ddbf815222573911431b"
+    },
+    {
+      "path": "src/chimera/output/draw_text.S",
+      "sha256": "7aae4fbdab3dc05ab87b00b766c2451ea0a6502604d173538c439e20e90c6d68"
+    },
+    {
+      "path": "src/chimera/output/draw_text.cpp",
+      "sha256": "a90454cbd5e0374c14dd2f92c6c3bdea41d1acb08b651138541121dc9dafedf6"
+    },
+    {
+      "path": "src/chimera/output/draw_text.hpp",
+      "sha256": "b69f2b2331a045798f1019d73ebae1669c495a7eee91d1693c45a701d292bec5"
+    },
+    {
+      "path": "src/chimera/output/error_box.cpp",
+      "sha256": "63c7b2ab4e0cd9bf57e534fd48046947409538d1cf78f5e2cbefe08d47e52ff2"
+    },
+    {
+      "path": "src/chimera/output/error_box.hpp",
+      "sha256": "73e1986223cb93929715bfdc4043d5219825f29e3e7323b196e4b83e1339fde0"
+    },
+    {
+      "path": "src/chimera/output/output.S",
+      "sha256": "d4db113f13cf36dbbabd578aa9f8560ae24f257f10e90b351e811b1fb63221dd"
+    },
+    {
+      "path": "src/chimera/output/output.cpp",
+      "sha256": "b2d329293a96ede83a1df6e37fb12ecfa33e3d891b8691b5cd3558996ac26be9"
+    },
+    {
+      "path": "src/chimera/output/output.hpp",
+      "sha256": "c368e94f0362778dcbe3a3296d7e24a893f647c34e8fcf0269883c4f20a5c049"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer.cpp",
+      "sha256": "ed0272927b1100298b764df9e661e5f31f491fe97204738570c41998cc898c57"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer.hpp",
+      "sha256": "982f33a0c08cf763e1d5e040a941b774be61c51e02b626c9d1af7e69f9cb5971"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_environment_fog.S",
+      "sha256": "a1e85774cd846d8963f9810978dacc6802e303d9d661457b35ff5509a8d92bf1"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_environment_fog.cpp",
+      "sha256": "a4ee226d507ae82a6a2111d2ef7e54f2a1929f19167535e27c991f91b4d3d334"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_environment_fog.hpp",
+      "sha256": "2d1298edbb695df9b6185658f2a18516a0cc14d03cfe4f886d4664245257067a"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_transparent_geometry.cpp",
+      "sha256": "781409a2af6cb7f4d24c367242b0b2de5d9555a88891ce0115eddec703b2d055"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_transparent_geometry.hpp",
+      "sha256": "7d3d818e3df204794c3bfb7447529899322281cb69b4bf6945652d27b93b1fcd"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_vertex_shaders.cpp",
+      "sha256": "3bb47d83ae403891761fe3fdf691231988b3fa961a9b611baf5478645564b711"
+    },
+    {
+      "path": "src/chimera/rasterizer/rasterizer_vertex_shaders.hpp",
+      "sha256": "18811128f5aa855524fed0cd564d0d608f61e9a8dbd218a7d671c7328ef93eac"
+    },
+    {
+      "path": "src/chimera/rasterizer/shader_transparent_chicago.cpp",
+      "sha256": "afc64b4672eb334a39011322bfdc8eb0be0f4818e695c4e0056e9c92ed878a96"
+    },
+    {
+      "path": "src/chimera/rasterizer/shader_transparent_generic.S",
+      "sha256": "880c6ee64f62cada17666b7d2d49b91ec8f1b3de06bf4b16381bf38230647e75"
+    },
+    {
+      "path": "src/chimera/rasterizer/shader_transparent_generic.cpp",
+      "sha256": "81816d0243d47eb747115ce87832f59548c192a9ce65ac093a100ad474a402c3"
+    },
+    {
+      "path": "src/chimera/rasterizer/shader_transparent_generic.hpp",
+      "sha256": "4b092e288e11e37b23576e858acc25af3bb1793601129c5d75d07478883a87b4"
+    },
+    {
+      "path": "src/chimera/settings_panels/action_policy.hpp",
+      "sha256": "5aed94a2fd06bb89a88d0b2715d9a15ccddd44e764a70a9b6e3637427509faef"
+    },
+    {
+      "path": "src/chimera/settings_panels/actions.inc",
+      "sha256": "be566d64bcd4b629065e5a78e6387e1740cb239a9fbe5a412208aac79bac0ba2"
+    },
+    {
+      "path": "src/chimera/settings_panels/config.cpp",
+      "sha256": "7c1fe4531b1f23d28e65ed47eb179efb7b265c5934af86195f2d6a9081ccbabd"
+    },
+    {
+      "path": "src/chimera/settings_panels/custom_content.cpp",
+      "sha256": "a7fec789ed06387f8d8504a1991327f2935d0cc863c8628000d985bc0ce3abeb"
+    },
+    {
+      "path": "src/chimera/settings_panels/custom_content.hpp",
+      "sha256": "257c98d5ad98970d86e549b9976dd5044208a78cde29106b0f3cc086dce76328"
+    },
+    {
+      "path": "src/chimera/settings_panels/custom_content_layout.hpp",
+      "sha256": "0d19dc4a05e13748e800a0a8dc6c69df9b5b6270e7b0f8d42c92c2a96cf5ffe3"
+    },
+    {
+      "path": "src/chimera/settings_panels/custom_content_stock.inc",
+      "sha256": "04f5d67bee026dacaa5c7fca8d222ee265397cfd8c7fda08d12c6407b9c92fec"
+    },
+    {
+      "path": "src/chimera/settings_panels/custom_content_text.hpp",
+      "sha256": "dba38d866ad82172689aa78c244af637bcac4f1c5c4c56dcde9ab5b87520eefc"
+    },
+    {
+      "path": "src/chimera/settings_panels/exploration.inc",
+      "sha256": "cbca3069a170470d66d121922b4712e97fa8b9ad57af61150452f5f384fa60ad"
+    },
+    {
+      "path": "src/chimera/settings_panels/exploration_help.hpp",
+      "sha256": "3f01c600f1d50bd0f64da0131488e4db1c53de82a2bb9aa0f99d795be17b0d46"
+    },
+    {
+      "path": "src/chimera/settings_panels/focus.inc",
+      "sha256": "bea7507cb8bf2f8a452ea3d73c3a0c2d5c21d1ad66739a9ae461a0cfca067f70"
+    },
+    {
+      "path": "src/chimera/settings_panels/focus_audio.cpp",
+      "sha256": "c9606e1e474b1d31f4b773689bfb072dfebba98eb44a427c7d3d27c6dcddf185"
+    },
+    {
+      "path": "src/chimera/settings_panels/focus_audio.hpp",
+      "sha256": "da69d80c075067f24322b08e648d96d40b330e02700ffe8136054bac847815b2"
+    },
+    {
+      "path": "src/chimera/settings_panels/focus_mixer.hpp",
+      "sha256": "90986f7395cac1faac7d21fa7f4e20580c79e076fd039d845b7a445be4af7478"
+    },
+    {
+      "path": "src/chimera/settings_panels/focus_mixer.inc",
+      "sha256": "b86489363c0778d1ff9f9ad14c5b49ebaf5f61f2de0fe0f305bf47b939bd4cb9"
+    },
+    {
+      "path": "src/chimera/settings_panels/focus_model.hpp",
+      "sha256": "a5ce65ea569500690f1578d2abe8c8f7c8753ebdcb0859d3c26fd2b98ad19757"
+    },
+    {
+      "path": "src/chimera/settings_panels/help.hpp",
+      "sha256": "3360694908dc967fc6b80600925be0ec5cf7024a5e242c7b291b17d530f78376"
+    },
+    {
+      "path": "src/chimera/settings_panels/input_signature.hpp",
+      "sha256": "05f2e4b51dc6329ae35a0c20cd94b3e7e6dd155210b36b6c3a6b2a6fc115a5a5"
+    },
+    {
+      "path": "src/chimera/settings_panels/map_manager_config.hpp",
+      "sha256": "f3c2bd05b2d37c95fe78a85dd4756098b456b60b76859af583b89aeb92bef6b4"
+    },
+    {
+      "path": "src/chimera/settings_panels/map_manager_layout.hpp",
+      "sha256": "b5ea9efe850cb22539ff0c5ab00b3e6f0f90ef463958be465625db8c7ced9b1f"
+    },
+    {
+      "path": "src/chimera/settings_panels/map_manager_text.hpp",
+      "sha256": "44e8c3d41767e16a2f80b99a3312dc406713a9c99a76d392de60e1c13ad49664"
+    },
+    {
+      "path": "src/chimera/settings_panels/model.hpp",
+      "sha256": "80b9c6a5d577a52cb8239982bb7cc129742aceb440654a7a9b9644074f4207df"
+    },
+    {
+      "path": "src/chimera/settings_panels/runtime.cpp",
+      "sha256": "be0dbbfa24428d907a8812cf70e61b80b08137ceb56f4db3e20aeb78621e7607"
+    },
+    {
+      "path": "src/chimera/settings_panels/runtime.hpp",
+      "sha256": "dd6182cabb765960ab27d7bb4da05681ce7dfc2af5c659b54c08d3cea4c696fb"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan.inc",
+      "sha256": "2ac9aba290fb2c809cf16cd1202101057d7851cb526e2752551239c5c343a3f8"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_contact.inc",
+      "sha256": "adcc80706566dbeb0d5a8966534d2a88abc5420561132bdb4a5873c82403c7bd"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_damage.inc",
+      "sha256": "afb87eba9e566eabe1157ca2c390ecadbd2729bd76688cc766cec5bcd0947bd0"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_help.hpp",
+      "sha256": "a64ad029ea38cd38e97433b80c37c14b8e744ab2ee2536bc4bc91b31df34f116"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_impact.inc",
+      "sha256": "0e4283b7f04affd0906cf3687541a9e1568f6ea61d26438f1c1d2c96e7e0ebf2"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_model.hpp",
+      "sha256": "23a8e07b7ebfee530a8aecf6822b52c1c9787400456f67b2e59da4726a623640"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_shield.inc",
+      "sha256": "86c224a2c504e5a72ce67964af9d967f7a1745a2f9fbde29cee08c789031c1f3"
+    },
+    {
+      "path": "src/chimera/settings_panels/spartan_shield_model.hpp",
+      "sha256": "57e5028e889de0e740d364156aef5517a7711941bbd250a00cfdb2af8ad35dbf"
+    },
+    {
+      "path": "src/chimera/settings_panels/spawn.inc",
+      "sha256": "b0b6e8faa74a1e33623999df9306d7bc3deb8bc88e92670fca87677ae20ed5b9"
+    },
+    {
+      "path": "src/chimera/settings_panels/spawn_diagnostics.inc",
+      "sha256": "d5955321e830178ed2781182c963709373b3bb223d862216f9517d58d2b9e72c"
+    },
+    {
+      "path": "src/chimera/settings_panels/spawn_policy.hpp",
+      "sha256": "47a3b40cfdbf282edb8af7eaa2c5616a7bd445dc80c6ba6f47bd5bfcb752d159"
+    },
+    {
+      "path": "src/chimera/settings_panels/visual_model.hpp",
+      "sha256": "ec8f9a89e352d1a655e152d5cf03f7e702c1f716c6feb0bff5992a281803f587"
+    },
+    {
+      "path": "src/chimera/settings_panels/visual_text.hpp",
+      "sha256": "5e0c611187de50c300c85922ef04e628d44feae829edf980021553e16094df8d"
+    },
+    {
+      "path": "src/chimera/signature/hac/HAC2_LICENSE",
+      "sha256": "41340aa5dc2ad838432350d9988961120611616aefb739bfdfc82a5b1c03d465"
+    },
+    {
+      "path": "src/chimera/signature/hac/codefinder.cpp",
+      "sha256": "1b813a1f02fdad9b4840d8f8caf1387658a7ec5bfd924f8c60ea5c8c7e588889"
+    },
+    {
+      "path": "src/chimera/signature/hac/codefinder.h",
+      "sha256": "f14682cbbb2e0694d2899aec66259463be63857d8921733212b9b8135f9cb65f"
+    },
+    {
+      "path": "src/chimera/signature/hook.cpp",
+      "sha256": "a0a6e9b3f8f9415426a876043d5a5f73b4f3a665ec7f9124334a958ebdc5c5b8"
+    },
+    {
+      "path": "src/chimera/signature/hook.hpp",
+      "sha256": "931f8b24544c1050209fc8fb1f2c591fcd2ba64829358fa0c20e243016b7c179"
+    },
+    {
+      "path": "src/chimera/signature/signature.cpp",
+      "sha256": "c3f134d0979eb8f137b853e905cea5f2c33b88b8b771adebf839a0d529b21902"
+    },
+    {
+      "path": "src/chimera/signature/signature.hpp",
+      "sha256": "ab925254f3745c5558bae8a2d32248358a2dea368fa0b700ee3e7d9ae16c2843"
+    },
+    {
+      "path": "src/chimera/text_calibration/core.cpp",
+      "sha256": "d85684ac98c2a338a042e6d99f1820000b55936e5f8d1d827b8cba54607ce6bc"
+    },
+    {
+      "path": "src/chimera/text_calibration/core.hpp",
+      "sha256": "49dddbfc5db3080669e40e62b241c1d37febf5abffb981a1d5e8c3e022f28a29"
+    },
+    {
+      "path": "src/chimera/text_calibration/geometry.cpp",
+      "sha256": "d557b8cef328a00e2e9787f5b6216268ad1c15054fa495c79a5f016c374043f5"
+    },
+    {
+      "path": "src/chimera/text_calibration/geometry.hpp",
+      "sha256": "0647f54bc91ad7a4a1630a85543c06efb065fc774b7c9e82ba21fa52291021ec"
+    },
+    {
+      "path": "src/chimera/text_calibration/native_font.inc",
+      "sha256": "70f85bd108b53e64c12f57b5d4b9a5bd4eb33eaa652cf05015d1725b44ff2190"
+    },
+    {
+      "path": "src/chimera/text_calibration/native_metrics.cpp",
+      "sha256": "1dfeb4f3f8eba2b9d4e5ccb446f92555650962965ca823f8e8026248affd3156"
+    },
+    {
+      "path": "src/chimera/text_calibration/native_metrics.hpp",
+      "sha256": "1d6eb4bcd3340b625cd09bf7629f65c508c5c1cef59c014515a9fbe16921723a"
+    },
+    {
+      "path": "src/chimera/text_calibration/r220_fingerprints.inc",
+      "sha256": "7bd57bdf319931f3abe7b44a388946fcf793eed6a9a2228de3c69ff6c9f60b2c"
+    },
+    {
+      "path": "src/chimera/text_calibration/reference_fit_envelope.hpp",
+      "sha256": "a34c2521bc0a6a751c119c41fb318767a65fbe33e69a4f95aa1dc3ed32486551"
+    },
+    {
+      "path": "src/chimera/text_calibration/reference_layout.cpp",
+      "sha256": "0338b99590241a8fc3ba16199b7e297d5d20487651023561fdfa6d481df66140"
+    },
+    {
+      "path": "src/chimera/text_calibration/reference_layout.hpp",
+      "sha256": "8ca53641f87ca202c710f29d951fa9b5af8c3de9e1648790eb5b1d20badcf6ca"
+    },
+    {
+      "path": "src/chimera/text_calibration/reference_multiline_layout.cpp",
+      "sha256": "27eccf7522a91caedfffca7a6553a6093e86877ae40aa74dc1490bab22338657"
+    },
+    {
+      "path": "src/chimera/text_calibration/reference_multiline_layout.hpp",
+      "sha256": "f37316f2aaf463d08bd11c4cf5fb66b7fa865b3edc0cc4827ca9b5f4f073a7cc"
+    },
+    {
+      "path": "src/chimera/text_calibration/render.hpp",
+      "sha256": "540339c3a7a060f48d35b5e69c13925cc02a1dfc927ab719e2502f0b2cdf17c4"
+    },
+    {
+      "path": "src/chimera/text_calibration/render.inc",
+      "sha256": "eefd6ae817eb306073adb7df560d0e04f09ea3fed63f3f6a15fdc34925bb047c"
+    },
+    {
+      "path": "src/chimera/text_calibration/runtime.cpp",
+      "sha256": "08b1bd8770a9f0c26f323e95abc8c4995bc66ac7d5cc0ade35a8331490fe06bc"
+    },
+    {
+      "path": "src/chimera/text_calibration/runtime.hpp",
+      "sha256": "cb0ebaceb5b1791c0b2e1bfedd932d6bebd11686447a26b32d29c8b88a2a9548"
+    },
+    {
+      "path": "src/chimera/text_calibration/scoped_com_reference.hpp",
+      "sha256": "d64082e76e6840e3572be79c8a10ba3c5da83eb5baf899ffc6541edf86d13ae1"
+    },
+    {
+      "path": "src/chimera/text_calibration/server_cell_fit.hpp",
+      "sha256": "42f17e5d097fc54dbc55ecaf5c50ddf1c7ba7ec8df30595648fbf2d3c07ba421"
+    },
+    {
+      "path": "src/chimera/text_calibration/ui_trace.hpp",
+      "sha256": "9e45fb81851257ee6693651d0c63f2bdbb540d77050c3aa15d486646859636bf"
+    },
+    {
+      "path": "src/chimera/text_calibration/validation_cache.hpp",
+      "sha256": "cf7856de74f4c2e72c41ef661105910d2c4bbcefb1e1eafffa5be3bd8986ef9b"
+    },
+    {
+      "path": "src/chimera/text_calibration/widget_bridge.cpp",
+      "sha256": "29666898b4403b72a13d84761e6b4e194d7fb94da1d3941867bfc157b2ecd3a6"
+    },
+    {
+      "path": "src/chimera/text_calibration/widget_bridge.hpp",
+      "sha256": "575fd3639c07478c5d53abe218c18c8fd32fb280d09e60a99708b15e0e29534c"
+    },
+    {
+      "path": "src/chimera/version.cmake",
+      "sha256": "d745e8c1d47885ce606a8c9d11c78056c85f89a5c7974ba96032cdeacb9118d9"
+    },
+    {
+      "path": "src/chimera/version.rc",
+      "sha256": "d46d0588d9436487cc5e453cdf2f1761b266c5b76b7c71b6e1cc25e87dc51290"
+    },
+    {
+      "path": "src/lua/COPYRIGHT",
+      "sha256": "f02ec0f997e23feb654cc04507344c25922ccf032205a5fee08e7ef466a67149"
+    },
+    {
+      "path": "src/lua/lapi.c",
+      "sha256": "d744084bfec5049f6eaa509f4f353886a8c4fa8c8ef875d9f5bd3783caa46e09"
+    },
+    {
+      "path": "src/lua/lapi.h",
+      "sha256": "f3780df32449b84c4b8c4e2f8ac780d45b50c190b4965c329842d5f216ad4dcb"
+    },
+    {
+      "path": "src/lua/lauxlib.c",
+      "sha256": "12479bc0ada905452185278dc681d72eb865e1fc247a0143227c210bc3f9dd78"
+    },
+    {
+      "path": "src/lua/lauxlib.h",
+      "sha256": "007608c5e2abd231a9f61dc6cf4080ff6d4b54c845aa87b08162b5c778960443"
+    },
+    {
+      "path": "src/lua/lbaselib.c",
+      "sha256": "c86efd0ab819c08a4d253d2071ba6ef58bd63d0d1a8b8b383c3bc6b661167028"
+    },
+    {
+      "path": "src/lua/lcode.c",
+      "sha256": "9ad73605143555e094f00bd87b0dadb3002c440e7ed743bdd09637e73466cbb6"
+    },
+    {
+      "path": "src/lua/lcode.h",
+      "sha256": "c5804ed0ce52cd2034cda9fcca256cc56333ec9954023b233da5a0ea533ce2e6"
+    },
+    {
+      "path": "src/lua/lcorolib.c",
+      "sha256": "14ab32084fafe825b6dca8c2d69fbbfd68e6a5c442acf4b18cc78f9dc15a820a"
+    },
+    {
+      "path": "src/lua/lctype.c",
+      "sha256": "2b8e4894b6cff2afc111c1c996de4b78b4db2cf0c83d485d396806baa9e5b28b"
+    },
+    {
+      "path": "src/lua/lctype.h",
+      "sha256": "c800311872ecba642f6d013b290eda83ba6cd8df8061e25cdca1dd4adcbed8b5"
+    },
+    {
+      "path": "src/lua/ldblib.c",
+      "sha256": "af19f54caa086a202d017a46233d7ee20c3709ae1a30548ac0ebcff5ef3023a9"
+    },
+    {
+      "path": "src/lua/ldebug.c",
+      "sha256": "a15af90335bee18c4c4b04195bf20c7f2481b8b3af88f7ade4d92be3f3584b74"
+    },
+    {
+      "path": "src/lua/ldebug.h",
+      "sha256": "29e0a057ea98a7921d30d32b12ff82b4988848ee5a1163e8e3dd702583b5d2d2"
+    },
+    {
+      "path": "src/lua/ldo.c",
+      "sha256": "6dd1265ccbc686073580a49de19e7fb5af80133d5decee104fc012dbfaaab3b8"
+    },
+    {
+      "path": "src/lua/ldo.h",
+      "sha256": "4bb9b8353327a71bae9c5c59f00eea17beb6e11b8325df75af23dda89ae26725"
+    },
+    {
+      "path": "src/lua/ldump.c",
+      "sha256": "8571aa21018d50033e32ad2ee28ecf28db303125d472a8fdf6bb9bc57335d978"
+    },
+    {
+      "path": "src/lua/lfunc.c",
+      "sha256": "033d3511a16e3c0947a69c12d47f54a7d48acf41060355e72779f6459c7f75f3"
+    },
+    {
+      "path": "src/lua/lfunc.h",
+      "sha256": "cfa1e9c22b0bb68098fbee66ed266de25f62d033bba9668d4618b9ee667c673e"
+    },
+    {
+      "path": "src/lua/lgc.c",
+      "sha256": "fdbeb7246deebb353fc0d462a9712a7e34983b37340be4877c621535e3b1baa3"
+    },
+    {
+      "path": "src/lua/lgc.h",
+      "sha256": "cfc9ab1a6e1419793f1a2bcfc78b095781c024564dd6b6b5100a95015d507b7d"
+    },
+    {
+      "path": "src/lua/linit.c",
+      "sha256": "76225baba77ef9abfc8e06919cb83e34b7c6f65292a200bffa95513782984696"
+    },
+    {
+      "path": "src/lua/liolib.c",
+      "sha256": "7e941581f34a8443e4ffbe690e9ee68332c7431a3a27e1d35b2312437459241c"
+    },
+    {
+      "path": "src/lua/ljumptab.h",
+      "sha256": "8acb9bb44752da9bb9e9923fc890416574ac2763b6631baccbdc8b1817133413"
+    },
+    {
+      "path": "src/lua/llex.c",
+      "sha256": "f24fe0ca1cd3c1050c8b229c26a4d31b4abd21bf3b352234efb6b0d7059e1c56"
+    },
+    {
+      "path": "src/lua/llex.h",
+      "sha256": "b40436d5a40165a4f7a4bd7a89dbac542fd6213a3a0c094646f4184b41eed36c"
+    },
+    {
+      "path": "src/lua/llimits.h",
+      "sha256": "c01c714288789cccda925195260460e506bc81506bacfa3f30a3bf159fa48576"
+    },
+    {
+      "path": "src/lua/lmathlib.c",
+      "sha256": "27336bfd629d7472dc6e0807a805483e2c8e30828257465e4f466559de7f6e4b"
+    },
+    {
+      "path": "src/lua/lmem.c",
+      "sha256": "7a63908f22ac826f3eb6826bd106d4eed40a7df749da8a87c06713e980fad099"
+    },
+    {
+      "path": "src/lua/lmem.h",
+      "sha256": "02656822c7d11b096ebcf718e061a57b108f7bf80ec4eaa4094191d6e30809af"
+    },
+    {
+      "path": "src/lua/loadlib.c",
+      "sha256": "234e1f3495fe86344ad9e3014b05f4f5a7b9e57370062c01c6b415add7efd9e9"
+    },
+    {
+      "path": "src/lua/lobject.c",
+      "sha256": "c5bb25d52e84294289b34ed20f1004fa6ed9bf9a5012ccb81c67eba43163a48b"
+    },
+    {
+      "path": "src/lua/lobject.h",
+      "sha256": "c38f2c001065e03b238f1d8f814346bfa00a54183720604f1b2d42bce08b305f"
+    },
+    {
+      "path": "src/lua/lopcodes.c",
+      "sha256": "fc4036555d17e68bbf4d49de9e0762c0da42886ad7caed10cc9862ed7926ba18"
+    },
+    {
+      "path": "src/lua/lopcodes.h",
+      "sha256": "46e41e9cadc08527139b3bda14f321d3e2c196eb6aedabfe4fdf21b2ee5f201d"
+    },
+    {
+      "path": "src/lua/lopnames.h",
+      "sha256": "1e6c0113507fbcae4255281cce5bf32b589be49fd90d4a3dd3c31d15bb68d0eb"
+    },
+    {
+      "path": "src/lua/loslib.c",
+      "sha256": "3ed70ea013b0c7a5a758db435f76fe5a99e87f07ea02ed19b2012fb728f8aa13"
+    },
+    {
+      "path": "src/lua/lparser.c",
+      "sha256": "918436a59eb67e22e08cc0aede69926a9af9ee106c97ce6bd9568b05c728a8c6"
+    },
+    {
+      "path": "src/lua/lparser.h",
+      "sha256": "0e39ceb3cef13bc8d2d5843f9d0da59289261288dd459ed53ede8441b4ff080b"
+    },
+    {
+      "path": "src/lua/lprefix.h",
+      "sha256": "626785d4eda75e9435f0ac21a780ae3b11f8b27dc36934e637a5c2305f906531"
+    },
+    {
+      "path": "src/lua/lstate.c",
+      "sha256": "19335bd0c9c3ea691cf0cbadcae4b40c08116aa8477bf661c7fa951e5874af1e"
+    },
+    {
+      "path": "src/lua/lstate.h",
+      "sha256": "62ec82249a387c48dadccbdc39b28fd50b3e25462aaa2564c9eb32d1060ca8f0"
+    },
+    {
+      "path": "src/lua/lstring.c",
+      "sha256": "440700ccb68929ae30339b0837c5e8063e53760a6ce65dca281d9d8e8ffde559"
+    },
+    {
+      "path": "src/lua/lstring.h",
+      "sha256": "11174f9fb1a140afb2bad7b44471add3d143eb4fa6f249614fd5958211831f9b"
+    },
+    {
+      "path": "src/lua/lstrlib.c",
+      "sha256": "a8de67c6e3dfb773fdc0a599f887f559864a7061c1e633ec48a4e093fbd5dd72"
+    },
+    {
+      "path": "src/lua/ltable.c",
+      "sha256": "a271ba45de53d05c7b47cf8ad86628f2c35c85e920c9d29f6c7e133c5b7664f2"
+    },
+    {
+      "path": "src/lua/ltable.h",
+      "sha256": "d7d9b827572f379f13d928ec805b8f11b9a93762b8a258cf7aacb14f1e208f4b"
+    },
+    {
+      "path": "src/lua/ltablib.c",
+      "sha256": "4bde576ca5012b03161d4bf38b4d8fc2aab1bbed1993eb6e629620f1f5eb0f4c"
+    },
+    {
+      "path": "src/lua/ltm.c",
+      "sha256": "86e85bbb147f63fbbc67dc451f401fe4bb9b7ecc8c05e003f664dfe9717d860b"
+    },
+    {
+      "path": "src/lua/ltm.h",
+      "sha256": "f4d164a3b22632bbf2ef27e20f89d5a808ccafc9e69d861d81a65c159e5ce341"
+    },
+    {
+      "path": "src/lua/lua.c",
+      "sha256": "17ce8e73dd3586b84076ceaad9d638887723a1c60945c6ee086d723a6e61453f"
+    },
+    {
+      "path": "src/lua/lua.cmake",
+      "sha256": "82637f8908800eb540cb1f68d43815115cf9a2832f4428a11129254a0c73d9da"
+    },
+    {
+      "path": "src/lua/lua.h",
+      "sha256": "5e00319e803893f4310b1206394c80b82f03f42609b40ceb306d92a6740d828e"
+    },
+    {
+      "path": "src/lua/lua.hpp",
+      "sha256": "6623b8596b2689d85734a233596c591b34e814fccd4776da0a20f5b8d3e23ee7"
+    },
+    {
+      "path": "src/lua/luac.c",
+      "sha256": "53df5c02cfe8f6f347d02a355e3c3a5378998b1e2999fda40fcd0f80ea33dbd6"
+    },
+    {
+      "path": "src/lua/luaconf.h",
+      "sha256": "1e617ae6f206d701018941b64ed61851da4ffc3573a0f96b73ebe64e340bfb5d"
+    },
+    {
+      "path": "src/lua/lualib.h",
+      "sha256": "ca847f045256db26a03a654c60ca4db567fc63a54679bba4233114f0c3d532d1"
+    },
+    {
+      "path": "src/lua/lundump.c",
+      "sha256": "4567fbd6689304ae675337805ddb5d13ecda6df0323655bf498978da1a93862c"
+    },
+    {
+      "path": "src/lua/lundump.h",
+      "sha256": "7b752cdfbb9d3f476209615b265bb58e51184e5577da7cc02caa449a441912d3"
+    },
+    {
+      "path": "src/lua/lutf8lib.c",
+      "sha256": "7c44f0b2a6ce5f54991baa1bcb643bf563e2dcd7a59be0cd0b0eefe0936ea04a"
+    },
+    {
+      "path": "src/lua/lvm.c",
+      "sha256": "632ca1fc6400301e3b11195d4830e948e6b4a50b6262187307eb8afe1f769c22"
+    },
+    {
+      "path": "src/lua/lvm.h",
+      "sha256": "9a8f5f3189ee4835a0e12bca3023315fa373c161a77812ce92cdea90a92d4a17"
+    },
+    {
+      "path": "src/lua/lzio.c",
+      "sha256": "9495c7396d04a857e4e6ae917a72ab6906855d30f7dc851527a87cc16d01fcc1"
+    },
+    {
+      "path": "src/lua/lzio.h",
+      "sha256": "e9be4389ffa2936e462bc39e11de0341c5b14a99ee83f7f5e1683c52c9c2d675"
+    },
+    {
+      "path": "src/map_downloader/catalog_http.cpp",
+      "sha256": "49ec62a32bd67d0d3e0d991e10342d9abe97ab9066d10bec8eb618cdc0b9ca9a"
+    },
+    {
+      "path": "src/map_downloader/catalog_http.hpp",
+      "sha256": "54ec20e71d3850e742be93983b2027e97c43e022447898e92ea1703d2a4b708f"
+    },
+    {
+      "path": "src/map_downloader/collections_catalog.cpp",
+      "sha256": "af1f33353e52d266b2870c07a60da530411d904d9c1e1d71720df2570a996a28"
+    },
+    {
+      "path": "src/map_downloader/collections_catalog.hpp",
+      "sha256": "25ad3968c5937ffa75023cf966ef039151ec3c307984aae903c3a1c73ee5be25"
+    },
+    {
+      "path": "src/map_downloader/collections_defaults.inc",
+      "sha256": "0beb9d25dff64b1385641edb819b9818cf5acee475ebe91e4c43e36c20d979ec"
+    },
+    {
+      "path": "src/map_downloader/collections_distribution.inc.in",
+      "sha256": "d7136ea709efcadb735f5fd8e46b34155307ea77bc8496bf089c078608e35423"
+    },
+    {
+      "path": "src/map_downloader/collections_documents.hpp",
+      "sha256": "f156dd557feef9eb3e808e2e0c1f531be230c25b73058e992d72ad418dea6387"
+    },
+    {
+      "path": "src/map_downloader/collections_feed_config.hpp",
+      "sha256": "b37453d9acace54f7d29640be81972d1d0a7e3575e9aa2ef2d2462428838e6d3"
+    },
+    {
+      "path": "src/map_downloader/fallback/diagnostics.hpp",
+      "sha256": "6350d6c45fe9535bce8cff975cca1e981d634ee67f90db0612406b2202c638d3"
+    },
+    {
+      "path": "src/map_downloader/fallback/embedded_index.hpp",
+      "sha256": "2a7b3ddc8ff2c28d2af808660ffc97f66a9ecefa70771345e7a887dc3048b213"
+    },
+    {
+      "path": "src/map_downloader/fallback/engine.cpp",
+      "sha256": "0d0b726ee9a0d26a2617b64f792dac182e0b4f2cce0de2614fceff33a75bf903"
+    },
+    {
+      "path": "src/map_downloader/fallback/engine.hpp",
+      "sha256": "d70bfb858749ff8dbfb664b50541163332ecea68ba1dd93065489dc7b1100ced"
+    },
+    {
+      "path": "src/map_downloader/fallback/html.cpp",
+      "sha256": "ca17bf92f08deae041434a5e8892fc332fe7631a5631b7a179fa587c77a6b400"
+    },
+    {
+      "path": "src/map_downloader/fallback/html.hpp",
+      "sha256": "192ea3ac8e561689fd595833154baa3c49705e490c031be403ccca302d5be8a1"
+    },
+    {
+      "path": "src/map_downloader/fallback/index.hpp",
+      "sha256": "23249076f5ea6f2a42ec7995495f9b3293011bac7ef187e4e74adac7b12a5d6d"
+    },
+    {
+      "path": "src/map_downloader/fallback/payload.cpp",
+      "sha256": "cc32d1f7fbc06a07a2751b23d96c9b1c96c3266c62ece5f2a85e40a8424f967f"
+    },
+    {
+      "path": "src/map_downloader/fallback/payload.hpp",
+      "sha256": "f02ee7a2cdbeccdc3b2a2802ba62a7fb0cb61de53238fb460ecaf28de8c5d919"
+    },
+    {
+      "path": "src/map_downloader/fallback/tests/payload_test.cpp",
+      "sha256": "b10dcc89d4c088dad6f4ba0b8f238357a5f15d31fcdd174abd2376f30fcf7463"
+    },
+    {
+      "path": "src/map_downloader/fallback/tests/validate_map.cpp",
+      "sha256": "bf4d432de5da60bc8771ce4499b4c27d3e8596d284bd95a0584c4db9c6ed5391"
+    },
+    {
+      "path": "src/map_downloader/fallback/vendor/LICENSE.nlohmann-json.MIT",
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+    },
+    {
+      "path": "src/map_downloader/fallback/vendor/json.hpp",
+      "sha256": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63"
+    },
+    {
+      "path": "src/map_downloader/installed_maps.cpp",
+      "sha256": "7666c11fa04c18edd82d9cce7f473eb27f25c294fa9c10f6f645d1e7e06ff49f"
+    },
+    {
+      "path": "src/map_downloader/installed_maps.hpp",
+      "sha256": "1fd8b143a65debf44c3d1ad2862f410b149e704d9ccf4d5e0b816677e03bc00c"
+    },
+    {
+      "path": "src/map_downloader/map_downloader.cmake",
+      "sha256": "fe90b2dcb442239af290d225277dbd0ffbef556ac75fd6c9a8fddbd8b9a10c2a"
+    },
+    {
+      "path": "src/map_downloader/map_downloader.cpp",
+      "sha256": "f1e4eeab9e6294b461166f4bd859bf12b819e7134afee0e37f12f4f929d69a87"
+    },
+    {
+      "path": "src/map_downloader/map_downloader.hpp",
+      "sha256": "71c558812f87d40be2ae8b1498a04c0998a3dab2939213201e75ce8c1314fa30"
+    },
+    {
+      "path": "src/map_downloader/map_manager.cpp",
+      "sha256": "4a4f5c5f1387cb83683050897b521c05979e984dda8b085d7b5de4d5353fc213"
+    },
+    {
+      "path": "src/map_downloader/map_manager.hpp",
+      "sha256": "69c2e059f9cfad99de084de54e16122db227fd00f4fb2c8881af116e1f13229d"
+    },
+    {
+      "path": "src/map_downloader/p2p/catalog.cpp",
+      "sha256": "79d8f32f842150daca18d9933eb29d26c085b7b404ccebdbad02407ff6614fd3"
+    },
+    {
+      "path": "src/map_downloader/p2p/catalog.hpp",
+      "sha256": "4140396b7b8c6a6de9ab7c0ca5e7af9e017ceea559ee1f78437f312189cda286"
+    },
+    {
+      "path": "src/map_downloader/p2p/crypto/LICENCE.md",
+      "sha256": "a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0"
+    },
+    {
+      "path": "src/map_downloader/p2p/crypto/README.chimera.txt",
+      "sha256": "f2523fbab5c45ae27893efaca878e6ec31a6d9e94c4a5fad0f592da66e865b7b"
+    },
+    {
+      "path": "src/map_downloader/p2p/crypto/monocypher-ed25519.c",
+      "sha256": "97d581639dfa72be08a6d57deb7d79b736be001cb416819cab196d22559d242b"
+    },
+    {
+      "path": "src/map_downloader/p2p/crypto/monocypher-ed25519.h",
+      "sha256": "3a3035181f991a158d0e1c7567258f0bae8ba0f1f23c5512b4a1db1b3c9730ce"
+    },
+    {
+      "path": "src/map_downloader/p2p/crypto/monocypher.c",
+      "sha256": "02174117935699d418443c75a558a287deb06ef8cf7c1adced61d9047d2f323d"
+    },
+    {
+      "path": "src/map_downloader/p2p/crypto/monocypher.h",
+      "sha256": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3"
+    },
+    {
+      "path": "src/map_downloader/p2p/provider.cpp",
+      "sha256": "ef27295a7bf7561121dc95aff2fd1dd52a73c3326cda8ab81a2131ecc1ada7a9"
+    },
+    {
+      "path": "src/map_downloader/p2p/provider.hpp",
+      "sha256": "9b91ee0edeacc7ff90b43c3ca43b9b482802ca479f03a622dbb747e2a3f097dc"
+    },
+    {
+      "path": "src/map_downloader/p2p/seeding.cpp",
+      "sha256": "5d9f8a43cc7965a4b6ebdbbcd4a99f05c3f435d556093ad65d6262cb7d87c1f9"
+    },
+    {
+      "path": "src/map_downloader/p2p/seeding.hpp",
+      "sha256": "480d0824ff8988d6579946083d289a3c14aaeb774ab4c42fa85f5824ee9b5882"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/NOTICE.md",
+      "sha256": "4de8d525057dffe08444c25d8065829ae718136368b5c79290f0fd71267bb748"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/UPSTREAM_LICENSE.txt",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/platform.h",
+      "sha256": "653fe5986a7ff28cb49cb5ed555e40813eb0bd509c6033553d95f2acd50278b0"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/posix.h",
+      "sha256": "aa99c3a16ed0869ae724175787b6fd10b254c4fbe7a6620da06429554c8931fc"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent.c",
+      "sha256": "5dd51c6557a3769b78689a3bdefc05a23ad1c2902202cf949d1add7e9ccf0332"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent.h",
+      "sha256": "2b7aef80883106c80bd17d65006bded3f5ea3f6d76e9eccbea61775a9ddb3cd9"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_bencode.c",
+      "sha256": "1e778c4c90ba7b5e66133a6f2184345d44aba42798be16d25a627b31fe230710"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_bencode.h",
+      "sha256": "749b1a8ed145d5a374c7107afbc94b2e7e937efbfda68750fe0602fd237d3844"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_dht.c",
+      "sha256": "1aba174cc0ef7264f34424a963ed89060cd6f4882377d5cb0bae5caecc4f7887"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_internal.h",
+      "sha256": "861bb088590cc73628e7fe756f93ca6badb84df93ffe208c8fdd990509758ef1"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_peer.c",
+      "sha256": "19c99d7df7f856f2182f6c495df83f837bb4e1f43bb7c464f30fa23e585c6ad5"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_sha1.c",
+      "sha256": "96692b71b5786d1a30786a795c4cda46d26a42be06a3e39a6d07505250e915fb"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_sha1.h",
+      "sha256": "472b9e458d8cfd9915b92d8f0532f89c6779de02379cfaf2d9bf60804daa24a7"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/torrent_tracker.c",
+      "sha256": "27a675eb33c96c1b2b2b6b147186047c59440af839e6f12cff4e60c4843f3f54"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/upstream-provenance.json",
+      "sha256": "6369f85d25586669352547202cf8431c1786831642064224914e41e07cac5c5a"
+    },
+    {
+      "path": "src/map_downloader/p2p/transport/win32_transport.c",
+      "sha256": "1e0390f1e312a9d915e27c73ea348a36a0653b8674a20ed672b4c04e9190652a"
+    },
+    {
+      "path": "src/map_downloader/signed_collections.cpp",
+      "sha256": "bcbd264c27b32e30e89dd647a9b2ed97263813546fe96598a5fd51bce749f3f9"
+    },
+    {
+      "path": "src/map_downloader/signed_collections.hpp",
+      "sha256": "87554429ca044703a2d793cc530c373c94f95f3c68ceaf350038bd1b11285649"
+    },
+    {
+      "path": "src/map_downloader/test/test.cpp",
+      "sha256": "b3102cee16fbc3ecf03d5c8ca1a2bbce94e2b33e50084963dc128c7938e86f9a"
+    },
+    {
+      "path": "src/monolith/focus_audio_clips.rc.in",
+      "sha256": "822f48f755dac01140aa97d437f933af04f86bde4be47e8d101ecc48df85636d"
+    },
+    {
+      "path": "src/monolith/monolith.c",
+      "sha256": "9664be293bb5385066aa54f34631c615bcccc40d85b8980adfca7b2c94a3c160"
+    },
+    {
+      "path": "src/monolith/monolith.cmake",
+      "sha256": "ffff39d2e057e0f44fc825488da324ecee86f07b1c7c39923ea728861749df47"
+    },
+    {
+      "path": "src/monolith/strings/dialog.rc",
+      "sha256": "a315df4fcc597cc826d861cd10bc99acdb8cae53df5957639d9caf4ae57d9e31"
+    },
+    {
+      "path": "src/monolith/strings/guidelines.rc",
+      "sha256": "d98c400c1263784105488e44fb4c8eefcab11ae2f8277caa9a492891b2c33b3c"
+    },
+    {
+      "path": "src/monolith/strings/halo.ico",
+      "sha256": "780036cb84fcb1706e3de49f39c0c10a90f1b671a9bd387587b7442c871448ca"
+    },
+    {
+      "path": "src/monolith/strings/icon.rc",
+      "sha256": "36ff324ab574aaab9a56ce1974d21449ba6271f10669badb9cf1f7caf1de8437"
+    },
+    {
+      "path": "src/monolith/strings/splash.bmp",
+      "sha256": "29bc33cbda2a7442aef7e6634233ee8eaf535cb773e49bebe0afaada8f597bee"
+    },
+    {
+      "path": "src/monolith/strings/splash.rc",
+      "sha256": "12b35dc3c8db6c799274d71a39d6043760fbefe62d5c525a194b47e79b92915f"
+    },
+    {
+      "path": "src/monolith/strings/strings.rc",
+      "sha256": "db183f0c702b05a63e8e83b3273d99e1f48d8146846af7978441d686ae74be57"
+    },
+    {
+      "path": "src/monolith/strings/stringtable.rc",
+      "sha256": "217ea8e20e158333da3fe234a77abc8cd85486ddb92eabffe4403039abeda360"
+    },
+    {
+      "path": "src/monolith/strings/unknown.rc",
+      "sha256": "04ae1fe4286ae98450143bcda9d99ccfcd42c8f94a1a81d350375d9b2ef51e85"
+    },
+    {
+      "path": "src/monolith/strings/version.rc",
+      "sha256": "3836ec51b142f0068348d2d02d449af2655d3db82257adc9d35890be5f0bc583"
+    }
+  ],
+  "base_dll_sha256": "1e655dbcc41f42cbf3cef8de6e93661e7cbd26a477ece80c121e4210732d8a68"
+}

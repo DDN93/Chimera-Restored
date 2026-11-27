@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "example-story",
+      "title": "DOCUMENTATION EXAMPLE - replace with a real campaign",
+      "kind": "campaign",
+      "missions": [
+        {"code": "example_intro", "title": "First mission (fictional filename)"},
+        {"code": "example_final", "title": "Second mission (fictional filename)"}
+      ]
+    },
+    {
+      "id": "example-waves",
+      "title": "DOCUMENTATION EXAMPLE - replace with a real Firefight",
+      "kind": "firefight",
+      "missions": [
+        {"code": "example_arena", "title": "Arena (fictional filename)"}
+      ]
+    }
+  ]
+}

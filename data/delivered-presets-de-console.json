@@ -1,0 +1,641 @@
+{
+  "kind": "Exact compiled preset values, visual acceptance separate",
+  "source_sha256": "6b533df829778151404600e387aa11478673897cf00026ea866327081fc73445",
+  "dll_sha256": "fc2c0d0f8e763ab7ea90c3c4d175eed49b241d09dc4828b9a1c0b4f1215ab610",
+  "supported_aspects_share_values": [
+    "4:3",
+    "16:9",
+    "21:9"
+  ],
+  "current_revision_observed_viewport": [
+    1280,
+    720
+  ],
+  "manual_values_preserved_by_auto": true,
+  "languages": {
+    "it": {
+      "status": "authentic_sfx_reference_previous_partial_visual_checks",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ]
+    },
+    "en": {
+      "status": "authentic_sfx_reference_previous_partial_visual_checks",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 15,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ]
+    },
+    "es": {
+      "status": "authentic_sfx_reference_previous_partial_visual_checks",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 18,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 2,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 8,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ]
+    },
+    "de": {
+      "status": "in_game_menu_candidate_proportions_refinement_deferred",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 16,
+          "width": 7,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 6,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ]
+    },
+    "fr": {
+      "status": "metric_candidate_visual_calibration_pending",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 6,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold"
+        }
+      ]
+    },
+    "jp": {
+      "status": "metric_candidate_visual_calibration_pending",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 19,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "MS Gothic"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 19,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -2,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 15,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic"
+        }
+      ]
+    },
+    "kr": {
+      "status": "metric_candidate_visual_calibration_pending",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 22,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 18,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic"
+        }
+      ]
+    },
+    "tw": {
+      "status": "metric_candidate_visual_calibration_pending",
+      "complete_visual_acceptance": false,
+      "fonts": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 22,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 23,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 18,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 2,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei"
+        }
+      ]
+    }
+  }
+}

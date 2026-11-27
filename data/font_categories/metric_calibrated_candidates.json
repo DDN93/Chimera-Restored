@@ -1,0 +1,492 @@
+{
+  "kind": "Five category-only metric candidates; not visually approved profiles",
+  "viewport_reference": [
+    1280,
+    720
+  ],
+  "metrics_sha256": "a56da442c18cf610e06df5c41da951599ba8ddee680e5f7d35e7836e0e8f3e1d",
+  "width_policy": "0 natural width; preserve horizontal anchoring",
+  "parameter_units": "Stock font size units; stock offsets multiplied by scale/2 at runtime",
+  "references": [
+    {
+      "language": "de",
+      "profile_name": "Category preset DE",
+      "font_categories": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 6,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Static server-header bounds + real native glyphs"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        }
+      ],
+      "original_reference": false,
+      "reference_authenticated": false,
+      "visually_verified": false,
+      "status": "metric-calibrated candidate; visual checks pending",
+      "metric_input": {
+        "path": "C:\\HaloCE-Dev\\logs\\ui_reference_20261109T225138Z\\C_de_169_v8.jsonl",
+        "sha256": "832c3bcaf44a16ff1892136601357ffec72077e302b22daf480ae2a02e1324aa",
+        "runtime_records_used": 36,
+        "static_server_header_records": 5,
+        "unsupported_text_events_excluded": 0
+      },
+      "small_max_balanced_y_error_virtual": 0.6666666666666661
+    },
+    {
+      "language": "fr",
+      "profile_name": "Category preset FR",
+      "font_categories": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 13,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 6,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 7,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Interstate-Bold",
+          "metric_source": "Static server-header bounds + real native glyphs"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Lucida Console",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Hack Bold",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        }
+      ],
+      "original_reference": false,
+      "reference_authenticated": false,
+      "visually_verified": false,
+      "status": "metric-calibrated candidate; visual checks pending",
+      "metric_input": {
+        "path": "C:\\HaloCE-Dev\\logs\\ui_reference_20261109T225138Z\\C_fr_169_v8.jsonl",
+        "sha256": "049a3b69ad7378ff01c4b648c3ee981f83c5fb23009f06c03af569dbacca6435",
+        "runtime_records_used": 36,
+        "static_server_header_records": 5,
+        "unsupported_text_events_excluded": 0
+      },
+      "small_max_balanced_y_error_virtual": 0.6666666666666661
+    },
+    {
+      "language": "jp",
+      "profile_name": "Category preset JP",
+      "font_categories": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 19,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "MS Gothic",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 19,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -2,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 15,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -3,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic",
+          "metric_source": "Static server-header bounds + real native glyphs"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Yu Gothic",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        }
+      ],
+      "original_reference": false,
+      "reference_authenticated": false,
+      "visually_verified": false,
+      "status": "metric-calibrated candidate; visual checks pending",
+      "metric_input": {
+        "path": "C:\\HaloCE-Dev\\logs\\ui_reference_20261109T225138Z\\C_jp_169_v8.jsonl",
+        "sha256": "383e9885227fdfebe80aa2546382124803ada23a89fd81321a0b280ae73fa317",
+        "runtime_records_used": 36,
+        "static_server_header_records": 5,
+        "unsupported_text_events_excluded": 0
+      },
+      "small_max_balanced_y_error_virtual": 2.333333333333334
+    },
+    {
+      "language": "kr",
+      "profile_name": "Category preset KR",
+      "font_categories": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 22,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 18,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic",
+          "metric_source": "Static server-header bounds + real native glyphs"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Malgun Gothic",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        }
+      ],
+      "original_reference": false,
+      "reference_authenticated": false,
+      "visually_verified": false,
+      "status": "metric-calibrated candidate; visual checks pending",
+      "metric_input": {
+        "path": "C:\\HaloCE-Dev\\logs\\ui_reference_20261109T225138Z\\C_kr_169_v8.jsonl",
+        "sha256": "67e4d19db5f78fe3b250d88c8e225446258ea80c57e5be043c4a7ea138a40673",
+        "runtime_records_used": 36,
+        "static_server_header_records": 5,
+        "unsupported_text_events_excluded": 0
+      },
+      "small_max_balanced_y_error_virtual": 2.333333333333334
+    },
+    {
+      "language": "tw",
+      "profile_name": "Category preset TW",
+      "font_categories": [
+        {
+          "category": "system",
+          "enabled": true,
+          "size": 20,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 1,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "large",
+          "enabled": true,
+          "size": 22,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -5,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "small",
+          "enabled": true,
+          "size": 23,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": -4,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei",
+          "metric_source": "Recorded bounds/native ink"
+        },
+        {
+          "category": "smaller",
+          "enabled": true,
+          "size": 18,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 2,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei",
+          "metric_source": "Static server-header bounds + real native glyphs"
+        },
+        {
+          "category": "ticker",
+          "enabled": true,
+          "size": 11,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        },
+        {
+          "category": "console",
+          "enabled": true,
+          "size": 14,
+          "width": 0,
+          "weight": 400,
+          "offset_x": 0,
+          "offset_y": 0,
+          "shadow_x": 2,
+          "shadow_y": 2,
+          "family": "Microsoft JhengHei",
+          "metric_source": "Starting baseline: no relevant role in the recorded three menus"
+        }
+      ],
+      "original_reference": false,
+      "reference_authenticated": false,
+      "visually_verified": false,
+      "status": "metric-calibrated candidate; visual checks pending",
+      "metric_input": {
+        "path": "C:\\HaloCE-Dev\\logs\\ui_reference_20261109T225138Z\\C_tw_169_v8.jsonl",
+        "sha256": "8776b962bf3fda386a6bae6c89336ae0d83533797cfd62c65e1a264e29c2f7d4",
+        "runtime_records_used": 36,
+        "static_server_header_records": 5,
+        "unsupported_text_events_excluded": 0
+      },
+      "small_max_balanced_y_error_virtual": 1.3333333333333321
+    }
+  ]
+}

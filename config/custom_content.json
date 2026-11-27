@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "lumoria",
+      "title": "Project Lumoria",
+      "kind": "campaign",
+      "missions": [
+        {
+          "code": "lumoria_a",
+          "title": "Lumoria A"
+        },
+        {
+          "code": "lumoria_b",
+          "title": "Lumoria B"
+        },
+        {
+          "code": "lumoria_c",
+          "title": "Lumoria C"
+        },
+        {
+          "code": "lumoria_d",
+          "title": "Lumoria D"
+        }
+      ]
+    },
+    {
+      "id": "firefight-descent",
+      "title": "Firefight Descent",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "firefight-descent",
+          "title": "Descent"
+        }
+      ]
+    },
+    {
+      "id": "halo-covert-ops",
+      "title": "Halo Covert Ops",
+      "kind": "campaign",
+      "missions": [
+        {
+          "code": "e10",
+          "title": "e10"
+        },
+        {
+          "code": "e20",
+          "title": "e20"
+        },
+        {
+          "code": "e30",
+          "title": "e30"
+        },
+        {
+          "code": "e40",
+          "title": "e40"
+        },
+        {
+          "code": "e50",
+          "title": "e50"
+        },
+        {
+          "code": "e60",
+          "title": "e60"
+        }
+      ]
+    },
+    {
+      "id": "takedown-lawson",
+      "title": "Takedown: Project Lawson (Version 1.2)",
+      "kind": "campaign",
+      "missions": [
+        {
+          "code": "takedown_projectlawson",
+          "title": "Part 1"
+        },
+        {
+          "code": "takedown_projectlawson_p2",
+          "title": "Part 2"
+        }
+      ]
+    },
+    {
+      "id": "rpsp",
+      "title": "RPSP",
+      "kind": "campaign",
+      "missions": [
+        {
+          "code": "rpsp_s10",
+          "title": "rpsp_s10"
+        },
+        {
+          "code": "rpsp_s30",
+          "title": "rpsp_s30"
+        },
+        {
+          "code": "rpsp_s50",
+          "title": "rpsp_s50"
+        }
+      ]
+    },
+    {
+      "id": "truth-island",
+      "title": "Truth Island",
+      "kind": "campaign",
+      "missions": [
+        {
+          "code": "truthislandsp_partone",
+          "title": "Part 1"
+        },
+        {
+          "code": "truthislandsp_parttwo",
+          "title": "Part 2"
+        }
+      ]
+    },
+    {
+      "id": "wintersmith",
+      "title": "Wintersmith Campaign",
+      "kind": "campaign",
+      "missions": [
+        {
+          "code": "wintersmith",
+          "title": "Wintersmith"
+        },
+        {
+          "code": "trench",
+          "title": "Trench"
+        },
+        {
+          "code": "trenchpart2",
+          "title": "Trench Part 2"
+        },
+        {
+          "code": "wintersmith3",
+          "title": "Wintersmith 3"
+        },
+        {
+          "code": "wintersmith4",
+          "title": "Wintersmith 4"
+        },
+        {
+          "code": "wintersmith5",
+          "title": "Wintersmith 5"
+        },
+        {
+          "code": "wintersmith6",
+          "title": "Wintersmith 6"
+        },
+        {
+          "code": "wintersmith7",
+          "title": "Wintersmith 7"
+        }
+      ]
+    },
+    {
+      "id": "firefight-portent",
+      "title": "Firefight Portent",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "firefight-portent",
+          "title": "Firefight Portent"
+        }
+      ]
+    },
+    {
+      "id": "firefight-airlock",
+      "title": "Firefight Airlock",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "firefight-airlock",
+          "title": "Firefight Airlock"
+        }
+      ]
+    },
+    {
+      "id": "solitude-firefight",
+      "title": "Solitude Firefight",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "solitude-firefight",
+          "title": "Solitude Firefight"
+        }
+      ]
+    },
+    {
+      "id": "ascension-firefight-beta",
+      "title": "Ascension Firefight Beta",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "ascension_firefight_beta",
+          "title": "Ascension Firefight Beta"
+        }
+      ]
+    },
+    {
+      "id": "firefight-fissurefall",
+      "title": "Firefight Fissurefall",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "firefight-fissurefall",
+          "title": "Firefight Fissurefall"
+        }
+      ]
+    },
+    {
+      "id": "rio-firefight",
+      "title": "Rio Firefight",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "rio_firefight",
+          "title": "Rio Firefight"
+        }
+      ]
+    },
+    {
+      "id": "firefight-relic",
+      "title": "Firefight Relic",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "firefight-relic",
+          "title": "Firefight Relic"
+        }
+      ]
+    },
+    {
+      "id": "chronopolis-firefight",
+      "title": "Chronopolis Firefight",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "chronopolis-firefight",
+          "title": "Chronopolis Firefight"
+        }
+      ]
+    },
+    {
+      "id": "repression-firefight",
+      "title": "Repression Firefight",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "repression-firefight",
+          "title": "Repression Firefight"
+        }
+      ]
+    },
+    {
+      "id": "firefight-amnesia-demo",
+      "title": "Firefight Amnesia Demo",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "firefight-amnesia-demo",
+          "title": "Firefight Amnesia Demo"
+        }
+      ]
+    },
+    {
+      "id": "timberland-firefight-beta",
+      "title": "Timberland Firefight Public Beta",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "timberlandfirefight",
+          "title": "Timberland Firefight Public Beta"
+        }
+      ]
+    },
+    {
+      "id": "odst-ascension-firefight",
+      "title": "ODST Ascension Firefight",
+      "kind": "firefight",
+      "missions": [
+        {
+          "code": "odst-ascension_firefight",
+          "title": "ODST Ascension Firefight"
+        }
+      ]
+    }
+  ]
+}

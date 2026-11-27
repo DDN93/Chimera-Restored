@@ -1,0 +1,15 @@
+{
+  "dll_sha256": "321adfa0f0cb824c266d5edd2f9f687189ad2115c3b5a74b8726bea6fec7d861",
+  "map": "b30",
+  "passed_languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "jp",
+    "kr",
+    "tw"
+  ],
+  "scope": "Live observation of the reloading warning"
+}

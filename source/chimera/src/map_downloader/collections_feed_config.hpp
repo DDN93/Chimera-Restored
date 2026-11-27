@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+
+#include "p2p/catalog.hpp"
+
+namespace ChimeraCollections::FeedConfig {
+    // Distributors can supply a stable HTTPS address next to haloce.exe.
+    inline constexpr std::string_view endpoint{};
+    inline constexpr std::uint64_t min_serial = 1;
+    inline constexpr ChimeraP2P::PublicKey public_key = {
+        0x4f, 0x57, 0x56, 0xc1, 0x19, 0xee, 0x45, 0xa9,
+        0x3f, 0xe7, 0xce, 0x61, 0x86, 0x52, 0xb2, 0x78,
+        0xa0, 0xf7, 0xea, 0x22, 0xbf, 0xd5, 0x2d, 0x0c,
+        0xcb, 0x01, 0xde, 0x9f, 0xfd, 0xe0, 0x87, 0xd7
+    };
+
+#include "collections_distribution.inc"
+}

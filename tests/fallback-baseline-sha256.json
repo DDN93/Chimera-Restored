@@ -1,0 +1,38 @@
+{
+  "origin_archive": "Halo_CE_Restored_Chimera_Map_Fallback_0_1_0_Candidate.zip",
+  "origin_archive_sha256": "a37d8c6c70a2c71687792ade91dbd85a31b9de5c83c11d9690028da4023278b2",
+  "protected_directories": [
+    "source/chimera/src/map_downloader",
+    "source/chimera/src/chimera/map_loading"
+  ],
+  "files": {
+    "source/chimera/src/chimera/map_loading/compression.cpp": "93b26e733d6c0897e490853c2dd91e64f314d79c8529f0cdd72982e38d28e7bc",
+    "source/chimera/src/chimera/map_loading/compression.hpp": "ccae02c60a6eb4fd9638358423c92d966ed15377e9d32d7b5f7a8e5f70ee2f03",
+    "source/chimera/src/chimera/map_loading/crc32.c": "db73a42374cf82172c7473319fb83b9e2132a611c649e8369808f16efc4cac33",
+    "source/chimera/src/chimera/map_loading/crc32.hpp": "4a9d24be37ced7b9d3783849952a6c35f34ac870bb9ab48b75dcb76daa6f9fb6",
+    "source/chimera/src/chimera/map_loading/fast_load.S": "9d8f49cfe93e5548c9fbc3291a20e5974d7a307d7d3083e78c1fead8e52abfb5",
+    "source/chimera/src/chimera/map_loading/fast_load.cpp": "44eb617edf6e9f45f5789b3d14720ca37c288620856d4b630ffa8870134a6e6a",
+    "source/chimera/src/chimera/map_loading/fast_load.hpp": "c9c2609771aafcfcec494b76e0421555fe5a3142d82d8e83ec4b67f63adad27b",
+    "source/chimera/src/chimera/map_loading/get_file_name_from_handle.c": "dc73d0f1103c2032e60e1fc4e792ca485659f16011189a9fe6bc9db64cb9e177",
+    "source/chimera/src/chimera/map_loading/get_file_name_from_handle.h": "a31f4d7a8178784a714a259227dc902f68c33079edc171d26cddff7f537981b4",
+    "source/chimera/src/chimera/map_loading/laa.cpp": "b117a9fa8d30ecebda8ed6009a6c2466e06b0dd6a65d9a037dceaa4483b9a202",
+    "source/chimera/src/chimera/map_loading/laa.hpp": "8de11480ba52f27120c206ae4d1eae8f3b3002495d54e9cd57f129f6811cbd1d",
+    "source/chimera/src/chimera/map_loading/map_loading.S": "adbd42d28d1ae11d700b0ffbbc66b1f8f326f040ade61fc8d7791864d31801e1",
+    "source/chimera/src/chimera/map_loading/map_loading.cpp": "5bd8648229d16f420bcd1e1f41852b2fd5fbf9b1cbe220880efa8bfa08ecb765",
+    "source/chimera/src/chimera/map_loading/map_loading.hpp": "615881713baea9ca275b8ca93d40396b028dbe21d73ef4b0ff2898ac467a895d",
+    "source/chimera/src/map_downloader/fallback/engine.cpp": "076e60b61a06a79d8c8e3d7675a49c701d7e9e6e427b0d8fa3dd81b2bf088cd3",
+    "source/chimera/src/map_downloader/fallback/engine.hpp": "0577b9b9c6981e3a724e04d0c9a83f2ca68233baca20d1eece1ad0ecc5ea874c",
+    "source/chimera/src/map_downloader/fallback/html.cpp": "ca17bf92f08deae041434a5e8892fc332fe7631a5631b7a179fa587c77a6b400",
+    "source/chimera/src/map_downloader/fallback/html.hpp": "192ea3ac8e561689fd595833154baa3c49705e490c031be403ccca302d5be8a1",
+    "source/chimera/src/map_downloader/fallback/payload.cpp": "1698ac4a80cb6e8361d49c9bed5956d639a2713af8d54e231ca20e5bcac457b2",
+    "source/chimera/src/map_downloader/fallback/payload.hpp": "21366fc371d1699ebe58d20c18c364d7b679f2a1ada19780c6f5e9cc2a652b45",
+    "source/chimera/src/map_downloader/fallback/tests/payload_test.cpp": "f988c4cca95b19b43ecc2b3bd18eccf999c248ecebd3c28c73303bd96bf267a8",
+    "source/chimera/src/map_downloader/fallback/tests/validate_map.cpp": "bf4d432de5da60bc8771ce4499b4c27d3e8596d284bd95a0584c4db9c6ed5391",
+    "source/chimera/src/map_downloader/fallback/vendor/LICENSE.nlohmann-json.MIT": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603",
+    "source/chimera/src/map_downloader/fallback/vendor/json.hpp": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+    "source/chimera/src/map_downloader/map_downloader.cmake": "df450406c0d280434d19ce6078a10c76bb3cb431dc07aebc528a14fd83911118",
+    "source/chimera/src/map_downloader/map_downloader.cpp": "d6f2eafbea09ac670f7c39994ee6709c0e656a0b065461a0af2a7de4a2355baf",
+    "source/chimera/src/map_downloader/map_downloader.hpp": "650a13e6eab7f364035b1473bb43c4a4cadd7eb2fd95d721400daabe0b461b33",
+    "source/chimera/src/map_downloader/test/test.cpp": "b3102cee16fbc3ecf03d5c8ca1a2bbce94e2b33e50084963dc128c7938e86f9a"
+  }
+}

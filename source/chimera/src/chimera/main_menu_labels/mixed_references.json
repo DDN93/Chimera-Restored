@@ -1,0 +1,450 @@
+[
+  {
+    "language": "de",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 15867734603335758649,
+    "core": [
+      64,
+      44,
+      311,
+      66
+    ],
+    "full": [
+      34,
+      11,
+      353,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "TEXT EINGEBEN"
+  },
+  {
+    "language": "de",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 13020968415989009994,
+    "core": [
+      65,
+      43,
+      386,
+      64
+    ],
+    "full": [
+      30,
+      5,
+      430,
+      68
+    ],
+    "blue": 2660095,
+    "peak_alpha": 254,
+    "clear_rows": 68,
+    "caption": "GEMETZEL-STATISTIK"
+  },
+  {
+    "language": "en",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 1977928053722925321,
+    "core": [
+      65,
+      45,
+      257,
+      66
+    ],
+    "full": [
+      34,
+      12,
+      315,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "ENTER TEXT"
+  },
+  {
+    "language": "en",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 14682388520346131283,
+    "core": [
+      66,
+      42,
+      548,
+      64
+    ],
+    "full": [
+      35,
+      9,
+      588,
+      68
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 68,
+    "caption": "POSTGAME CARNAGE REPORT"
+  },
+  {
+    "language": "es",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 507127240773492396,
+    "core": [
+      66,
+      44,
+      369,
+      66
+    ],
+    "full": [
+      35,
+      11,
+      410,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "INTRODUCIR TEXTO"
+  },
+  {
+    "language": "es",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 7801912580372381885,
+    "core": [
+      66,
+      42,
+      573,
+      64
+    ],
+    "full": [
+      29,
+      5,
+      617,
+      68
+    ],
+    "blue": 2660095,
+    "peak_alpha": 254,
+    "clear_rows": 68,
+    "caption": "INFORME ANIQUILACIONES JUEGO"
+  },
+  {
+    "language": "fr",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 17558194822504089289,
+    "core": [
+      65,
+      44,
+      299,
+      66
+    ],
+    "full": [
+      34,
+      11,
+      321,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "ENTRER TEXTE"
+  },
+  {
+    "language": "fr",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 7280622370255096992,
+    "core": [
+      66,
+      42,
+      511,
+      64
+    ],
+    "full": [
+      29,
+      5,
+      554,
+      68
+    ],
+    "blue": 2660095,
+    "peak_alpha": 254,
+    "clear_rows": 68,
+    "caption": "RAPPORT FINAL DU CARNAGE"
+  },
+  {
+    "language": "it",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 17014742690647966588,
+    "core": [
+      66,
+      44,
+      311,
+      66
+    ],
+    "full": [
+      35,
+      11,
+      352,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "IMMETTI TESTO"
+  },
+  {
+    "language": "it",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 16376086450140775660,
+    "core": [
+      66,
+      42,
+      480,
+      64
+    ],
+    "full": [
+      29,
+      5,
+      524,
+      68
+    ],
+    "blue": 2660095,
+    "peak_alpha": 254,
+    "clear_rows": 68,
+    "caption": "RESOCONTO POST-PARTITA"
+  },
+  {
+    "language": "jp",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 1977928053722925321,
+    "core": [
+      65,
+      45,
+      257,
+      66
+    ],
+    "full": [
+      34,
+      12,
+      315,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "ENTER TEXT"
+  },
+  {
+    "language": "jp",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 14682388520346131283,
+    "core": [
+      66,
+      42,
+      548,
+      64
+    ],
+    "full": [
+      35,
+      9,
+      588,
+      68
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 68,
+    "caption": "POSTGAME CARNAGE REPORT"
+  },
+  {
+    "language": "kr",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 16993935370838289362,
+    "core": [
+      66,
+      43,
+      319,
+      69
+    ],
+    "full": [
+      35,
+      11,
+      687,
+      70
+    ],
+    "blue": 2660095,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "내용을 입력하십시오"
+  },
+  {
+    "language": "kr",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 12469287241209603341,
+    "core": [
+      66,
+      40,
+      186,
+      66
+    ],
+    "full": [
+      36,
+      8,
+      226,
+      68
+    ],
+    "blue": 2725631,
+    "peak_alpha": 255,
+    "clear_rows": 68,
+    "caption": "전투 결과"
+  },
+  {
+    "language": "tw",
+    "label": 42,
+    "frame": 0,
+    "path": "ui\\bkd_virtual_keyboard",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 5127995448410887037,
+    "core": [
+      104,
+      39,
+      221,
+      67
+    ],
+    "full": [
+      65,
+      8,
+      260,
+      70
+    ],
+    "blue": 2594815,
+    "peak_alpha": 255,
+    "clear_rows": 70,
+    "caption": "輸入名稱"
+  },
+  {
+    "language": "tw",
+    "label": 43,
+    "frame": 0,
+    "path": "ui\\shell\\bitmaps\\postgame_carnage_report",
+    "native_width": 1024,
+    "native_height": 512,
+    "format": 11,
+    "target_width": 2048,
+    "target_height": 1024,
+    "fingerprint": 9369065979575721218,
+    "core": [
+      66,
+      36,
+      183,
+      63
+    ],
+    "full": [
+      45,
+      15,
+      209,
+      68
+    ],
+    "blue": 2725631,
+    "peak_alpha": 255,
+    "clear_rows": 68,
+    "caption": "遊戲結果"
+  }
+]

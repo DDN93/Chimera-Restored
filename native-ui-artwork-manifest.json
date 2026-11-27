@@ -1,0 +1,106 @@
+{
+  "catalog_labels": 60,
+  "compressed_payload_bytes": 16916488,
+  "diagnostic_slots_per_language": 76,
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "jp",
+    "kr",
+    "tw"
+  ],
+  "logical_frames_all_languages": 592,
+  "native_only_frames_per_language": 2,
+  "navy_halo": {
+    "active_frames": 264,
+    "generator_sha256": "ce204966d4263c33c25fe9524ebd3e71ebb8a86ec101a14e25b00def8d03e3d1",
+    "origin": "Own vector-mask spread and blur, using original scalar style measurements only",
+    "scalar_styles_sha256": "bc0aa6d2be481faf1c70b5a9bb4054002d36f757d98c0cfd70dce6b0658b3101"
+  },
+  "owned_images": 508,
+  "renderable_frames_per_language": 74,
+  "tables": {
+    "atlas": {
+      "compressed_bytes": 501985,
+      "frames_per_language": 6,
+      "images": 48,
+      "include_sha256": "f1b06cd00eea1b6a911bbde8cfc9106e5355087260c33c754e9abd2c5b409a3a",
+      "labels": 3,
+      "metadata": "source/chimera/src/chimera/main_menu_labels/atlas_data.json",
+      "origin": "OUR Arimo regular/bold vector word overlays,2x native source geometry,A8Y8-compatible edge luminance/alpha; no original atlas pixels",
+      "own_overlays": 296,
+      "reference_sha256": "6d5585e31c1ea9e743331893b1696ab216736bd90531521d042c7cb2c192ad05"
+    },
+    "digital": {
+      "compressed_bytes": 154946,
+      "frames_per_language": 1,
+      "images": 8,
+      "include_sha256": "42c4d7a05e9fa1649c77976859a14179e680894e26ad54ba61fe0394550f55c8",
+      "labels": 1,
+      "metadata": "source/chimera/src/chimera/main_menu_labels/digital_data.json",
+      "origin": "Own geometric14-segment vector alphabet, chamfered strokes and italic shear; no native bitmap or proprietary font pixels",
+      "reference_sha256": "e0a0d7cd4bc0266781b24d72fd50b1e3bca2aae6abaa51e9b32ee8eb5954b986"
+    },
+    "mixed": {
+      "compressed_bytes": 323646,
+      "frames_per_language": 2,
+      "images": 16,
+      "include_sha256": "f30944e3e6db124bebcbd3d3f4d322c95884f1e26121190a236142ab9ff8f9d7",
+      "labels": 2,
+      "metadata": "source/chimera/src/chimera/main_menu_labels/mixed_data.json",
+      "origin": "owned vector letters and own shadow; scalar references only",
+      "reference_sha256": "fbec0b1e9b7d0b3b187ae25d2dd7f88d037e6f1267589e0901ee5236a168d0a1"
+    },
+    "placeholders": {
+      "compressed_bytes": 72245,
+      "font_sha256": "e43898b143ec826ac8cb4034816458a7047fbe0836558de2a1f8c6223ae3e0ca",
+      "frames_per_language": 12,
+      "images": 12,
+      "include_sha256": "d8d245a65f22c72f7cdf0879f4c661ad1e6e1f9dbd8fc13cbec92901e5f44e11",
+      "labels": 12,
+      "logical_images": 96,
+      "metadata": "source/chimera/src/chimera/main_menu_labels/placeholders_data.json",
+      "origin": "Own Arimo Bold vector words on constant black; twelve identical original references across eight languages",
+      "reference_sha256": "2e0a57518130b6a8a07e77482109d38ddc78b4c514503aa5396ad8e8ec7ddeae",
+      "shared_across_eight_languages": true
+    },
+    "pure": {
+      "compressed_bytes": 15863666,
+      "frames_per_language": 53,
+      "images": 424,
+      "include_sha256": "626077aac69e06aea0ee8ef5a37837654e4164b91b488fc26130fd381fb2f5ec",
+      "labels": 42,
+      "metadata": "source/chimera/src/chimera/main_menu_labels/compiled_data.json",
+      "origin": "GDI vector redraw from Chupathingy Titles / Source Han Sans K / Source Han Sans TC; Taiwanese menu headers use Noto Sans Mono CJK TC Regular, with own spread/Gaussian shadow from scalar original style, not native Halo glyph pixels",
+      "payload_sha256": "81155e61a274ceebaa5c86a6d0147bf9e929d14db8428eb8eb7bad3e51f49c86",
+      "reference_sha256": "c9925615804dfd788a5c0be5f0370f0e26d68a6fad17f82461a61e438b9d40dd"
+    }
+  },
+  "taiwan_heading_weight_revision": {
+    "changed_frames": 33,
+    "changed_source": [
+      "source/chimera/src/chimera/main_menu_labels/compiled_data.inc",
+      "source/chimera/src/chimera/main_menu_labels/compiled_data.json",
+      "source/chimera/src/chimera/main_menu_labels/tools/README.txt",
+      "source/chimera/src/chimera/main_menu_labels/tools/generate_compiled_assets.py",
+      "source/chimera/src/chimera/main_menu_labels/tools/header_reference_test.cpp",
+      "source/chimera/src/chimera/main_menu_labels/tools/vector_asset_tool.cpp",
+      "source/chimera/src/chimera/main_menu_labels/vector.cpp"
+    ],
+    "checkpoint_source_sha256": "c69ae21d0f7c4ea70350ee94eeee19a4171efe4d1545f4b6e0fba5ce6f3f1bdd",
+    "font": {
+      "family": "Noto Sans Mono CJK TC",
+      "file": "fonts/NotoSansMonoCJKtc-Regular.otf",
+      "sha256": "82a040aed900bba51b5990bc158a86b264c8ad5071a2d8911e8696350e0794b3",
+      "weight": 400
+    },
+    "main_and_campaign_frames_unchanged": 160,
+    "native_reference_geometry_and_colour_unchanged": true,
+    "previous_dll_sha256": "a3f062c84b67080c0c00050a38fc9a466a2092a17bf24a2e4d050eaad9f942c7",
+    "seven_other_locales_unchanged": true,
+    "unchanged_pure_frames": 391
+  }
+}

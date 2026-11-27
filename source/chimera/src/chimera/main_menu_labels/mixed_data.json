@@ -1,0 +1,118 @@
+{
+  "frames": [
+    {
+      "language": "de",
+      "label": 42,
+      "sha256": "77020c7db7223f84989870dc925ebf252e205ff3260b6cd3c2da2dc514a09920",
+      "bytes": 1146880,
+      "compressed": 17289
+    },
+    {
+      "language": "de",
+      "label": 43,
+      "sha256": "381de6c71dc048130035305955c83eeeda37cecc2376c62987d6ad283414466e",
+      "bytes": 1114112,
+      "compressed": 20669
+    },
+    {
+      "language": "en",
+      "label": 42,
+      "sha256": "525a9d1b8ae3fb42d96135682ae0d28d33c50420b095d5c8fa5ffaee52c045ab",
+      "bytes": 1146880,
+      "compressed": 13767
+    },
+    {
+      "language": "en",
+      "label": 43,
+      "sha256": "bcb4a25d5bc7d185c9369118bbfded28e1a56d4629f5de2b51c6485a5c87b2a1",
+      "bytes": 1114112,
+      "compressed": 29386
+    },
+    {
+      "language": "es",
+      "label": 42,
+      "sha256": "d628bd416c52a5485b014e3145a7180667e2a9f82b4d7585212544adc72c9c1a",
+      "bytes": 1146880,
+      "compressed": 20126
+    },
+    {
+      "language": "es",
+      "label": 43,
+      "sha256": "91f586b2249f339760a113492d1826216234b3dfdba6ddb09876bab4a271533a",
+      "bytes": 1114112,
+      "compressed": 32924
+    },
+    {
+      "language": "fr",
+      "label": 42,
+      "sha256": "5d39a5c911bd72e7b9639d15a411094731b8f1d032101cb4b742e5f2251e76b2",
+      "bytes": 1146880,
+      "compressed": 16482
+    },
+    {
+      "language": "fr",
+      "label": 43,
+      "sha256": "fbd6df97b4eac5b4b4abd3401314b887bef7f3825fd6aa2cca3e5abe515ebb9b",
+      "bytes": 1114112,
+      "compressed": 29139
+    },
+    {
+      "language": "it",
+      "label": 42,
+      "sha256": "6e0501d2ec28c8e6bf9ab12c032900ba7ef6dae49612a9fd846dec06067b4488",
+      "bytes": 1146880,
+      "compressed": 16605
+    },
+    {
+      "language": "it",
+      "label": 43,
+      "sha256": "cdea54924f37d916e28a5fd18f8dc22d3ce9ddb897c6c393973684b72054cffd",
+      "bytes": 1114112,
+      "compressed": 26164
+    },
+    {
+      "language": "jp",
+      "label": 42,
+      "sha256": "525a9d1b8ae3fb42d96135682ae0d28d33c50420b095d5c8fa5ffaee52c045ab",
+      "bytes": 1146880,
+      "compressed": 13767
+    },
+    {
+      "language": "jp",
+      "label": 43,
+      "sha256": "bcb4a25d5bc7d185c9369118bbfded28e1a56d4629f5de2b51c6485a5c87b2a1",
+      "bytes": 1114112,
+      "compressed": 29386
+    },
+    {
+      "language": "kr",
+      "label": 42,
+      "sha256": "523579b0d94e96b84ce06bcc7d59aa3b19be8f57578e321f41974f3b2f5dde37",
+      "bytes": 1146880,
+      "compressed": 18327
+    },
+    {
+      "language": "kr",
+      "label": 43,
+      "sha256": "6cc74cc91dea1936d2b7ad82696927e3566ab93157622ef6ea9d27c89226fdfc",
+      "bytes": 1114112,
+      "compressed": 11609
+    },
+    {
+      "language": "tw",
+      "label": 42,
+      "sha256": "2d68adbf2c580dc95b9e420f78174402a5063f4d0a624103bf8a24f900c6721b",
+      "bytes": 1146880,
+      "compressed": 13877
+    },
+    {
+      "language": "tw",
+      "label": 43,
+      "sha256": "36d62bf66be288021ee04d375ec4b86f7c8d265d69f8454c8ed57a9a0804698b",
+      "bytes": 1114112,
+      "compressed": 14129
+    }
+  ],
+  "compressed_bytes": 323646,
+  "source": "owned vector letters and own shadow; scalar references only"
+}

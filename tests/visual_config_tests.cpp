@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#include "../source/chimera/src/chimera/settings_panels/visual_model.hpp"
+#include "../source/chimera/src/chimera/settings_panels/visual_text.hpp"
+#include "../source/chimera/src/chimera/settings_panels/model.hpp"
+#include "../source/chimera/src/chimera/fix/hud_bitmap_scale.hpp"
+#include <cassert>
+#include <iostream>
+using namespace Chimera::SettingsPanels;
+int main() {
+    using Chimera::legacy_hud_offset;
+    static_assert(legacy_hud_offset(60,40,false,48,36).x==40);
+    static_assert(legacy_hud_offset(60,40,false,48,36).y==28);
+    static_assert(legacy_hud_offset(580,440,false,48,36).x==-40);
+    static_assert(legacy_hud_offset(580,440,false,48,36).y==-28);
+    static_assert(legacy_hud_offset(580,240,false,48,36).y==0);
+    static_assert(legacy_hud_offset(320,35,true,48,36).x==0);
+    static_assert(legacy_hud_offset(320,35,true,48,36).y==0);
+    static_assert(legacy_hud_offset(60,40,false,8,8).x==0);
+    static_assert(legacy_hud_offset(60,40,false,8,8).y==0);
+    constexpr auto radar_matches = [](std::int16_t x, std::int16_t y,
+                                      std::uint32_t margin_x, std::uint32_t margin_y,
+                                      std::int16_t expected_x, std::int16_t expected_y) {
+        Chimera::offset_legacy_motion_sensor_origin(x,y,margin_x,margin_y);
+        return x==expected_x && y==expected_y;
+    };
+    static_assert(radar_matches(49,439,8,8,49,439));
+    static_assert(radar_matches(49,439,32,24,73,423));
+    static_assert(radar_matches(49,439,48,36,89,411));
+    static_assert(radar_matches(49,410,48,36,49,410));
+    static_assert(radar_matches(320,439,48,36,320,439));
+    static_assert(radar_matches(-1,439,48,36,-1,439));
+    static_assert(radar_matches(49,480,48,36,49,480));
+    const std::string base="\xef\xbb\xbf[halo]\r\nserver_port=2322\r\nintro_videos=1\r\n[font_override]\r\nlarge_font_size=20\r\n";
+    VisualConfig c;std::string error,out;assert(parse_visual(base,c,error)&&!c.present);
+    unsigned cases=0;
+    for(int mode=0;mode<4;++mode)for(int wide=0;wide<4;++wide)for(int flags=0;flags<8;++flags) {
+        c={};c.fov_mode=mode;c.widescreen=wide;c.fov=83.5F;c.fps=144;
+        c.show_fps=flags&1;c.weapon_fov=flags&2;c.limit_fps=flags&4;
+        assert(patch_visual(base,c,out,error));assert(out.starts_with(base));
+        VisualConfig got;assert(parse_visual(out,got,error));c.present=true;assert(got==c);
+        std::string twice;assert(patch_visual(out,c,twice,error)&&twice==out);
+        HudConfig h;h.mode=HudMode::Restored;std::string combined;
+        assert(patch_hud(out,h,combined,error));assert(parse_visual(combined,got,error)&&got==c);
+        assert(combined.find("large_font_size=20")!=combined.npos);++cases;
+    }
+    assert(!parse_visual(out+"[visual]\n",c,error));
+    assert(!parse_visual("[visual]\nfov=90\n",c,error));
+    auto reject=[&](const char *key,const char *val) {
+        auto text=out;const auto start=text.find(std::string(key)+"=");assert(start!=text.npos);
+        const auto end=text.find('\r',start);text.replace(start,end-start,std::string(key)+"="+val);
+        VisualConfig untouched;untouched.fps=73;assert(!parse_visual(text,untouched,error));assert(untouched.fps==73);++cases;
+    };
+    reject("fov","nan");reject("fov","inf");reject("fov","29");reject("fov","151");reject("fov","90junk");
+    reject("fov_mode","4");reject("widescreen","-1");reject("show_fps","2");reject("fps","0");reject("fps","1001");
+    auto with_comment=out;auto at=with_comment.find("fps=144\r");assert(at!=out.npos);with_comment.insert(at+7," ; keep comment");
+    c={};c.fps=165;assert(patch_visual(with_comment,c,out,error));assert(out.find("fps=165 ; keep comment")!=out.npos);
+    for(auto lang:{"en","it","de","es","fr","ja","ko","zh"})for(int k=0;k<VisualText::Count;++k)assert(*VisualText::get(static_cast<VisualText::Key>(k),lang));
+    std::cout<<"PASS Visual config: "<<cases<<" roundtrip/range scenarios, comments, BOM, HUD/font isolation, eight languages\n";
+}

@@ -1,0 +1,70 @@
+{
+  "build-assets/focus/enter.pcm": {
+    "bytes": 459124,
+    "sha256": "479a0e1e474aebe7c362c791d57adc878d1ae439cadee006b9ca3802d228aafb"
+  },
+  "build-assets/focus/exit.pcm": {
+    "bytes": 398940,
+    "sha256": "a56b12466806f8621eb6edca4523b0a43773cb25dd1ff3f98ca581956ae92d29"
+  },
+  "fonts/Arimo-wght.ttf": {
+    "bytes": 496268,
+    "sha256": "e43898b143ec826ac8cb4034816458a7047fbe0836558de2a1f8c6223ae3e0ca"
+  },
+  "fonts/ChupathingyTitles-Regular.ttf": {
+    "bytes": 49864,
+    "sha256": "99cc3ef32dbf14754f0d2ddedd33af9990b5f9cd8f87d3dd72fdae43cfc24658"
+  },
+  "fonts/Gulim-Regular.ttf": {
+    "bytes": 4719024,
+    "sha256": "a435857b8ffe2102f8faa7cf098d0d48b1d01d951c1c8326770848203bb7b5c2"
+  },
+  "fonts/Hack-Bold.ttf": {
+    "bytes": 317628,
+    "sha256": "5bbf531eff7f8a0c2559c9a0656718e2828a012a9b1f60b5f54006d59a4de8d4"
+  },
+  "fonts/LXGWWenKaiMonoTC-Bold.ttf": {
+    "bytes": 12885112,
+    "sha256": "b3c9b93d8074e1ee8ff8b2f49388f26f6528d5cd614ba7d61ea4d45645c9a3e8"
+  },
+  "fonts/NotoSansMonoCJKtc-Regular.otf": {
+    "bytes": 16392304,
+    "sha256": "82a040aed900bba51b5990bc158a86b264c8ad5071a2d8911e8696350e0794b3"
+  },
+  "fonts/Overpass-Bold.ttf": {
+    "bytes": 94520,
+    "sha256": "e6f3ec3d7a14a9819e9b2726cfa8d86ae8b6594990247a26cf0adafa3e03fb84"
+  },
+  "fonts/Overpass-ExtraBold.ttf": {
+    "bytes": 93192,
+    "sha256": "23e4ae54629bcaa8eb2597077542bd923c720ca0a38f6761ece7b9a3d6d49aea"
+  },
+  "fonts/Overpass-Heavy.ttf": {
+    "bytes": 95264,
+    "sha256": "18f4191664a2d0d056a1946be0c6f5c328f367cc4c8b94fb276b87c326fcf571"
+  },
+  "fonts/SourceHanSans-Bold.otf": {
+    "bytes": 16993648,
+    "sha256": "371a9376a7c4293cfc7dcd9b09ea29084ceb71abea494350b6d3d8825bb71700"
+  },
+  "fonts/SourceHanSans-Regular.otf": {
+    "bytes": 16560052,
+    "sha256": "6fe3b72967986ccdef600128752d1ade57c13c68129a548cdebe4c7d3c0f8543"
+  },
+  "fonts/SourceHanSansK-Bold.otf": {
+    "bytes": 16959020,
+    "sha256": "b15ca0f485b4a055f2fb7b4055a11cbe4cddd18a73a380f49aeb01b11dc58201"
+  },
+  "fonts/SourceHanSansTC-Bold.otf": {
+    "bytes": 16961872,
+    "sha256": "179452727f1fc3b4e6a558b577e826f024d822787844a3d4e3c9a59d2c2e0476"
+  },
+  "licenses/ChupathingyTitles-OFL.txt": {
+    "bytes": 4519,
+    "sha256": "7637d4bfb7437ee32d1d95585be3bf6feb0b0aa38d911b232d3d03e93047de17"
+  },
+  "licenses/Newtown-LICENSE.txt": {
+    "bytes": 1689,
+    "sha256": "e28f8bcb667dde8ce739d3e5f45848ddc002aececbcd277ff4f8d13da19ca101"
+  }
+}
