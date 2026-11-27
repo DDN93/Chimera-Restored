@@ -26,8 +26,8 @@ player enters was exercised by the automated fixtures. The assisted result
 is in `game-qa/RESULT_IT.md` under the same evidence directory.
 
 The 27 November package INIs set the Restored HUD layout with 32 × 24
-margins and enable P2P and sharing for eligible maps, capped at 2 MiB/s down
-and 1 MiB/s up. These are distribution settings. The source manifest records
+margins and enable P2P and sharing for eligible maps. Upload is capped at
+2 MiB/s outside multiplayer and 1 MiB/s during multiplayer. These are distribution settings. The source manifest records
 the build inputs and DLL that the package uses.
 
 ## Native wheel and shared footer checkpoint
