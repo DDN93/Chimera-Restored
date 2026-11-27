@@ -1,6 +1,6 @@
 # G5 — Chimera Restored im Spiel
 
-Halo Custom Edition Restored · Portable r220-Ausgabe · Build vom 25. November 2026
+Halo Custom Edition Restored · Portable r220-Ausgabe · Build vom 27. November 2026
 
 Öffne das Menü im Spiel, passe Schriften, Sicht und HUD an und verwende die Kampagnenwerkzeuge. G1 erklärt die Grundlagen von Chimera. G2 behandelt die Konsole und DevMode ausführlicher.
 
@@ -32,6 +32,8 @@ chimera
 
 Chimera zeigt seine Versionskennung an. Mehrere Builds können dieselbe Kennung haben. Vergleiche den SHA-256-Wert von `strings.dll` mit der Prüfsumme im Chimera-Paket, um die Datei eindeutig zu identifizieren.
 
+Alle sieben Regler bleiben bei **Compact -** und **Expand +** sichtbar. Klicke auf einen Wert, um ihn einzugeben. Ziehe die rechte untere Ecke, um die Größe des Menüs zu ändern.
+
 ## 02 · Schriften und Sprachvorgaben
 
 Wenn die INI noch nicht initialisiert ist, wendet Chimera beim ersten Start mit unterstützter Sprache und passendem Bildformat die Vorgabe an und speichert sie als Grundlage für manuelle Änderungen. Bei weiteren Starts bleiben deine gespeicherten Werte erhalten.
@@ -41,24 +43,24 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 ### Eine Schriftkategorie anpassen
 
 1. Öffne **Strg+F10 → Fonts** und wähle mit **<** oder **>** die Kategorie.
-2. Wechsle von **Language preset** zu **Edit saved INI**, um die gespeicherten Werte zu bearbeiten.
-3. Aktiviere **Show text**, um sichtbare Texte der ausgewählten Kategorie hervorzuheben.
+2. Wähle **Manual**, um die Vorschau zu bearbeiten. **Reload fonts from INI** lädt die gespeicherten Werte.
+3. Aktiviere **Highlight**, um sichtbare Texte der ausgewählten Kategorie hervorzuheben.
 4. Ändere einen Wert nach dem anderen. Unter **Loaded** steht die tatsächlich geladene Schrift.
-5. Übernimm das Ergebnis mit **Save to INI**.
+5. Übernimm das Ergebnis mit **Save all fonts**.
 
 | Steuerelement | Funktion |
 | --- | --- |
-| **All text** | Schaltet alle Texte zwischen Original- und Ersatzschriften um. Die Werte der Kategorien bleiben gespeichert. |
-| **Category** | Schaltet nur die ausgewählte Kategorie um. |
-| **Family / Match native** | Suche eine Schrift mit Vorschau oder lasse Chimera eine passende Ersatzschrift zuordnen. |
-| **Size, Width, Weight** | Größe, Breite und Strichstärke der Ersatzschrift. **Width 0** wählt die Breite automatisch. |
-| **Offset X/Y, Shadow X/Y** | Verschieben Text und Schatten. |
-| **Reset category** | Setzt die gewählte Kategorie auf ihre gespeicherten Werte zurück. |
-| **Apply language preset** | Übernimmt die Vorgaben der geladenen Sprache für alle sechs Kategorien und schreibt sie in die INI. |
+| **All text preview** | Schaltet alle Texte zwischen Original- und Ersatzschriften um. Die Werte der Kategorien bleiben gespeichert. |
+| **Replace this category** | Schaltet nur die ausgewählte Kategorie um. |
+| **Font family / Auto-match font family** | Suche eine Schrift mit Vorschau oder lasse Chimera eine passende Ersatzschrift zuordnen. |
+| **Size, Character width, Font weight** | Größe, Breite und Strichstärke der Ersatzschrift. **Character width 0** wählt die Breite automatisch. |
+| **Horizontal/Vertical offset, Shadow horizontal/vertical** | Verschieben Text und Schatten. |
+| **Reload this category** | Setzt die gewählte Kategorie auf ihre gespeicherten Werte zurück. |
+| **Apply & save preset** | Übernimmt die Vorgaben der geladenen Sprache für alle sechs Kategorien und schreibt sie in die INI. |
 
-> **Ergebnis:** Die Vorschau reagiert sofort. **Save to INI** speichert die Werte in `chimera.ini`.
+> **Ergebnis:** Die Vorschau reagiert sofort. **Save all fonts** speichert die Werte in `chimera.ini`.
 
-**Wiederherstellen:** **Undo edits** verwirft Änderungen seit der letzten Speicherung. **Load from INI** liest die Werte für den manuellen Modus erneut ein. Sichere die INI, bevor du mit **Apply language preset** alle Kategorien überschreibst.
+**Wiederherstellen:** **Discard & close** verwirft Änderungen seit der letzten Speicherung. **Reload fonts from INI** liest die Werte für den manuellen Modus erneut ein. Sichere die INI, bevor du mit **Apply & save preset** alle Kategorien überschreibst.
 
 ## 03 · Sichtfeld, Bildrate und HUD
 
@@ -83,8 +85,8 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 ### Spartan-Effekte einstellen
 
 1. Öffne in der laufenden Kampagne **Strg+F10 → Cheats → Spartan**.
-2. Wähle **Original**, **Books** oder **Custom**. Books lädt feste Werte. Sobald du einen davon änderst, wechselt das Menü zu Custom.
-3. Stelle Nahkampfschaden und Stoßkraft getrennt ein. Unter **Overshield settings** legst du zusätzliche Effekte für die Dauer des Überschilds fest.
+2. Wähle **Original**, **Books preset** oder **Custom**. Books lädt feste Werte. Sobald du einen davon änderst, wechselt das Menü zu Custom.
+3. Stelle Nahkampfschaden und Stoßkraft getrennt ein. Unter **Overshield boosts >** legst du zusätzliche Effekte für die Dauer des Überschilds fest.
 4. Schließe das Menü, um weiterzuspielen.
 
 | Steuerelement | Funktion |
@@ -96,17 +98,17 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 
 ### Aufgestellte Energieschilde ausschalten
 
-**Books** aktiviert die Option. Unter **Custom** lässt sie sich separat umschalten. Ein Treffer gegen einen unterstützten Schild verursacht **70 %** des Nahkampfschadens der geführten Waffe, anschließend gilt der Spartan-Multiplikator. Im Test auf `b30` mit ausgerüstetem Plasmagewehr und voll geladenem Schild waren **3 Treffer bei 1×**, **2 unter Books** und **1 bei 3×** nötig. Der Schild lädt sich wieder auf. Die Trefferzahl hängt von Waffe und Ausgangslage ab.
+**Books preset** aktiviert die Option. Unter **Custom** lässt sie sich separat umschalten. Ein Treffer gegen einen unterstützten Schild verursacht **70 %** des Nahkampfschadens der geführten Waffe, anschließend gilt der Spartan-Multiplikator. Im Test auf `b30` mit ausgerüstetem Plasmagewehr und voll geladenem Schild waren **3 Treffer bei 1×**, **2 unter Books** und **1 bei 3×** nötig. Der Schild lädt sich wieder auf. Die Trefferzahl hängt von Waffe und Ausgangslage ab.
 
 > **Ergebnis:** Diese Spartan-Einstellungen gelten in der Kampagne. Custom speichert seine Werte unter `[spartan_custom]`. Das Spiel startet stets in **Original**.
 
-**Wiederherstellen:** Setze Spartan mit **Original** zurück. **Cheats OFF** setzt die Cheat-Schalter zurück. Freie Kamera, Drahtgitter und Spieltempo setzt du über ihre eigenen Steuerelemente zurück. Bereits erzeugte Objekte bleiben in der Karte.
+**Wiederherstellen:** Setze Spartan mit **Original** zurück. **General → Disable cheats** setzt die Cheat-Schalter zurück. Freie Kamera, Drahtgitter und Spieltempo setzt du über ihre eigenen Steuerelemente zurück. Bereits erzeugte Objekte bleiben in der Karte.
 
 ### Eine Karte erkunden
 
-**Maps** lädt installierte Kampagnenkarten. Wähle vorher ein Profil und speichere den Spielfortschritt. Unter **Camera** findest du die freie Kamera und die Drahtgitteransicht. Beide funktionieren auch in einer allein gehosteten lokalen Partie. Der Teleport zur Kamera ist der Kampagne vorbehalten.
+**Maps → Play maps** lädt installierte Kampagnenkarten. Wähle vorher ein Profil und speichere den Spielfortschritt. Unter **Cheats → Camera** findest du die freie Kamera und die Drahtgitteransicht. Beide funktionieren auch in einer allein gehosteten lokalen Partie. Der Teleport zur Kamera ist der Kampagne vorbehalten.
 
-**Game − / +** ändert das gesamte Spieltempo in der Kampagne, einschließlich der Spielfigur. Ein Klick auf den mittleren Wert stellt **1×** wieder her.
+**Cheats → General → Game speed** ändert das gesamte Spieltempo in der Kampagne, einschließlich der Spielfigur. Ein Klick auf den mittleren Wert stellt **1×** wieder her.
 
 ## 05 · Zeitlupe in der Kampagne
 
@@ -114,7 +116,7 @@ Die Zeitlupe verlangsamt vorübergehend das gesamte Spiel samt Spielfigur. Sie i
 
 ### Zeitlupe einschalten und eine Taste zuweisen
 
-1. Öffne **Strg+F10 → Cheats**. Die Zeitlupe steht unter den **Game**-Steuerungen. Klicke zum Einschalten auf **Zeitlupe: AUS**.
+1. Öffne **Strg+F10 → Cheats → Slow motion**. Klicke zum Einschalten auf **Zeitlupe: AUS**.
 2. Klicke auf **Taste zuweisen** und drücke eine freie Taste. Für **Strg** oder **Umschalt** drückst du die Taste allein und lässt sie wieder los. **Esc** bricht die Zuweisung ab. **Taste entfernen** löscht die aktuelle Belegung.
 3. Stelle die Werte mit **−** und **+** ein. Änderungen werden sofort unter `[focus]` in `chimera.ini` gespeichert.
 
@@ -132,6 +134,8 @@ Schließe das Menü und drücke beim Spielen die zugewiesene Taste. Bei sichtbar
 Mit **Signale: AN** hörst du beim Start und beim Ende der Zeitlupe im Spiel einen Ton.
 
 **Rückkehr:** Klicke auf **Zeitlupe: AN**, um die Funktion auszuschalten. Deine Taste und Einstellungen bleiben gespeichert.
+
+**Signale** steuert die Töne der Zeitlupe. **Randlicht** färbt den Bildschirmrand blau. **Weltklang: Leise** dämpft versuchsweise bestimmte Spielgeräusche während der Zeitlupe.
 
 ## 06 · Konsole und Kartendownloads
 
@@ -156,6 +160,8 @@ Standardmäßig speichert das portable Paket Karten unter `My Games\Halo CE\chim
 
 Fallback-Vorgaben und der HaloNet-Kartenindex sind in der DLL enthalten. Externe Konfigurations- und Indexdateien sind optionale Ergänzungen, keine Installationsvoraussetzung. MAP, ZIP, RAR/RAR5 und 7z werden vor der Installation geprüft; fehlende oder ungültige Karten werden abgewiesen.
 
+Für Karten im signierten Index kann Chimera beim Serverbeitritt die genaue Version per BitTorrent laden. Kapitel 11 und 12 erklären manuelle Downloads und P2P.
+
 ## 07 · Dateien, Aktualisierung und Rückkehr
 
 | Datei oder Ordner | Inhalt |
@@ -177,7 +183,7 @@ Fallback-Vorgaben und der HaloNet-Kartenindex sind in der DLL enthalten. Externe
 
 ## 08 · Technische Hinweise
 
-Dieser Leitfaden gilt für den getesteten Chimera-Restored-Build vom **25. November 2026** in der portablen r220-Ausgabe. Englische Schaltflächennamen im Leitfaden erleichtern das Wiederfinden im Menü. README und DLL-Dokumentation enthalten Build- und Prüfinformationen. G1–G4 erklären Chimera-Befehle, die Halo-Konsole und den Dedicated Server.
+Dieser Leitfaden beschreibt den Chimera-Restored-Build vom 27. November 2026 für die portable r220-Ausgabe. Englische Schaltflächennamen im Leitfaden erleichtern das Wiederfinden im Menü. README und DLL-Dokumentation enthalten Build- und Prüfinformationen. G1–G4 erklären Chimera-Befehle, die Halo-Konsole und den Dedicated Server.
 
 Erkannte Schriftgrafiken der Originalmenüs und Titel werden zur Laufzeit samt Leuchteffekt restauriert, ohne Karten oder Klickflächen zu ändern. Deine Fonts-Einstellungen bleiben davon getrennt. Grafiken einer angepassten UI werden nicht pauschal ersetzt. F1/F2-Überschriften des Clients folgen der geladenen Sprache; F2 passt die Spalten an. Vom Server gelieferte Nachrichtentexte werden nicht übersetzt.
 
@@ -185,7 +191,7 @@ Erkannte Schriftgrafiken der Originalmenüs und Titel werden zur Laufzeit samt L
 
 ### Installierte Einzelspielerinhalte laden
 
-Öffne **Strg+F10 → Maps**. Wähle **Campaigns**, **Firefight** oder **Other levels**, klicke auf **Refresh**, wähle Gruppe und Mission und bestätige **Load selected**. Wähle zuvor ein Profil; ungespeicherter Fortschritt kann verloren gehen. Dabei werden keine Cheats aktiviert.
+Öffne **Strg+F10 → Maps → Play maps**. Wähle **Campaigns**, **Firefight** oder **Other levels**, klicke auf **Refresh**, wähle Gruppe und Mission und bestätige **Load selected**. Wähle zuvor ein Profil; ungespeicherter Fortschritt kann verloren gehen. Dabei werden keine Cheats aktiviert.
 
 Der Browser sucht gültige Einzelspielerkarten im Haupt- und konfigurierten Downloadordner. Multiplayer-, UI- und Ressourcenkarten sind ausgeschlossen. Nicht zugeordnete Einzelspielerkarten stehen unter **Other levels**. Eine optionale lokale `custom_content.json` neben `chimera.ini` kann Kampagnen- oder Firefight-Gruppen und eine ausdrückliche Missionsreihenfolge definieren. Fehlende Missionen sind nicht ladbar. Dateinamen allein kennzeichnen kein Firefight; der Browser lädt keine Kampagnen herunter.
 
@@ -193,9 +199,9 @@ Missionsübergänge bleiben Aufgabe der Mod-Skripte. Ein universelles Missionsen
 
 ### Eigene Schriften und optionale Universal UI
 
-Unbekannte Inhalte behalten native Schriften. **Maps → Custom fonts → Override ON** erlaubt die Ersetzung nur für die aktuelle Karte mit manuellen INI-Werten. Ein Kartenwechsel setzt die Erlaubnis zurück. **Match native** benötigt weiterhin eine erkannte Schrift. Bei unbekannten Schriften Match ausschalten und Family manuell wählen. Gespeicherte Vorgaben bleiben erhalten.
+Unbekannte Inhalte behalten native Schriften. **Maps → Play maps → Eigene Fonts: Geschützt** erlaubt die Ersetzung nur für die aktuelle Karte mit manuellen INI-Werten. Ein Kartenwechsel setzt die Erlaubnis zurück. **Auto-match font family** benötigt weiterhin eine erkannte Schrift. Bei unbekannten Schriften Match ausschalten und Family manuell wählen. Gespeicherte Vorgaben bleiben erhalten.
 
-Nur English Individual enthält die inaktive **Universal UI 1.1** unter `Optional Add-ons`. Das englische PDF erklärt Sicherung und manuelles Installieren von `maps/ui.map`. Standardmäßig bleibt die Original-UI aktiv. Schaltflächen und „Coming Soon“ stammen unverändert aus 2014; aktuelle Links ändern sie nicht. Nutze **Maps** für spätere kompatible Karten. Eigene Missionen sind nicht enthalten.
+Nur English Individual enthält die inaktive **Universal UI 1.1** unter `Optional Add-ons`. Das englische PDF erklärt Sicherung und manuelles Installieren von `maps/ui.map`. Standardmäßig bleibt die Original-UI aktiv. Schaltflächen und „Coming Soon“ stammen unverändert aus 2014; aktuelle Links ändern sie nicht. Nutze **Maps → Play maps** für spätere kompatible Karten. Eigene Missionen sind nicht enthalten.
 
 ## 10 · Optionale Sicherung von offiziellem Chimera
 
@@ -213,3 +219,35 @@ Das Archiv liegt unter `Optional Add-ons\Chimera Official`:
 Offizielles Chimera behält seine Standardfunktionen, enthält aber keine Restored-Menüs, Sprachvorgaben/Match, restaurierten Schriftgrafiken, geometrischen Textkorrekturen, Schutzfunktion für eigene Schriften, Maps-Auswahl, Spartan-/Schild-Effekte, Zeitlupe oder erweiterten Multiserver-Downloader. Es liest Standard-Schriftfamilie, Größe, Gewicht, Versatz und Schatten; Restored-Width, Match und Menüwerte werden ignoriert. Das Aussehen kann abweichen; Karten-/UI-Kompatibilität ist nicht garantiert.
 
 **Zurück zu Restored:** Schließe Halo und kopiere die gesicherte Restored-DLL zurück. Stelle auch ihre passende INI wieder her, falls du sie verändert hast. Karten und Profile bleiben bestehen.
+
+## 11 · Karten suchen und Sammlungen laden
+
+### Einzelne Karten
+
+1. Öffne **Strg+F10 → Maps → Download maps → Single maps**.
+2. **Refresh catalog** aktualisiert den Index. Suche mit **Search** nach Titel oder Kartennamen. Markiere verfügbare Einträge und klicke auf **Download selected**.
+3. **Download queue** zeigt Quelle, Fortschritt und Prüfstatus. Die Priorität ordnet wartende Aufträge. Wähle eine Zeile und nutze **Pause download**, **Resume download**, **Cancel download** oder **Retry**. P2P nutzt geprüfte Teile weiter. HTTP beginnt nach einer Pause von vorn.
+
+### Kampagnen, Feuergefecht und Mehrspieler
+
+Öffne **Download maps → Collections** und wähle **Campaign**, **Firefight** oder **Multiplayer**. In der Sammlung siehst du die Reihenfolge und welche exakten Versionen installiert sind. **Download missing maps** reiht fehlende, verfügbare Versionen ein. Eine gleichnamige Datei in anderer Version wird als Konflikt angezeigt und bleibt erhalten.
+
+Starte installierte Missionen unter **Play maps** und Mehrspielerkarten über Halos Mehrspielermenü. Die Reihenfolge hilft bei der Missionsauswahl. Der automatische Übergang hängt von den Skripten der Kartenautoren ab.
+
+### Sammlungen aktualisieren
+
+`collections-feed.url` neben `haloce.exe` verweist auf den HTTPS-Katalog des Projekts. Chimera prüft die Signatur bei der Suche nach Updates beim Start und über **Check updates**. Im portablen Standardprofil liegt die letzte gültige Fassung unter `My Games\Halo CE\chimera\map_collections.signed`. Sie steht auch offline zur Verfügung. Beim Update ändert sich die Sammlungsliste. Kartendateien werden erst auf deine Anforderung eingereiht.
+
+## 12 · Installierte Karten und P2P-Freigabe
+
+### Kartenbestand prüfen
+
+Unter **Installed maps** liest **Rescan files** beide Kartenordner erneut ein. **Verify selected file** prüft die gewählte Datei. **Move to recovery** verschiebt geeignete Dateien nach Bestätigung in den Unterordner `.chimera-map-quarantine` ihres ursprünglichen Ordners. Schließe Halo zur Wiederherstellung und verschiebe die Datei zurück, sofern der Name frei ist.
+
+Downloads landen standardmäßig unter `My Games\Halo CE\chimera\maps`. In `chimera.ini` kann `download_map_path` unter `[halo]` ein anderes Ziel festlegen.
+
+### Freigabe einstellen
+
+Öffne **P2P sharing**. **P2P downloads** steuert neue BitTorrent-Downloads. **Share maps** steuert Uploads. Standardmäßig sind beide an und **Share: all eligible maps** bietet geeignete geprüfte eigene Karten an. Gespeicherte OFF-Werte in der INI haben Vorrang. Beim P2P-Datenaustausch können andere Spieler deine IP-Adresse sehen.
+
+Zur Einzelauswahl wechsle zu **Share: selected this session**. Setze bei jeder geprüften Datei in **Installed maps** die Option **Share this session**. **Upload: menus / campaign** beginnt bei **2 MiB/s**, **Upload: multiplayer** bei **1 MiB/s**. Der Gesamtgrenzwert wechselt automatisch beim Starten und Verlassen von Mehrspielerpartien. Dauerhafte Einstellungen landen sofort in `[map_p2p]` in `chimera.ini`. Die Dateiauswahl gilt für die Sitzung.

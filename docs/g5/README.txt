@@ -2,7 +2,7 @@ G5 MANUAL GENERATION KIT
 ========================
 
 This folder is independent of the development workspace. Move or copy it as a
-whole. The eight supplied Markdown files are the final 25 November 2026 G5
+whole. The eight supplied Markdown files are the 27 November 2026 G5
 sources. build_g5.py writes only to the output directory you choose.
 
 Prerequisites
@@ -43,7 +43,7 @@ language metadata and a manifest. The generator checks missing glyphs,
 navigation destinations, page totals and extracted text automatically.
 
 Verify the output visually after any edit. The published documents contain
-11 A4 pages and 10 chapters each. PDF timestamps and document identifiers can
+12 chapters each, plus a contents page. PDF timestamps and document identifiers can
 change between builds; compare rendered pages and extracted text as well as
 the published SHA-256 values. Bit-for-bit PDF reproduction is not promised.
 

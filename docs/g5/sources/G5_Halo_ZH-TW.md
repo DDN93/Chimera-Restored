@@ -1,6 +1,6 @@
 # G5 — Chimera Restored 遊戲內指南
 
-Halo Custom Edition Restored · r220 免安裝版 · 2026 年 11 月 25 日版本
+Halo Custom Edition Restored · r220 免安裝版 · 2026 年 11 月 27 日版本
 
 透過遊戲內面板調整字型、畫面和 HUD，並使用戰役工具。Chimera 的通用說明請見 G1，主控台與 DevMode 的詳細用法請見 G2。
 
@@ -32,6 +32,8 @@ chimera
 
 Chimera 會顯示版本識別碼。多個組建可能使用相同的識別碼。若要確認確切的檔案，請比對 `strings.dll` 的 SHA-256 和 Chimera 套件提供的校驗值。
 
+**Compact -** 與 **Expand +** 都會顯示七個滑桿。點一下數值可直接輸入。拖曳右下角可調整面板大小。
+
 ## 02 · 字型與語言預設
 
 如果 INI 尚未初始化，Chimera 會在首次使用支援的語言與畫面比例啟動時套用對應預設，並儲存為手動調整的初始值。之後啟動時會保留已儲存的調整。
@@ -41,24 +43,24 @@ Chimera 會顯示版本識別碼。多個組建可能使用相同的識別碼。
 ### 調整單一字型類別
 
 1. 開啟 **Ctrl+F10 → Fonts**，使用 **<** 或 **>** 選擇類別。
-2. 若要手動調整已儲存的數值，請從 **Language preset** 切換到 **Edit saved INI**。
-3. 開啟 **Show text**，凸顯目前畫面中屬於該類別的文字。
+2. 選取 **Manual** 可編輯目前的預覽。若要從已儲存的數值開始，請選擇 **Reload fonts from INI**。
+3. 開啟 **Highlight**，凸顯目前畫面中屬於該類別的文字。
 4. 每次調整一個數值。**Loaded** 會顯示實際載入的字型。
-5. 預覽符合需求後，選擇 **Save to INI**。
+5. 預覽符合需求後，選擇 **Save all fonts**。
 
 | 控制項 | 功能 |
 | --- | --- |
-| **All text** | 讓所有文字在遊戲原有字型與替換字型之間切換，並保留各類別的設定。 |
-| **Category** | 只切換所選的類別。 |
-| **Family / Match native** | 搜尋並預覽字型，或由 Chimera 選擇與原有字型相近的替換字型。 |
-| **Size, Width, Weight** | 調整替換字型的大小、寬度及粗細。**Width 0** 表示自動寬度。 |
-| **Offset X/Y, Shadow X/Y** | 分別調整文字與陰影的位置。 |
-| **Reset category** | 將所選類別還原成已儲存的數值。 |
-| **Apply language preset** | 對六個類別套用目前語言的預設值，並寫入 INI。 |
+| **All text preview** | 讓所有文字在遊戲原有字型與替換字型之間切換，並保留各類別的設定。 |
+| **Replace this category** | 只切換所選的類別。 |
+| **Font family / Auto-match font family** | 搜尋並預覽字型，或由 Chimera 選擇與原有字型相近的替換字型。 |
+| **Size, Character width, Font weight** | 調整替換字型的大小、寬度及粗細。**Character width 0** 表示自動寬度。 |
+| **Horizontal/Vertical offset, Shadow horizontal/vertical** | 分別調整文字與陰影的位置。 |
+| **Reload this category** | 將所選類別還原成已儲存的數值。 |
+| **Apply & save preset** | 對六個類別套用目前語言的預設值，並寫入 INI。 |
 
 > **結果：** 預覽會立即更新。儲存後，設定會寫入 `chimera.ini`。
 
-**還原：** 儲存前可用 **Undo edits** 取消變更。**Load from INI** 會在手動模式重新讀取檔案中的數值。**Apply language preset** 會覆寫六個類別，請先備份 INI。
+**還原：** 儲存前可用 **Discard & close** 取消變更。**Reload fonts from INI** 會在手動模式重新讀取檔案中的數值。**Apply & save preset** 會覆寫六個類別，請先備份 INI。
 
 ## 03 · 視野角度、FPS 與 HUD
 
@@ -83,8 +85,8 @@ Chimera 會顯示版本識別碼。多個組建可能使用相同的識別碼。
 ### 選擇 Spartan 效果
 
 1. 進入戰役後，開啟 **Ctrl+F10 → Cheats → Spartan**。
-2. 選擇 **Original**、**Books** 或 **Custom**。Books 會套用預設數值。調整任何一項數值後，即會切換到 Custom。
-3. 分別調整近戰傷害和推力。**Overshield settings** 可設定超級護盾生效期間的暫時效果。
+2. 選擇 **Original**、**Books preset** 或 **Custom**。Books 會套用預設數值。調整任何一項數值後，即會切換到 Custom。
+3. 分別調整近戰傷害和推力。**Overshield boosts >** 可設定超級護盾生效期間的暫時效果。
 4. 關閉面板即可繼續操作。
 
 | 控制項 | 功能 |
@@ -96,17 +98,17 @@ Chimera 會顯示版本識別碼。多個組建可能使用相同的識別碼。
 
 ### 關閉設置於地面的能量屏障
 
-**Books** 會啟用這項功能。在 **Custom** 中可單獨切換。命中相容的屏障時，先取目前武器近戰傷害的 **70%**，再套用 Spartan 倍率。在 `b30` 中，裝備電漿步槍並攻擊充滿能量的屏障，實測結果為 **1× 需 3 下**、**Books 需 2 下**、**3× 需 1 下**。屏障會重新充能。武器和測試條件會影響命中次數。
+**Books preset** 會啟用這項功能。在 **Custom** 中可單獨切換。命中相容的屏障時，先取目前武器近戰傷害的 **70%**，再套用 Spartan 倍率。在 `b30` 中，裝備電漿步槍並攻擊充滿能量的屏障，實測結果為 **1× 需 3 下**、**Books 需 2 下**、**3× 需 1 下**。屏障會重新充能。武器和測試條件會影響命中次數。
 
 > **結果：** 這些設定在戰役中生效。Custom 的數值儲存在 `[spartan_custom]`。每次啟動遊戲都會使用 **Original**。
 
-**還原：** 選擇 **Original** 可恢復原本的 Spartan 效果。**Cheats OFF** 會清除作弊選項的勾選。攝影機、線框顯示和遊戲速度可用各自的控制項還原。已產生的物件會留在地圖上。
+**還原：** 選擇 **Original** 可恢復原本的 Spartan 效果。**General → Disable cheats** 會清除作弊選項的勾選。攝影機、線框顯示和遊戲速度可用各自的控制項還原。已產生的物件會留在地圖上。
 
 ### 探索地圖
 
-**Maps** 可載入已安裝的戰役地圖。請先選取玩家設定檔並儲存進度。**Camera** 提供自由攝影機和線框顯示，兩者也可在自己主持且只有一名玩家的本機對戰使用。傳送到攝影機位置的功能適用於戰役。
+**Maps → Play maps** 可載入已安裝的戰役地圖。請先選取玩家設定檔並儲存進度。**Cheats → Camera** 提供自由攝影機和線框顯示，兩者也可在自己主持且只有一名玩家的本機對戰使用。傳送到攝影機位置的功能適用於戰役。
 
-**Game − / +** 會調整戰役整體的模擬速度，玩家角色也會受到影響。按一下中間的數值可回到 **1×**。
+**Cheats → General → Game speed** 會調整戰役整體的模擬速度，玩家角色也會受到影響。按一下中間的數值可回到 **1×**。
 
 ## 05 · 戰役慢動作
 
@@ -114,7 +116,7 @@ Chimera 會顯示版本識別碼。多個組建可能使用相同的識別碼。
 
 ### 開啟慢動作並設定按鍵
 
-1. 開啟 **Ctrl+F10 → Cheats**。慢動作設定在 **Game** 操作按鈕下方。點選 **慢動作：關** 即可開啟。
+1. 開啟 **Ctrl+F10 → Cheats → Slow motion**，點選 **慢動作：關** 即可開啟。
 2. 點選 **設定按鍵**，按下一個未使用的鍵。若要指定 **Ctrl** 或 **Shift**，請單獨按下該鍵再放開。**Esc** 可取消設定。**清除按鍵** 會移除目前的按鍵設定。
 3. 使用 **−** 和 **+** 調整數值。變更會立即儲存在 `chimera.ini` 的 `[focus]` 區段。
 
@@ -132,6 +134,8 @@ Chimera 會顯示版本識別碼。多個組建可能使用相同的識別碼。
 設為 **提示音：開** 時，遊戲中啟動與結束慢動作都會播放提示音。
 
 **還原：** 點選 **慢動作：開** 即可停用，並保留按鍵和數值設定。
+
+**提示音** 控制慢動作音效。**藍色邊緣** 在畫面邊緣顯示藍色效果。**環境聲：較輕** 是實驗設定，可在慢動作時降低部分遊戲音效。
 
 ## 06 · 主控台與地圖下載
 
@@ -156,6 +160,8 @@ chimera_devmode 0
 
 備援下載預設與 HaloNet 地圖索引已內建於 DLL。外部設定與索引檔只是選用的覆寫，並非安裝必備。MAP、ZIP、RAR/RAR5 與 7z 會在安裝前驗證；缺少或無效的地圖會被拒絕。
 
+若地圖列在已簽署的索引中，加入伺服器時 Chimera 可透過 BitTorrent 下載正確版本。手動下載與 P2P 設定請參閱第 11 及 12 章。
+
 ## 07 · 設定檔、更新與復原
 
 | 檔案或資料夾 | 內容 |
@@ -177,7 +183,7 @@ chimera_devmode 0
 
 ## 08 · 技術備註
 
-本指南適用於 r220 免安裝套件隨附且通過測試的 **2026 年 11 月 25 日** Chimera Restored 版本。面板中以英文顯示的按鈕使用英文名稱，以便查找。組建與驗證資訊請見 README 和 DLL 說明。Chimera 通用指令、Halo 主控台和專用伺服器管理請參考 G1 至 G4。
+本指南說明 r220 免安裝版適用的 2026 年 11 月 27 日 Chimera Restored 版本。面板中以英文顯示的按鈕使用英文名稱，以便查找。組建與驗證資訊請見 README 和 DLL 說明。Chimera 通用指令、Halo 主控台和專用伺服器管理請參考 G1 至 G4。
 
 已確認的原版選單與標題文字圖像會在執行時修復，保留光暈，且不修改地圖或點擊區域。此功能與你的 Fonts 調整互相獨立，不會任意替換自訂 UI 圖像。F1/F2 的用戶端標題會依載入語言顯示，F2 會配合欄寬；伺服器傳送的訊息內文不會翻譯。
 
@@ -185,7 +191,7 @@ chimera_devmode 0
 
 ### 載入已安裝的單人內容
 
-開啟 **Ctrl+F10 → Maps**。選擇 **Campaigns**、**Firefight** 或 **Other levels**，按 **Refresh**，選取群組與任務，再按 **Load selected** 並確認。請先選取玩家設定檔；載入可能捨棄尚未儲存的進度，不會自動啟用作弊。
+開啟 **Ctrl+F10 → Maps → Play maps**。選擇 **Campaigns**、**Firefight** 或 **Other levels**，按 **Refresh**，選取群組與任務，再按 **Load selected** 並確認。請先選取玩家設定檔；載入可能捨棄尚未儲存的進度，不會自動啟用作弊。
 
 瀏覽器會從主要地圖資料夾與設定的下載位置尋找有效的單人地圖，排除多人、UI 與資源地圖。未分類的單人地圖放在 **Other levels**。在 `chimera.ini` 旁放置選用的本機 `custom_content.json`，即可定義戰役或 Firefight 群組及明確的任務順序。缺少的任務無法載入。不會只憑名稱猜測 Firefight，也不會下載戰役。
 
@@ -193,9 +199,9 @@ chimera_devmode 0
 
 ### 自訂字型與選用 Universal UI
 
-未知內容會保留原生字型。使用 **Maps → Custom fonts → Override ON**，可僅對目前地圖允許套用 INI 手動值；換圖即重設許可。**Match native** 仍須辨識字型。未知字型請關閉 Match，手動選取 Family。已儲存預設會保留。
+未知內容會保留原生字型。使用 **Maps → Play maps → 自訂字型：保護**，可僅對目前地圖允許套用 INI 手動值；換圖即重設許可。**Auto-match font family** 仍須辨識字型。未知字型請關閉 Match，手動選取 Family。已儲存預設會保留。
 
-只有 English Individual 在 `Optional Add-ons` 包含未啟用的 **Universal UI 1.1**。英文 PDF 說明備份及手動安裝 `maps/ui.map`；預設仍使用原版 UI。按鈕與「Coming Soon」標示維持 2014 年原狀，更新連結不會改寫它們。較新的相容地圖請用 **Maps** 載入。附加套件不含自訂任務。
+只有 English Individual 在 `Optional Add-ons` 包含未啟用的 **Universal UI 1.1**。英文 PDF 說明備份及手動安裝 `maps/ui.map`；預設仍使用原版 UI。按鈕與「Coming Soon」標示維持 2014 年原狀，更新連結不會改寫它們。較新的相容地圖請用 **Maps → Play maps** 載入。附加套件不含自訂任務。
 
 ## 10 · 選用的官方 Chimera 備份
 
@@ -213,3 +219,35 @@ chimera_devmode 0
 官方 Chimera 保有標準功能，但不含 Restored 面板、語言預設/Match、文字圖像修復、文字幾何校正、自訂字型保護、Maps、Spartan/護盾效果、慢動作或強化多伺服器下載器。它讀取標準字型名稱、大小、粗細、位移與陰影，忽略 Restored 的 Width、Match 與面板設定。外觀可能不同，亦不保證地圖/UI 相容。
 
 **返回 Restored：** 關閉 Halo 並還原備份的 Restored DLL。如果曾修改 INI，也還原對應的 INI。無須更換地圖或玩家設定檔。
+
+## 11 · 尋找地圖與下載合集
+
+### 單張地圖
+
+1. 開啟 **Ctrl+F10 → Maps → Download maps → Single maps**。
+2. 選取 **Refresh catalog** 更新索引。用 **Search** 搜尋標題或地圖名稱，選取可下載的項目後按 **Download selected**。
+3. 在 **Download queue** 查看來源、進度和驗證狀態。優先順序可調整等候中的工作。選取一列後可以使用 **Pause download**、**Resume download**、**Cancel download** 或 **Retry**。P2P 會保留已驗證的區塊。HTTP 暫停後會從頭下載。
+
+### 戰役、槍林彈雨與多人遊戲
+
+開啟 **Download maps → Collections**，選擇 **Campaign**、**Firefight** 或 **Multiplayer**。進入合集後可依順序查看地圖，並確認是否已安裝指定版本。**Download missing maps** 會把缺少且可取得的版本加入佇列。名稱相同但版本不同的既有檔案會標為衝突並予以保留。
+
+在 **Play maps** 啟動已安裝的任務。多人地圖請使用 Halo 的多人遊戲選單。選擇任務時可參考合集順序。能否自動進入下一關取決於地圖作者的指令碼。
+
+### 更新合集
+
+`haloce.exe` 旁的 `collections-feed.url` 指向專案的 HTTPS 目錄。Chimera 在啟動時或選取 **Check updates** 後驗證簽章。標準免安裝版會把最近一次有效的目錄存到 `My Games\Halo CE\chimera\map_collections.signed`，離線也能使用。此更新會刷新合集清單。地圖檔案會在你要求下載時加入佇列。
+
+## 12 · 已安裝地圖和 P2P 分享
+
+### 檢查地圖庫
+
+在 **Installed maps** 選擇 **Rescan files** 可重新掃描兩個地圖資料夾。**Verify selected file** 驗證選取的檔案。確認 **Move to recovery** 後，符合條件的檔案會移到原資料夾底下的 `.chimera-map-quarantine`。如需還原，關閉 Halo，在原位置沒有同名檔案時把地圖移回去。
+
+標準免安裝版將下載存到 `My Games\Halo CE\chimera\maps`。`chimera.ini` 中 `[halo]` 的 `download_map_path` 可指定其他位置。
+
+### 選擇分享內容
+
+開啟 **P2P sharing**。**P2P downloads** 控制新開始的 BitTorrent 下載。**Share maps** 控制上傳。預設兩者皆開啟，**Share: all eligible maps** 會提供符合條件且已驗證的自訂地圖。INI 內已儲存的 OFF 設定優先。透過 P2P 與你交換資料的玩家可以看到你的 IP 位址。
+
+如需個別選取，切換至 **Share: selected this session**，再到 **Installed maps** 為各個已驗證的檔案開啟 **Share this session**。**Upload: menus / campaign** 預設為 **2 MiB/s**，**Upload: multiplayer** 為 **1 MiB/s**。進出多人遊戲時會自動切換總上傳上限。持久設定會立即存入 `chimera.ini` 的 `[map_p2p]`。個別選取的地圖只在本次遊戲中分享。
