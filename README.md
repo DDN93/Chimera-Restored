@@ -1,35 +1,25 @@
-# Chimera Restored
+# Chimera Restored for Halo Custom Edition
 
-Chimera Restored is a Windows x86 client extension for an existing Halo Custom
-Edition 1.0.10 installation. It builds on [Chimera r1326](https://github.com/SnowyMouse/chimera/tree/f8859e01e6f4608a5138b20299dea064038a7473)
-and adds localized controls, campaign options and a map manager.
+**Chimera Restored is a community fork of SnowyMouse's original Chimera for Halo Custom Edition 1.0.10 on Windows (x86).** It runs as a client mod in an existing Halo CE installation. The fork starts from [Chimera r1326](https://github.com/SnowyMouse/chimera/tree/f8859e01e6f4608a5138b20299dea064038a7473) and adds an in-game control panel, support for finding and managing custom maps, and optional campaign tools.
 
-- **Fonts** offers seven live adjustments, language presets, font matching
-  and a comparison with the game's typefaces. Help and context use the
-  language of the game in all eight supported editions.
-- **Visual** groups margins, widescreen and FOV under HUD, and frame rate
-  controls under Frame rate. Fonts and Visual use a common Save, Reload and
-  Undo row at the bottom of the panel.
-- **Cheats** organizes General, Spartan profiles, camera controls and
-  remappable slow motion into separate pages. They are available in campaign
-  and in a private LAN match with you as the only player on your own host.
-  Teleport and `map_name` are reserved for campaign.
-- **Maps** groups map playback, downloads, installed files, the queue and P2P
-  sharing. Lists fit the current panel height and respond to the mouse wheel,
-  a draggable scrollbar and Page Up/Page Down. Verify all checks maps in both
-  local map folders in the background. Collections provide ordered campaign
-  and Firefight lists and check the exact version of each map before download.
-- The [signed collections catalog](https://github.com/DDN93/chimera-map-collections)
-  refreshes over HTTPS and retains a verified copy for offline use. The map
-  author supplies the scripts that govern campaign progression.
+## What you can do in game
 
-See [BUILD.md](BUILD.md) for the i686 build and local input requirements. The
-[provenance](docs/development/PROVENANCE.md) identifies the local source and test
-candidate, and [distribution notes](docs/DISTRIBUTION.md) document component
-licences and the corresponding-source requirements for binary releases.
-The editable [G5 manuals](docs/g5/sources) cover the eight supported languages.
+Open **Ctrl+F10** to use the **Fonts**, **Visual**, **Maps**, and **Cheats** tabs. The panel is resizable, and long lists support the mouse wheel, a scrollbar, and Page Up/Page Down.
 
-The public tree contains the project's source code, tests, documentation and
-pinned open source dependencies. Exact DLL reconstruction uses additional
-locally held build inputs. Users supply their own game installation. Halo,
-Halo Custom Edition and their trademarks belong to their respective owners.
+- **Make menus and HUD text easier to read.** Switch between the game's original text and replacement fonts to compare them in the same scene. Match the original font family on supported content, apply a language preset, or adjust size, width, weight, position, and shadows live. On recognized original UI, Restored also redraws selected titles and menu labels with their glow while preserving the original clickable areas. F1/F2 headings follow the client language, and F2 fits long labels into their columns. Unknown custom UI keeps its own fonts by default.
+- **Set up the view while playing.** Adjust HUD margins with Restored, Xbox, PC, or manual layouts. Change widescreen layout and camera FOV, lock weapon FOV, and manage the FPS counter and cap. The Fonts and Visual tabs let you save changes, reload from the INI, or undo the current edit.
+- **Find, download, and launch custom content.** Search for individual maps or open an ordered campaign, Firefight, or multiplayer collection. See which versions are already installed, queue the missing maps, and verify your installed library in the background. Launch installed campaigns and Firefight maps from the panel. Automatic progression between missions depends on the map author's scripts.
+- **Download missing multiplayer maps when joining a server.** Restored can try alternate download sources and use BitTorrent for maps in the signed index. You can manage the download queue, choose which eligible maps to share, and set separate upload limits for menus and campaign versus multiplayer. The signed collections catalog refreshes over HTTPS and keeps the last verified list for offline browsing. [Collections catalog](https://github.com/DDN93/chimera-map-collections)
+- **Experiment in campaign or a private LAN match you host alone.** Use classic cheats, spawn vehicles, weapons, or power-ups available on the current map, and explore with free camera and wireframe. Spartan profiles let you tune movement, jump, and melee, including an option to damage ground energy shields. Slow motion has a bindable key and a rechargeable meter, and slows the entire simulation, including the player. The panel disables these gameplay options when the session is no longer eligible. Teleport to camera and the `map_name` tool are campaign-only.
+
+## Guides and source
+
+The panel's help and language presets cover eight editions. Open the G5 guide in your language for controls, settings, and compatibility details.
+
+[English](docs/g5/sources/G5_Halo_EN.md) · [Italiano](docs/g5/sources/G5_Halo_IT.md) · [Deutsch](docs/g5/sources/G5_Halo_DE.md) · [Español](docs/g5/sources/G5_Halo_ES.md) · [Français](docs/g5/sources/G5_Halo_FR.md) · [日本語](docs/g5/sources/G5_Halo_JA.md) · [한국어](docs/g5/sources/G5_Halo_KO.md) · [繁體中文](docs/g5/sources/G5_Halo_ZH-TW.md)
+
+This repository contains source code, tests, documentation, and pinned open-source dependencies. You provide the game installation. Reproducing the exact reference DLL requires the additional build inputs documented in the build guide.
+
+[Build guide](BUILD.md) · [Build and test provenance](docs/development/PROVENANCE.md) · [Distribution and licenses](docs/DISTRIBUTION.md) · [Source snapshot v2026.11.27](https://github.com/DDN93/Chimera-Restored/tree/v2026.11.27)
+
+Halo, Halo Custom Edition, and their trademarks belong to their respective owners.
