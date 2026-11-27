@@ -9,6 +9,14 @@ namespace Chimera::FontCategories::PanelLayout {
     constexpr double from_screen(double value) noexcept {return value/scale;}
     inline constexpr double height=480.0/scale;
 
+    struct Footer {
+        static constexpr double status_y(double height) noexcept {return height-70;}
+        static constexpr double help_y(double height) noexcept {return height-52;}
+        static constexpr double actions_y(double height) noexcept {return height-28;}
+        static constexpr double width(double panel_width) noexcept {return (panel_width-42)/3;}
+        static constexpr double left(unsigned column,double panel_width) noexcept {return 8+column*(width(panel_width)+4);}
+    };
+
     enum class ButtonRole { Control, Save, Cancel, Action, Preset };
     struct ButtonColors { std::uint32_t background,border,text; };
     constexpr ButtonColors button_colors(ButtonRole role,bool enabled,bool selected) noexcept {
@@ -25,11 +33,11 @@ namespace Chimera::FontCategories::PanelLayout {
     }
 
     struct VisualLayout {
-        static constexpr double margin_heading=72,hud_presets=92,margin_x=116,margin_y=140;
-        static constexpr double hud_options=164,widescreen_heading=188,widescreen=206;
-        static constexpr double fov_heading=230,fov_number=250,fov_modes=274,weapon_fov=298;
-        static constexpr double fps_options=76,fps_number=102;
-        static constexpr double minimum_height(bool hud) noexcept { return hud?364.0:210.0; }
+        static constexpr double tabs=24,margin_heading=50,hud_presets=70,margin_x=94,margin_y=118;
+        static constexpr double hud_options=142,widescreen_heading=166,widescreen=184;
+        static constexpr double fov_heading=208,fov_number=228,fov_modes=252,weapon_fov=276;
+        static constexpr double fps_options=54,fps_number=80;
+        static constexpr double minimum_height(bool hud) noexcept { return hud?372.0:210.0; }
     };
 
     // Both font densities expose all seven properties. Compact only changes
@@ -46,9 +54,6 @@ namespace Chimera::FontCategories::PanelLayout {
         constexpr double property_bottom() const noexcept {return property_y(properties-1)+row_height;}
         constexpr double minimum_height() const noexcept {return property_bottom()+78;}
         constexpr double slider_right(double width) const noexcept {return width-12;}
-        static constexpr double status_y(double h) noexcept {return h-70;}
-        static constexpr double help_y(double h) noexcept {return h-52;}
-        static constexpr double actions_y(double h) noexcept {return h-28;}
     };
     constexpr FontLayout fonts(bool compact) noexcept {return {compact?24.0:28.0};}
 }

@@ -63,23 +63,21 @@
         const auto count=group?group->members.size():manager_collection_entries.size();
         const auto page=group?manager_members_page:manager_collections_page;
         const bool refreshing=manager_snapshot && manager_snapshot->collections_refreshing;
+        const double half=(inner-4)/2;
         if(group) {
-            button(tr(M::CollectionBack),8,48,quarter,ManagerCollectionsBack);
-            button(tr(M::CollectionRefresh),12+quarter,48,quarter,ManagerRefresh,!refreshing);
-            button(tr(M::Previous),16+quarter*2,48,quarter,ManagerPrevious,page>0);
-            button(tr(M::Next),20+quarter*3,48,quarter,ManagerNext,ManagerUI::next_page(page,count,layout.rows)!=page);
+            button(tr(M::CollectionBack),8,48,half,ManagerCollectionsBack);
+            button(tr(M::CollectionRefresh),12+half,48,half,ManagerRefresh,!refreshing);
             line(ManagerUI::label(group->title,100),x+8,y+72,inner,white);
         }else {
             constexpr M::Key kinds[]={M::All,M::CollectionCampaign,M::CollectionFirefight,M::CollectionMultiplayer};
             for(unsigned i=0;i<4;++i)
                 button(M::get(kinds[i],"en"),8+i*(quarter+4),48,quarter,ManagerCollectionFilterBase+i,true,manager_collection_filter==i);
-            button(tr(M::CollectionRefresh),8,72,quarter,ManagerRefresh,!refreshing);
-            button(tr(M::Previous),12+quarter,72,quarter,ManagerPrevious,page>0);
-            button(tr(M::Next),16+quarter*2,72,quarter,ManagerNext,ManagerUI::next_page(page,count,layout.rows)!=page);
-            line(std::to_string(count),x+20+quarter*3,y+72,quarter,muted);
+            button(tr(M::CollectionRefresh),8,72,half,ManagerRefresh,!refreshing);
+            line(std::to_string(count),x+12+half,y+72,half,muted);
         }
-        const double state_width=std::min(164.0,inner*.34);
-        const double name_width=inner-state_width-4;
+        const double row_width=draw_list_scrollbar(x+8,y+layout.list_top,inner,page,count,layout.rows);
+        const double state_width=std::min(164.0,row_width*.34);
+        const double name_width=row_width-state_width-4;
         if(group) {
             std::uint64_t missing_bytes=0;
             std::size_t missing=0,installed=0;
@@ -138,12 +136,12 @@
         }
         const auto height=panel_height();
         const auto operations=ManagerUI::operations_layout(height,manager_view==ManagerUI::View::Installed);
-        auto search_field=[&](const std::string &query,double top) {
-            Rect field{x+8,y+top,x+8+inner,y+top+18};
+        auto search_field=[&](const std::string &query,double left,double top,double field_width) {
+            Rect field{x+left,y+top,x+left+field_width,y+top+18};
             panel_rect(field,{.95F,.1F,.16F,.23F});
             outline(field,manager_search_active?yellow:muted);
             panel_control(ManagerUI::label(std::string(tr(ManagerText::Search))+"  "+query+(manager_search_active?"_":"")),
-                static_cast<std::int16_t>(field.left+3),static_cast<std::int16_t>(field.top),static_cast<std::int16_t>(inner-6),18,white,false);
+                static_cast<std::int16_t>(field.left+3),static_cast<std::int16_t>(field.top),static_cast<std::int16_t>(field_width-6),18,white,false);
             r.controls.push_back({field,ManagerSearch});
         };
         if(manager_view==ManagerUI::View::Settings) {
@@ -173,23 +171,21 @@
             const auto count=manager_installed_entries.size();const auto page=manager_installed_page;
             const double quarter=(inner-12)/4;
             button(tr(ManagerText::ScanInstalled),8,48,quarter,ManagerRefresh);
-            button(tr(ManagerText::Search),12+quarter,48,quarter,ManagerSearch,true,manager_search_active);
-            button(tr(ManagerText::Previous),16+quarter*2,48,quarter,ManagerPrevious,page>0);
-            button(tr(ManagerText::Next),20+quarter*3,48,quarter,ManagerNext,ManagerUI::next_page(page,count,operations.rows)!=page);
-            search_field(manager_installed_query,72);
+            search_field(manager_installed_query,12+quarter,48,inner-quarter-4);
             if(manager_snapshot) {
                 char totals[80];
                 std::snprintf(totals,sizeof(totals),"%zu / %zu | %.1f MiB",count,manager_snapshot->installed().size(),
                     manager_snapshot->installed_total_bytes/1048576.0);
-                line(totals,x+8,y+94,inner,muted);
+                line(totals,x+8,y+72,inner,muted);
             }
+            const double row_width=draw_list_scrollbar(x+8,y+operations.list_top,inner,page,count,operations.rows);
             for(unsigned row=0;manager_snapshot && row<operations.rows && page+row<count;++row) {
                 const auto &entry=manager_snapshot->installed()[manager_installed_entries[page+row]];
                 const auto state=entry.duplicate?ManagerText::Duplicate:entry.sharing_active?ManagerText::Seeding:
                     entry.verifying?ManagerText::Verifying:entry.verification_failed?ManagerText::Failed:
                     entry.verified?ManagerText::Verified:ManagerText::Unverified;
                 const auto check=entry.can_remove?(manager_selected_removals.count(entry.id)?"[x] ":"[ ] "):"";
-                button(check+ManagerUI::label(entry.title.empty()?entry.map_name:entry.title,80)+" | "+tr(state),8,operations.list_top+row*ManagerUI::row_pitch,inner,
+                button(check+ManagerUI::label(entry.title.empty()?entry.map_name:entry.title,80)+" | "+tr(state),8,operations.list_top+row*ManagerUI::row_pitch,row_width,
                     ManagerRowBase+row,true,entry.id==manager_installed_id);
             }
             if(!count)line(tr(ManagerText::EmptyInstalled),x+8,y+operations.list_top+24,inner,muted);
@@ -236,25 +232,19 @@
         const double detail_top=catalog?catalog_layout.detail_top:operations.detail_top,summary_top=catalog?catalog_layout.summary_top:operations.error_top;
         const auto count=catalog?manager_entries.size():manager_snapshot?manager_snapshot->jobs.size():0;
         const auto page=catalog?manager_catalog_page:manager_download_page;
-        const double quarter=(inner-12)/4;
-        if(catalog)button(tr(ManagerText::RefreshCatalog),8,48,quarter,ManagerRefresh);
-        if(catalog)button(ManagerText::get(manager_filter==ManagerUI::Filter::All?ManagerText::All:manager_filter==ManagerUI::Filter::Installed?
-                            ManagerText::Installed:ManagerText::Available,"en"),12+quarter,48,quarter,ManagerFilter);
-        else line(tr(ManagerText::DownloadsTab),x+8,y+50,(inner-4)/2,muted);
         if(catalog) {
+            const double quarter=(inner-12)/4;
+            button(tr(ManagerText::RefreshCatalog),8,48,quarter,ManagerRefresh);
+            button(ManagerText::get(manager_filter==ManagerUI::Filter::All?ManagerText::All:manager_filter==ManagerUI::Filter::Installed?
+                                ManagerText::Installed:ManagerText::Available,"en"),12+quarter,48,quarter,ManagerFilter);
             button(tr(manager_sort==ManagerUI::Sort::Name?ManagerText::NameSort:manager_sort==ManagerUI::Sort::SizeAscending?
                 ManagerText::SizeSort:ManagerText::SizeDescending),16+quarter*2,48,quarter,ManagerSort);
-            button(tr(ManagerText::Search),20+quarter*3,48,quarter,ManagerSearch,true,manager_search_active);
-            button(tr(ManagerText::Previous),8,72,quarter,ManagerPrevious,page>0);
-            button(tr(ManagerText::Next),12+quarter,72,quarter,ManagerNext,ManagerUI::next_page(page,count,rows)!=page);
-            button(tr(ManagerText::ClearSelection),16+quarter*2,72,quarter,ManagerClearSelection,!manager_selected_entries.empty());
-            line(std::to_string(manager_selected_entries.size())+"/"+std::to_string(ManagerUI::selection_limit),x+20+quarter*3,y+74,quarter,muted);
-            search_field(manager_query,96);
-        }else {
-            button(tr(ManagerText::Previous),16+quarter*2,48,quarter,ManagerPrevious,page>0);
-            button(tr(ManagerText::Next),20+quarter*3,48,quarter,ManagerNext,ManagerUI::next_page(page,count,rows)!=page);
+            button(tr(ManagerText::ClearSelection),20+quarter*3,48,quarter,ManagerClearSelection,!manager_selected_entries.empty());
+            search_field(manager_query,8,72,inner);
         }
-        line(std::to_string(count)+" | "+(manager_snapshot?ManagerUI::label(manager_snapshot->message,120):std::string()),x+8,y+(catalog?120:72),inner,muted);
+        const auto selected_count=catalog?std::to_string(manager_selected_entries.size())+"/"+std::to_string(ManagerUI::selection_limit)+" | ":std::string{};
+        line(selected_count+std::to_string(count)+" | "+(manager_snapshot?ManagerUI::label(manager_snapshot->message,120):std::string()),x+8,y+(catalog?94:48),inner,muted);
+        const double row_width=draw_list_scrollbar(x+8,y+list_top,inner,page,count,rows);
         for(unsigned row=0;manager_snapshot && row<rows && page+row<count;++row) {
             std::string text;bool selected=false;
             if(catalog) {
@@ -267,7 +257,7 @@
                 const auto &job=manager_snapshot->jobs[page+row];
                 text=ManagerUI::label(job.title,72)+" | "+manager_stage_text(job.status,language);selected=job.id==manager_job_id;
             }
-            button(std::move(text),8,list_top+row*ManagerUI::row_pitch,inner,ManagerRowBase+row,true,selected);
+            button(std::move(text),8,list_top+row*ManagerUI::row_pitch,row_width,ManagerRowBase+row,true,selected);
         }
         if(!count)line(tr(catalog?ManagerText::EmptyCatalog:ManagerText::EmptyDownloads),x+8,y+list_top+24,inner,muted);
         if(catalog) {

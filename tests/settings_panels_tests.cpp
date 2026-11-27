@@ -12,11 +12,74 @@
 #include <iterator>
 #include <filesystem>
 #include <set>
+#include <algorithm>
+#include <utility>
 #include "../source/chimera/src/chimera/settings_panels/exploration_help.hpp"
 using namespace Chimera::SettingsPanels;
 static unsigned checks=0;
 static void require(bool ok,const char *why){++checks;if(!ok){std::cerr<<"FAIL "<<why<<"\n";std::exit(1);}}
+namespace SoloLanFixture {
+    WorldLifecycle world;
+    bool solo_lan_active=false,private_host=true,host_alive=true,campaign=false;
+    unsigned players=1;
+    std::array<bool,2> owned{};
+    int pending_action=-1;
+    std::string action_result;
+    bool spawn_pending=false;
+    unsigned restores=0,ended=0;
+    SpartanConfig spartan_config;
+    bool solo_lan_session(){return solo_lan_allowed(true,1,2,private_host,true,players,players);}
+    bool campaign_session(){return campaign;}
+    bool spawn_busy(){return spawn_pending;}
+    void clear_owned(){owned.fill(false);++restores;}
+    void spawn_cancel(){spawn_pending=false;++restores;}
+    void focus_world_changed(){++restores;}
+    void focus_restore_speed(){++restores;}
+    void reset_exploration(){++restores;}
+    void restore_camouflage(){++restores;}
+    void spartan_restore(){++restores;}
+    void log(const char *){++ended;}
+    #include "../source/chimera/src/chimera/settings_panels/cheat_session.inc"
+    void run() {
+        spartan_config=books_spartan();
+        pretick_cheats();
+        require(solo_lan_active && restores==0 && spartan_config.mode==SpartanMode::Original,
+            "solo LAN session starts Original before native tick");
+        owned[0]=true;
+        pending_action=2;
+        spawn_pending=true;
+        spartan_config=books_spartan();
+        host_alive=false;
+        refresh_cheat_session();
+        require(!host_alive && solo_lan_active && restores==0 && owned[0],"respawn downtime is still the solo session");
+        players=2;
+        pretick_cheats();
+        require(!solo_lan_active && restores==7 && ended==1,"second player triggers all reversible cleanup before native tick");
+        require(!owned[0] && pending_action<0 && !spawn_pending && !action_result.empty(),"revocation clears queued work and panel-owned flags");
+        require(spartan_config.mode==SpartanMode::Original,"revocation clears active profile");
+        refresh_cheat_session();
+        require(restores==7 && ended==1,"revocation runs once");
+        players=1;
+        host_alive=true;
+        refresh_cheat_session();
+        require(solo_lan_active && restores==7 && !owned[0] && spartan_config.mode==SpartanMode::Original,
+            "peer departure lets the host choose again without reviving old cheats");
+        owned[1]=true;
+        private_host=false;
+        world.loading();
+        pretick_cheats();
+        require(owned[1] && restores==7,"load barrier defers script and table cleanup");
+        world.tick_complete(0);
+        refresh_cheat_session();
+        require(!solo_lan_active && !owned[1] && restores==14 && ended==2,"public host stops active LAN settings");
+        campaign=true;
+        owned[0]=true;
+        pretick_cheats();
+        require(owned[0] && ended==2,"campaign settings are retained while campaign remains loaded");
+    }
+}
 int main(int argc,char **argv) {
+    SoloLanFixture::run();
     require(living_unit(0,false),"deathless player at zero health remains actionable");
     require(living_unit(1,false),"healthy player remains actionable");
     require(!living_unit(0,true) && !living_unit(1,true),"native death flag rejects even positive-health corpses");
@@ -302,6 +365,12 @@ int main(int argc,char **argv) {
                 require(exploration_allowed(valid_map,map,connection,alive,count,roster)==
                     (valid_map && alive && ((map==0 && connection==0) ||
                     (map==1 && connection==2 && roster && count==1))),"exploration denies remote/shared/invalid sessions");
+    for(int map=0;map<4;++map)for(int connection=0;connection<4;++connection)
+        for(bool valid_map:{false,true})for(bool private_host:{false,true})for(bool local_listed:{false,true})
+            for(unsigned players:{0U,1U,2U,16U,17U})for(unsigned listed:{0U,1U,2U,16U,17U})
+                require(solo_lan_allowed(valid_map,map,connection,private_host,local_listed,players,listed)==
+                    (valid_map && map==1 && connection==2 && private_host && local_listed && players==1 && listed==1),
+                    "solo LAN eligibility rejects remote, public, unlisted host and roster disagreement");
     {
         const unsigned char code[]={0x8a,0x00,0x8b,0x0d,0x12,0x34,0x56,0x78,0x88,0x01};
         std::uint32_t slot=0;

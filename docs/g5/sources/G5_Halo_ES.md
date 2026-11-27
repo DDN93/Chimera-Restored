@@ -46,7 +46,7 @@ La inicialización automática solo se aplica a mapas y UI originales reconocido
 2. Elige **Manual** para editar la vista previa. **Reload fonts from INI** recupera los valores guardados.
 3. Activa **Highlight** para resaltar los textos visibles de la categoría.
 4. Cambia un valor cada vez. **Loaded** indica la fuente que realmente se está usando.
-5. Cuando la vista previa quede como quieres, pulsa **Save all fonts**.
+5. Cuando la vista previa quede como quieres, pulsa **Save all fonts** en la fila inferior, junto a **Reload fonts from INI** y **Undo & close**.
 
 | Control | Función |
 | --- | --- |
@@ -60,7 +60,7 @@ La inicialización automática solo se aplica a mapas y UI originales reconocido
 
 > **Resultado:** La vista previa se actualiza al instante. Al guardar, los valores quedan en `chimera.ini`.
 
-**Restaurar:** Usa **Discard & close** antes de guardar. **Reload fonts from INI** vuelve a leer los valores guardados en modo manual. Haz una copia del INI antes de usar **Apply & save preset**, que sustituye las seis categorías.
+**Restaurar:** Usa **Undo & close** antes de guardar. **Reload fonts from INI** vuelve a leer los valores guardados en modo manual. Haz una copia del INI antes de usar **Apply & save preset**, que sustituye las seis categorías.
 
 ## 03 · Campo de visión, FPS y HUD
 
@@ -70,21 +70,21 @@ La inicialización automática solo se aplica a mapas y UI originales reconocido
 2. Elige el campo de visión automático, el del juego o un valor manual de **30 a 150 grados**.
 3. Elige un formato de HUD panorámico. La opción **Desactivado** no está disponible cuando el sistema de fuentes del HUD está activo. **Fijar FOV del arma** mantiene estable el campo de visión del modelo del arma al cambiar el de la cámara.
 4. Abre **Fotogramas por segundo (FPS)** para mostrar el contador y fijar un límite de **30 a 1000 FPS**. El controlador y VSync pueden aplicar otros límites.
-5. Guarda en el INI.
+5. Pulsa **Guardar en INI** en la fila inferior de cualquiera de las dos páginas de Visual.
 
 ### Colocar el HUD
 
-Abre **Visual → HUD**. Los márgenes horizontal y vertical son **32/24** en **Restored**, **48/36** en **OG Xbox** y **8/8** en **PC**. En **Manual** puedes ajustarlos en unidades del HUD. Las guías y la visibilidad del HUD se aplican durante la sesión.
+Abre **Visual → HUD**. Los márgenes horizontal y vertical son **32/24** en **Restored**, **48/36** en **OG Xbox** y **8/8** en **PC**. En **Manual** puedes ajustarlos en unidades del HUD. Las guías y la visibilidad del HUD se aplican durante la sesión. Un paquete recién extraído inicia en **Restored**.
 
 > **Resultado:** En el próximo inicio, Chimera carga las secciones `[visual]` y `[hud_layout]` guardadas. La resolución y la frecuencia de actualización se ajustan en `[video_mode]`.
 
-**Restaurar:** Deshaz los cambios de la vista previa o vuelve a cargar el INI.
+**Restaurar:** **Deshacer cambios** recupera los últimos valores guardados o cargados. **Recargar INI** descarta la vista previa y vuelve a leer el archivo. Ambos botones están en la fila inferior de cada página de Visual.
 
 ## 04 · Campaña, Spartan y escudos
 
 ### Elegir los efectos Spartan
 
-1. En una campaña cargada, abre **Ctrl+F10 → Cheats → Spartan**.
+1. Durante la partida, abre **Ctrl+F10 → Cheats → Spartan**.
 2. Selecciona **Original**, **Books preset** o **Custom**. Books carga valores predefinidos. Modificar cualquiera de ellos cambia el modo a Custom.
 3. Ajusta por separado el daño cuerpo a cuerpo y el empuje. En **Overshield boosts >** puedes definir efectos temporales mientras dure el sobreescudo.
 4. Cierra el panel para recuperar el control.
@@ -100,7 +100,7 @@ Abre **Visual → HUD**. Los márgenes horizontal y vertical son **32/24** en **
 
 **Books preset** activa la opción. En **Custom** puedes activarla o desactivarla. Un golpe contra una barrera compatible aplica el **70 %** del daño cuerpo a cuerpo del arma equipada y, después, el multiplicador Spartan. En la prueba de `b30`, con un rifle de plasma equipado y la barrera a plena carga, hicieron falta **3 golpes a 1×**, **2 en Books** y **1 a 3×**. La barrera vuelve a cargarse. El arma y las condiciones pueden cambiar el resultado.
 
-> **Resultado:** Estos ajustes actúan en campaña. Custom conserva sus valores en `[spartan_custom]`. El juego siempre empieza en **Original**.
+> **Resultado:** General y Spartan están disponibles en campaña y en partidas LAN no públicas que hospedes en solitario. Custom conserva sus valores en `[spartan_custom]`. El juego empieza en **Original**.
 
 **Restaurar:** Usa **Original** para restablecer Spartan. **General → Disable cheats** desmarca las opciones de trucos. Restablece la cámara, la malla alámbrica y la velocidad con sus propios controles. Los objetos ya generados permanecen en el mapa.
 
@@ -108,11 +108,13 @@ Abre **Visual → HUD**. Los márgenes horizontal y vertical son **32/24** en **
 
 En **Maps → Play maps** puedes cargar mapas de campaña instalados. Selecciona un perfil y guarda el progreso antes. **Cheats → Camera** incluye controles de cámara libre y de malla alámbrica. Ambos sirven también en una partida local que hospedes en solitario. El teletransporte a la cámara está disponible en campaña.
 
-**Cheats → General → Game speed** cambia la velocidad global de la campaña, incluido el personaje. Pulsa el valor central para volver a **1×**.
+**Cheats → General → Game speed** cambia la velocidad global del juego, incluido el personaje. Pulsa el valor central para volver a **1×**.
 
-## 05 · Cámara lenta en campaña
+## 05 · Cámara lenta
 
-La cámara lenta reduce temporalmente la velocidad de todo el juego, incluido el personaje. Solo está disponible en la campaña.
+La cámara lenta reduce temporalmente la velocidad de todo el juego, incluido el personaje. Está disponible en campaña y en partidas LAN no públicas que hospedes en solitario.
+
+Si entra otro jugador o la partida LAN se hace pública, Chimera cancela las apariciones pendientes y revierte sus efectos temporales. Los objetos que ya aparecieron y el daño causado permanecen hasta que se reinicie el mapa.
 
 ### Activar la cámara lenta y asignar una tecla
 
@@ -222,7 +224,7 @@ Chimera oficial mantiene sus funciones estándar, pero no paneles Restored, ajus
 
 ## 11 · Buscar mapas y descargar colecciones
 
-Arrastra hacia abajo la esquina inferior derecha para mostrar más filas. Desplázate con la rueda sobre la lista o usa **Prev page** y **Next page**.
+Arrastra hacia abajo la esquina inferior derecha para mostrar más filas. Usa la rueda sobre la lista, arrastra la barra de desplazamiento o pulsa Re Pág y Av Pág.
 
 ### Mapas individuales
 
@@ -252,6 +254,6 @@ Los mapas multijugador descargados van a `My Games\Halo CE\chimera\maps` en la c
 
 ### Elegir qué compartir
 
-Abre **P2P sharing**. **P2P downloads** controla las nuevas descargas BitTorrent. **Share maps** controla las subidas. Ambos están activos con los ajustes iniciales y **Share: all eligible maps** ofrece mapas personalizados aptos y verificados. Los ajustes OFF guardados en el INI tienen prioridad. Los jugadores con los que intercambias datos por P2P pueden ver tu dirección IP.
+Abre **P2P sharing**. **P2P downloads** controla las nuevas descargas BitTorrent. **Share maps** controla las subidas. El INI suministrado activa ambos y **Share: all eligible maps** ofrece mapas personalizados aptos y verificados. Los ajustes OFF guardados en el INI tienen prioridad. Los jugadores con los que intercambias datos por P2P pueden ver tu dirección IP.
 
 Para escoger archivos, cambia a **Share: selected this session** y usa **Share this session** en **Installed maps** para cada uno. **Upload: menus / campaign** empieza en **2 MiB/s** y **Upload: multiplayer** en **1 MiB/s**. Son límites totales que se alternan al entrar o salir del multijugador. Los ajustes persistentes se guardan en `[map_p2p]` de `chimera.ini`. La selección de archivos vale durante la sesión.

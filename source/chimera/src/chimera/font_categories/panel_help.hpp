@@ -7,7 +7,7 @@ namespace Chimera::FontCategories::PanelHelp {
 enum class Key { Size, Width, Weight, X, Y, ShadowX, ShadowY, FontRow,
     Save, Cancel, Reload, Mode, Preset, Reset, All, Category, Match, Family,
     Highlight, Compact, Select, ApplyFont, CloseFont, Resize, Move, Property,
-    Scroll, ScrollFonts, Intro, Count };
+    Scroll, ScrollList, Intro, Count };
 constexpr unsigned language_index(std::string_view language) noexcept {
     if(language=="it")return 1;
     if(language=="de")return 2;
@@ -55,7 +55,7 @@ inline constexpr std::array<std::array<const char *,8>,static_cast<unsigned>(Key
     {{"Drag the title to move the panel.","Trascina il titolo per spostare il pannello.","Zum Verschieben die Titelleiste ziehen.","Arrastra el título para mover el panel.","Faites glisser le titre pour déplacer le panneau.","タイトルをドラッグしてパネルを移動します。","제목을 드래그해 패널을 이동합니다.","拖曳標題以移動面板。"}},
     {{"Tab selects the next font property; Ctrl+N edits its value.","Tab seleziona il parametro successivo; Ctrl+N modifica il valore.","Tab wählt den nächsten Schriftwert; Ctrl+N bearbeitet ihn.","Tab selecciona el siguiente ajuste; Ctrl+N edita su valor.","Tab choisit le réglage suivant ; Ctrl+N modifie sa valeur.","Tab で次の項目を選択、Ctrl+N で値を編集します。","Tab으로 다음 속성을 선택하고 Ctrl+N으로 값을 편집합니다.","Tab 選擇下一個字型設定；Ctrl+N 編輯數值。"}},
     {{"Scroll this category's properties.","Scorri i parametri di questa categoria.","Parameter dieser Kategorie durchblättern.","Desplaza los parámetros de esta categoría.","Fait défiler les paramètres de cette catégorie.","このカテゴリの設定項目をスクロールします。","이 범주의 설정 항목을 스크롤합니다.","捲動此類別的設定項目。"}},
-    {{"Scroll the list of available fonts.","Scorri l'elenco dei font disponibili.","Liste der verfügbaren Schriften durchblättern.","Desplaza la lista de fuentes disponibles.","Fait défiler la liste des polices disponibles.","利用可能な書体の一覧をスクロールします。","사용 가능한 글꼴 목록을 스크롤합니다.","捲動可用字型清單。"}},
+    {{"Scroll over the list or drag the scrollbar.","Usa la rotella sull’elenco o trascina la barra.","Mit dem Mausrad scrollen oder den Balken ziehen.","Usa la rueda sobre la lista o arrastra la barra.","Utilisez la molette sur la liste ou faites glisser la barre.","一覧でホイールを回すか、スクロールバーをドラッグします。","목록 위에서 휠을 돌리거나 스크롤바를 끄세요.","在清單上捲動滾輪，或拖曳捲軸。"}},
     {{"Hover for help. Save all fonts keeps changes to all 6 categories.","Passa sui comandi per aiuto. Save all fonts salva tutte le 6 categorie.","Für Hilfe auf einen Regler zeigen. Save all fonts speichert alle 6 Kategorien.","Pasa sobre un control. Save all fonts guarda las 6 categorías.","Survolez pour l'aide. Save all fonts enregistre les 6 catégories.","項目に重ねて説明を表示。Save all fonts は全6カテゴリを保存します。","항목에 마우스를 올려 도움말 보기. Save all fonts는 6개 범주를 저장합니다.","移至控制項以查看說明。Save all fonts 儲存全部六個類別。"}}
 }};
 constexpr const char *get(Key key,std::string_view language) noexcept {

@@ -46,7 +46,7 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 2. Wähle **Manual**, um die Vorschau zu bearbeiten. **Reload fonts from INI** lädt die gespeicherten Werte.
 3. Aktiviere **Highlight**, um sichtbare Texte der ausgewählten Kategorie hervorzuheben.
 4. Ändere einen Wert nach dem anderen. Unter **Loaded** steht die tatsächlich geladene Schrift.
-5. Übernimm das Ergebnis mit **Save all fonts**.
+5. Übernimm das Ergebnis mit **Save all fonts** in der unteren Zeile. Daneben stehen **Reload fonts from INI** und **Undo & close**.
 
 | Steuerelement | Funktion |
 | --- | --- |
@@ -60,7 +60,7 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 
 > **Ergebnis:** Die Vorschau reagiert sofort. **Save all fonts** speichert die Werte in `chimera.ini`.
 
-**Wiederherstellen:** **Discard & close** verwirft Änderungen seit der letzten Speicherung. **Reload fonts from INI** liest die Werte für den manuellen Modus erneut ein. Sichere die INI, bevor du mit **Apply & save preset** alle Kategorien überschreibst.
+**Wiederherstellen:** **Undo & close** verwirft Änderungen seit der letzten Speicherung. **Reload fonts from INI** liest die Werte für den manuellen Modus erneut ein. Sichere die INI, bevor du mit **Apply & save preset** alle Kategorien überschreibst.
 
 ## 03 · Sichtfeld, Bildrate und HUD
 
@@ -70,21 +70,21 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 2. Wähle das automatische Sichtfeld, das Sichtfeld des Spiels oder einen manuellen Wert zwischen **30 und 150 Grad**.
 3. Wähle ein Breitbild-HUD-Layout. Bei aktivem HUD-Schriftensystem ist **Aus** nicht verfügbar. **Waffen-FOV fixieren** hält das Sichtfeld des Waffenmodells bei Änderungen des Kamera-FOV stabil.
 4. Unter **Bildrate (FPS)** kannst du den Zähler einschalten und ein Limit zwischen **30 und 1000 FPS** setzen. Treiber und VSync können die Bildrate zusätzlich begrenzen.
-5. Speichere die Einstellungen in der INI.
+5. Wähle **INI speichern** in der unteren Zeile einer der beiden Anzeigeseiten.
 
 ### Das HUD positionieren
 
-Öffne **Anzeige → HUD**. **Restored** verwendet horizontale und vertikale Ränder von **32/24**, **OG Xbox** von **48/36** und **PC** von **8/8**. Stelle die Ränder unter **Manuell** in HUD-Einheiten ein. Hilfslinien und HUD-Sichtbarkeit gelten für die laufende Sitzung.
+Öffne **Anzeige → HUD**. **Restored** verwendet horizontale und vertikale Ränder von **32/24**, **OG Xbox** von **48/36** und **PC** von **8/8**. Stelle die Ränder unter **Manuell** in HUD-Einheiten ein. Hilfslinien und HUD-Sichtbarkeit gelten für die laufende Sitzung. Ein frisch entpacktes Paket startet mit **Restored**.
 
 > **Ergebnis:** Beim nächsten Start lädt Chimera die Abschnitte `[visual]` und `[hud_layout]`. Auflösung und Bildwiederholrate stehen unter `[video_mode]`.
 
-**Wiederherstellen:** Mache die Vorschau rückgängig oder lade die INI erneut.
+**Wiederherstellen:** **Änderungen zurück** stellt die zuletzt gespeicherten oder geladenen Werte wieder her. **INI laden** liest die Datei erneut ein. Beide Schaltflächen stehen unten auf jeder Anzeigeseite.
 
 ## 04 · Kampagne, Spartan und Energieschilde
 
 ### Spartan-Effekte einstellen
 
-1. Öffne in der laufenden Kampagne **Strg+F10 → Cheats → Spartan**.
+1. Öffne im Spiel **Strg+F10 → Cheats → Spartan**.
 2. Wähle **Original**, **Books preset** oder **Custom**. Books lädt feste Werte. Sobald du einen davon änderst, wechselt das Menü zu Custom.
 3. Stelle Nahkampfschaden und Stoßkraft getrennt ein. Unter **Overshield boosts >** legst du zusätzliche Effekte für die Dauer des Überschilds fest.
 4. Schließe das Menü, um weiterzuspielen.
@@ -100,7 +100,7 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 
 **Books preset** aktiviert die Option. Unter **Custom** lässt sie sich separat umschalten. Ein Treffer gegen einen unterstützten Schild verursacht **70 %** des Nahkampfschadens der geführten Waffe, anschließend gilt der Spartan-Multiplikator. Im Test auf `b30` mit ausgerüstetem Plasmagewehr und voll geladenem Schild waren **3 Treffer bei 1×**, **2 unter Books** und **1 bei 3×** nötig. Der Schild lädt sich wieder auf. Die Trefferzahl hängt von Waffe und Ausgangslage ab.
 
-> **Ergebnis:** Diese Spartan-Einstellungen gelten in der Kampagne. Custom speichert seine Werte unter `[spartan_custom]`. Das Spiel startet stets in **Original**.
+> **Ergebnis:** General und Spartan stehen in der Kampagne und in nicht öffentlichen LAN-Partien zur Verfügung, die du alleine hostest. Custom speichert seine Werte unter `[spartan_custom]`. Das Spiel startet in **Original**.
 
 **Wiederherstellen:** Setze Spartan mit **Original** zurück. **General → Disable cheats** setzt die Cheat-Schalter zurück. Freie Kamera, Drahtgitter und Spieltempo setzt du über ihre eigenen Steuerelemente zurück. Bereits erzeugte Objekte bleiben in der Karte.
 
@@ -108,11 +108,13 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 
 **Maps → Play maps** lädt installierte Kampagnenkarten. Wähle vorher ein Profil und speichere den Spielfortschritt. Unter **Cheats → Camera** findest du die freie Kamera und die Drahtgitteransicht. Beide funktionieren auch in einer allein gehosteten lokalen Partie. Der Teleport zur Kamera ist der Kampagne vorbehalten.
 
-**Cheats → General → Game speed** ändert das gesamte Spieltempo in der Kampagne, einschließlich der Spielfigur. Ein Klick auf den mittleren Wert stellt **1×** wieder her.
+**Cheats → General → Game speed** ändert das gesamte Spieltempo einschließlich der Spielfigur. Ein Klick auf den mittleren Wert stellt **1×** wieder her.
 
-## 05 · Zeitlupe in der Kampagne
+## 05 · Zeitlupe
 
-Die Zeitlupe verlangsamt vorübergehend das gesamte Spiel samt Spielfigur. Sie ist nur in der Kampagne verfügbar.
+Die Zeitlupe verlangsamt vorübergehend das gesamte Spiel samt Spielfigur. Sie steht in der Kampagne und in nicht öffentlichen LAN-Partien zur Verfügung, die du alleine hostest.
+
+Sobald ein weiterer Spieler beitritt oder die LAN-Partie öffentlich wird, verwirft Chimera ausstehende Spawns und setzt seine vorübergehenden Effekte zurück. Bereits erzeugte Objekte und Schaden bleiben bis zum Zurücksetzen der Karte bestehen.
 
 ### Zeitlupe einschalten und eine Taste zuweisen
 
@@ -222,7 +224,7 @@ Offizielles Chimera behält seine Standardfunktionen, enthält aber keine Restor
 
 ## 11 · Karten suchen und Sammlungen laden
 
-Ziehe die rechte untere Ecke nach unten, um mehr Zeilen zu sehen. Scrolle mit dem Mausrad über der Liste oder nutze **Prev page** und **Next page**.
+Ziehe die rechte untere Ecke nach unten, um mehr Zeilen zu sehen. Scrolle mit dem Mausrad über der Liste, ziehe den Scrollbalken oder nutze Bild auf und Bild ab.
 
 ### Einzelne Karten
 
@@ -252,6 +254,6 @@ Mehrspielerkarten landen standardmäßig unter `My Games\Halo CE\chimera\maps`. 
 
 ### Freigabe einstellen
 
-Öffne **P2P sharing**. **P2P downloads** steuert neue BitTorrent-Downloads. **Share maps** steuert Uploads. Standardmäßig sind beide an und **Share: all eligible maps** bietet geeignete geprüfte eigene Karten an. Gespeicherte OFF-Werte in der INI haben Vorrang. Beim P2P-Datenaustausch können andere Spieler deine IP-Adresse sehen.
+Öffne **P2P sharing**. **P2P downloads** steuert neue BitTorrent-Downloads. **Share maps** steuert Uploads. Die mitgelieferte INI aktiviert beide und **Share: all eligible maps** bietet geeignete geprüfte eigene Karten an. Gespeicherte OFF-Werte in der INI haben Vorrang. Beim P2P-Datenaustausch können andere Spieler deine IP-Adresse sehen.
 
 Zur Einzelauswahl wechsle zu **Share: selected this session**. Setze bei jeder geprüften Datei in **Installed maps** die Option **Share this session**. **Upload: menus / campaign** beginnt bei **2 MiB/s**, **Upload: multiplayer** bei **1 MiB/s**. Der Gesamtgrenzwert wechselt automatisch beim Starten und Verlassen von Mehrspielerpartien. Dauerhafte Einstellungen landen sofort in `[map_p2p]` in `chimera.ini`. Die Dateiauswahl gilt für die Sitzung.

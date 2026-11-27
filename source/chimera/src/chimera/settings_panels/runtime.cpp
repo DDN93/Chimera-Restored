@@ -12,6 +12,7 @@
 #include "../halo_data/map.hpp"
 #include "../halo_data/multiplayer.hpp"
 #include "../halo_data/player.hpp"
+#include "../halo_data/server.hpp"
 #include "../halo_data/object.hpp"
 #include "../halo_data/damage.hpp"
 #include "../signature/hook.hpp"
@@ -25,16 +26,57 @@
 #include "../halo_data/camera.hpp"
 #include "../halo_data/cutscene.hpp"
 #include <cmath>
+#include <cstring>
 #include "action_policy.hpp"
 #include "spawn_policy.hpp"
 #include "../halo_data/pause.hpp"
 namespace Chimera::SettingsPanels { namespace {
     WorldLifecycle world;
+    bool campaign_session() noexcept {
+        if(!world.ready)return false;
+        const auto &map=get_map_header();
+        return map.is_valid() && map.game_type==MAP_SINGLE_PLAYER && server_type()==SERVER_NONE;
+    }
+    bool player_table_valid(const PlayerTable &table) noexcept {
+        return valid_table(table.first_element!=nullptr,table.element_size,sizeof(Player),
+            table.current_size,table.count,table.max_elements,16);
+    }
     Player *local_player() noexcept {
         if(!world.ready)return nullptr;
-        auto &t=PlayerTable::get_player_table();
-        if(!valid_table(t.first_element!=nullptr,t.element_size,sizeof(Player),t.current_size,t.count,t.max_elements,16))return nullptr;
-        return t.get_client_player();
+        auto &table=PlayerTable::get_player_table();
+        return player_table_valid(table)?table.get_client_player():nullptr;
+    }
+    bool private_lan_host() noexcept {
+        struct HostVisibility {
+            const std::uint8_t *setting=nullptr,*advertised=nullptr;
+        };
+        static const auto visibility=[] {
+            HostVisibility flags;
+            if(get_chimera().feature_present("client_solo_lan")) {
+                const auto *code=get_chimera().get_signature("solo_lan_visibility_sig").data();
+                std::memcpy(&flags.setting,code+2,sizeof(flags.setting));
+                std::memcpy(&flags.advertised,code+8,sizeof(flags.advertised));
+            }
+            return flags;
+        }();
+        return visibility.setting && visibility.advertised && *visibility.setting==0 && *visibility.advertised==0;
+    }
+    bool solo_lan_session() noexcept {
+        if(!world.ready)return false;
+        const auto &map=get_map_header();
+        if(!map.is_valid() || map.game_type!=MAP_MULTIPLAYER || server_type()!=SERVER_LOCAL || !private_lan_host())return false;
+        auto &table=PlayerTable::get_player_table();
+        if(!player_table_valid(table) || table.count!=1)return false;
+        const auto id=get_client_player_id();
+        const auto *local=table.get_player(id);
+        if(!local || local->player_id==0xFFFF)return false;
+        unsigned players=0;
+        for(unsigned i=0;i<table.current_size;++i) {
+            if(table.first_element[i].player_id!=0xFFFF)++players;
+        }
+        auto *listed=ServerInfoPlayerList::get_server_info_player_list();
+        return listed && solo_lan_allowed(true,MAP_MULTIPLAYER,SERVER_LOCAL,true,
+            listed->get_player(id)!=nullptr,players,listed->player_count);
     }
 }}
 #include "exploration.inc"
@@ -94,6 +136,7 @@ namespace {
         return true;
     }
     bool initialized=false,loaded=false;
+    bool solo_lan_active=false;
     std::array<bool,toggles.size()> owned{};
     std::array<int,toggles.size()> states{-1,-1,-1,-1,-1,-1,-1,-1};
     ULONGLONG refreshed=0;
@@ -113,6 +156,7 @@ namespace {
     void spartan_forget();
     void spartan_restore();
     void focus_restore_speed() noexcept;
+    void refresh_cheat_session();
     constexpr const char *campaign_codes[]={"a10","a30","a50","b30","b40","c10","c20","c40","d20","d40"};
     void read_titles() {
         if(!capture_titles || !get_map_header().is_valid() || get_map_header().game_type!=MAP_USER_INTERFACE ||
@@ -229,7 +273,10 @@ namespace {
     }
     void clear_owned() noexcept {
         for(unsigned i=0;i<owned.size();++i)if(owned[i]) {
-            dispatch_boolean(i,false);owned[i]=false;
+            bool value=false;
+            if(!read_console_boolean(toggles[i].command,value))continue;
+            if(value)dispatch_boolean(i,false);
+            if(read_console_boolean(toggles[i].command,value) && !value)owned[i]=false;
         }
         refreshed=0;
     }
@@ -238,6 +285,7 @@ namespace {
 #include "focus.inc"
 #include "spawn_diagnostics.inc"
 #include "spartan.inc"
+#include "cheat_session.inc"
     void visual_report_failure(const std::string &status) noexcept {try{log("VISUAL_ERROR "+status);}catch(...){} }
     const VisualConfig &visual() noexcept {return visual_working;}
     bool visual_widescreen_off_available() noexcept {return !hud_text_mod_initialized();}
@@ -367,15 +415,16 @@ namespace {
         working=saved;apply(saved);status="HUD restored to last loaded/saved values";return true;
     }
     bool campaign_available() noexcept {
-        if(!world.ready)return false;
-        const auto &map=get_map_header();
-        if(!map.is_valid() || map.game_type!=MAP_SINGLE_PLAYER || server_type()!=SERVER_NONE)return false;
+        if(!campaign_session())return false;
         const auto *player=local_player();
-        return cheats_allowed(true,map.game_type,server_type(),player && !player->object_id.is_null());
+        return player && !player->object_id.is_null();
+    }
+    bool gameplay_cheats_available() noexcept {
+        return (campaign_session() || solo_lan_session()) && local_unit();
     }
     int cheat_state(unsigned i) noexcept {return i<states.size()?states[i]:-1;}
     bool toggle_cheat(unsigned i,std::string &status) noexcept {
-        if(i>=toggles.size() || !campaign_available()){status="Cheats are available only in a loaded single-player campaign";return false;}
+        if(i>=toggles.size() || !gameplay_cheats_available()){status="Cheats require campaign or a solo private LAN host";return false;}
         bool old=false;
         if(!read_console_boolean(toggles[i].command,old)){status="This Halo build does not expose that cheat";return false;}
         dispatch_boolean(i,!old);refresh();
@@ -387,7 +436,7 @@ namespace {
         return true;
     }
     bool run_cheat(unsigned i,std::string &status) noexcept {
-        if(i>=actions.size() || !campaign_available()){status="Cheats require a loaded single-player campaign";return false;}
+        if(i>=actions.size() || !gameplay_cheats_available()){status="Cheats require campaign or a solo private LAN host";return false;}
         if(pending_action>=0 || (i>0 && spawn_busy())){status="An action is already queued";return false;}
         pending_action=static_cast<int>(i);status="Action queued for next game tick";return true;
     }
@@ -397,12 +446,19 @@ namespace {
     }
     bool world_ready() noexcept {return world.ready;}
     void clear_cheats(std::string &status) noexcept {
-        if(!campaign_available()){status="Cheats require a loaded campaign";return;}
-        for(unsigned i=0;i<toggles.size();++i) {
-            bool value=false;if(read_console_boolean(toggles[i].command,value) && value)dispatch_boolean(i,false);
+        if(!gameplay_cheats_available()){status="Cheats require campaign or a solo private LAN host";return;}
+        if(campaign_session()) {
+            for(unsigned i=0;i<toggles.size();++i) {
+                bool value=false;if(read_console_boolean(toggles[i].command,value) && value)dispatch_boolean(i,false);
+            }
+            clear_camouflage();
+        } else {
+            clear_owned();
+            restore_camouflage();
         }
+        focus_suspend();focus_restore_speed();restore_game_speed();
         pending_action=-1;spawn_cancel();
-        clear_camouflage();spartan_action(610,status);owned.fill(false);refresh();
+        spartan_action(610,status);refresh();
         status="Cheat toggles reset; spawned objects remain in this session";
     }
     void initialize_after_legacy_config() noexcept {
@@ -413,6 +469,7 @@ namespace {
         add_revert_event(focus_reverting,EVENT_PRIORITY_AFTER);
         add_frame_event(spawn_diagnostics_frame,EVENT_PRIORITY_AFTER);
         add_frame_event(dispatch_map,EVENT_PRIORITY_AFTER);
+        add_pretick_event(pretick_cheats,EVENT_PRIORITY_BEFORE);
         add_tick_event(action_tick,EVENT_PRIORITY_AFTER);
         try {std::string status;reload_hud(status);log(status);load_spartan_custom();focus_load_settings();}catch(...){}
     }
@@ -420,21 +477,20 @@ namespace {
         try {
             flush_spartan_custom_if_due();
             if(!initialized || !world.ready)return;
+            refresh_cheat_session();
             exploration_frame();
             read_titles();
             // Console changes remain visible. Saving in this panel explicitly
             // adopts them; a saved [hud_layout] wins on the next launch.
             const auto actual=current();
             if(loaded && actual!=effective(working)) {working=as_manual(working);working.manual=actual;}
-            if(std::any_of(owned.begin(),owned.end(),[](bool b){return b;})) {
-                const auto &map=get_map_header();
-                if(!map.is_valid() || map.game_type!=MAP_SINGLE_PLAYER || server_type()!=SERVER_NONE)clear_owned();
-            }
             if(refresh_cheats && GetTickCount64()-refreshed>=100)refresh();
         }catch(...){}
     }
     void map_changed() noexcept {
         focus_world_changed();
+        if(solo_lan_active)spartan_config={};
+        solo_lan_active=false;camouflage_owner=ObjectID::null_id();
         spartan_forget();spawn_forget();world.loading();pending_map.clear();pending_level.reset();pending_action=-1;action_result.clear();
         // This hook runs BEFORE unloading. Do not call script evaluators here.
         flying=false;remove_precamera_event(camera_render);

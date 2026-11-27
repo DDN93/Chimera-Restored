@@ -24,7 +24,7 @@ Tag *field_generator(ObjectID id) {
 }
 ShieldContact capture_shield_contact(ObjectID actor) {
     ShieldContact result;
-    if(shield_contact_busy || !contact_ray || !campaign_available())return result;
+    if(shield_contact_busy || !contact_ray || !gameplay_cheats_available())return result;
     const auto *p=local_player();const auto *u=local_unit();
     if(!p || !u || !shield_melee_allowed(runtime_spartan(),true,p->object_id==actor,u->object.parent_object_index.is_null()) ||
        free_camera() || camera_type()!=CAMERA_FIRST_PERSON)return result;
@@ -45,7 +45,7 @@ ShieldContact capture_shield_contact(ObjectID actor) {
     return {target,o->definition_index,o->object.shield_vitality};
 }
 void finish_shield_contact(const ShieldContact &hit,ObjectID actor) {
-    if(hit.object.is_null() || shield_contact_busy || !campaign_available())return;
+    if(hit.object.is_null() || shield_contact_busy || !gameplay_cheats_available())return;
     const auto *p=local_player();const auto *u=local_unit();
     if(!p || !u || !shield_melee_allowed(runtime_spartan(),true,p->object_id==actor,u->object.parent_object_index.is_null()))return;
     const auto *o=ObjectTable::get_object_table().get_dynamic_object(hit.object);

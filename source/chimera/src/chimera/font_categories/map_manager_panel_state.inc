@@ -36,11 +36,11 @@
         }
         return nullptr;
     }
-    void manager_scroll_rows(int step) noexcept {
+    template<class Next> void manager_move_list(const Next &next_first) noexcept {
         if(!manager_snapshot)return;
         auto scroll=[&](std::size_t &first,std::size_t count,bool members=false) {
             const auto rows=ManagerUI::visible_rows(manager_view,panel_height(),members);
-            const auto next=ManagerUI::scroll_rows(first,count,rows,step);
+            const auto next=next_first(first,count,rows);
             if(first==next)return;
             first=next;
             manager_remove_confirmation.clear();
@@ -212,12 +212,6 @@
         auto &page=group?manager_members_page:manager_collections_page;
         const auto count=group?group->members.size():manager_collection_entries.size();
         const auto rows=ManagerUI::visible_rows(ManagerUI::View::Collections,panel_height(),group!=nullptr);
-        if(id==ManagerPrevious || id==ManagerNext) {
-            page=id==ManagerPrevious?ManagerUI::previous_page(page,rows):ManagerUI::next_page(page,count,rows);
-            manager_collection_member.reset();
-            r.controls.clear();
-            return true;
-        }
         if(manager_row_action(id)) {
             if(static_cast<unsigned>(id-ManagerRowBase)>=rows)return true;
             const auto index=page+static_cast<std::size_t>(id-ManagerRowBase);
@@ -295,19 +289,6 @@
         if(id==ManagerClearSelection){
             (manager_view==ManagerUI::View::Installed?manager_selected_removals:manager_selected_entries).clear();
             return true;
-        }
-        if(id==ManagerPrevious || id==ManagerNext) {
-            auto &page=manager_view==ManagerUI::View::Catalog?manager_catalog_page:manager_view==ManagerUI::View::Installed?manager_installed_page:manager_download_page;
-            const auto count=manager_view==ManagerUI::View::Catalog?manager_entries.size():!manager_snapshot?0:
-                manager_view==ManagerUI::View::Installed?manager_installed_entries.size():manager_snapshot->jobs.size();
-            const auto rows=ManagerUI::visible_rows(manager_view,panel_height());
-            page=id==ManagerPrevious?ManagerUI::previous_page(page,rows):ManagerUI::next_page(page,count,rows);
-            if(manager_snapshot && page<count) {
-                if(manager_view==ManagerUI::View::Catalog)manager_entry_id=manager_snapshot->catalog()[manager_entries[page]].id;
-                else if(manager_view==ManagerUI::View::Installed)manager_installed_id=manager_snapshot->installed()[manager_installed_entries[page]].id;
-                else manager_job_id=manager_snapshot->jobs[page].id;
-            }
-            r.controls.clear();return true;
         }
         if(manager_row_action(id)) {
             const auto row=static_cast<std::size_t>(id-ManagerRowBase);

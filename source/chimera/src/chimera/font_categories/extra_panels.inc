@@ -31,6 +31,7 @@
     }
     const char *extra_hint(int id,std::string_view language) {
         using namespace SettingsPanels;
+        if(id==ListScroll)return PanelHelp::get(PanelHelp::Key::ScrollList,language);
         if(id==CheatsLayout::general_action)return CheatsText::get(CheatsText::GeneralHelp,language);
         if(id==CheatsLayout::spartan_action)return spartan_hint(609,language);
         if(id==CheatsLayout::camera_action)return ExploreHelp::get(ExploreHelp::Explore,language);
@@ -108,7 +109,7 @@
                      PanelLayout::from_screen(left+area-margins.x),PanelLayout::from_screen(480-margins.y)},cyan);
         }
         panel_rect({x,y,x+w,y+h},{.96F,.02F,.035F,.06F});outline({x,y,x+w,y+h},cyan);
-        r.controls.clear();r.wheel_bounds={};draw_tabs();
+        r.controls.clear();r.wheel_bounds={};r.list_scroll={};draw_tabs();
         double section_offset=0;
         auto button=[&](std::string label,double left,double top,double width,int id,bool enabled=true,bool selected=false) {
             top+=section_offset;
@@ -138,12 +139,11 @@
             button(tr(C::Campaigns),8,48,third,ContentCampaigns,true,content_kind==CustomContent::Kind::Campaign);
             button(tr(C::Firefight),12+third,48,third,ContentFirefight,true,content_kind==CustomContent::Kind::Firefight);
             button(tr(C::Levels),16+third*2,48,third,ContentLevels,true,content_kind==CustomContent::Kind::Other);
-            const double quarter=(inner-12)/4;
-            button(tr(C::Refresh),8,72,quarter,ContentRefresh);
-            button(tr(C::Back),12+quarter,72,quarter,ContentBack,!content_group.empty());
-            button(tr(C::Previous),16+quarter*2,72,quarter,ContentPrevious,content_page>0);
+            const double half=(inner-4)/2;
+            button(tr(C::Refresh),8,72,half,ContentRefresh);
+            if(!content_group.empty())button(tr(C::Back),12+half,72,half,ContentBack);
             const auto layout=SettingsPanels::content_layout(h);
-            button(tr(C::Next),20+quarter*3,72,quarter,ContentNext,ManagerUI::next_page(content_page,content_rows.size(),layout.rows)!=content_page);
+            const double row_width=draw_list_scrollbar(x+8,y+layout.list_top,inner,content_page,content_rows.size(),layout.rows);
             std::string heading;
             if(!SettingsPanels::custom_content_scan().catalog_valid)heading=tr(C::CatalogError);
             else if(content_group.empty())heading=tr(content_kind==CustomContent::Kind::Other?C::Levels:C::GroupHelp);
@@ -160,7 +160,7 @@
                     if(content_kind==CustomContent::Kind::Other)label=row.title;
                     if(!map.available)label="["+std::string(tr(C::Missing))+"] "+label;
                 }
-                button(label,8,layout.list_top+i*ManagerUI::row_pitch,inner,ContentRowBase+i,true,!row.group&&content_selected==content_page+i);
+                button(label,8,layout.list_top+i*ManagerUI::row_pitch,row_width,ContentRowBase+i,true,!row.group&&content_selected==content_page+i);
             }
             if(content_rows.empty())line(tr(C::Empty),x+8,y+140,inner,muted);
             const bool selected=content_selected<content_rows.size()&&!content_rows[content_selected].group;
@@ -176,12 +176,10 @@
             namespace V=VisualText;auto tr=[&](V::Key k){return V::get(k,language);};
             using Layout=PanelLayout::VisualLayout;
             const bool ready=hud_ready();const auto &config=hud();const auto margins=effective(config);const auto &v=visual();
-            const double third=(inner-8)/3;
-            button(tr(V::Save),8,24,third,Save,ready);button(tr(V::Undo),12+third,24,third,Cancel,ready);
-            button(tr(V::Load),16+third*2,24,third,Reload);
+            draw_settings_footer(button,w,h,tr(V::Save),tr(V::Load),tr(V::Undo),ready);
             const double half=(inner-4)/2;
-            button(tr(V::Hud),8,46,half,661,true,visual_hud_page);
-            button(tr(V::FrameRate),12+half,46,half,660,true,!visual_hud_page);
+            button(tr(V::Hud),8,Layout::tabs,half,661,true,visual_hud_page);
+            button(tr(V::FrameRate),12+half,Layout::tabs,half,660,true,!visual_hud_page);
             auto numeric=[&](unsigned i,double top,const char *label,int number,int low,int high) {
                 panel_control(label,x+8,y+top,112,18,white,false);
                 const bool automatic_fov=i==2 && (v.fov_mode==0 || v.fov_mode==3);
@@ -222,7 +220,7 @@
             }
         } else if(spartan_picker) {
             const double y=r.panel_y+CheatsLayout::section_offset;
-            const bool allowed=campaign_available();const auto &c=spartan();
+            const bool allowed=gameplay_cheats_available();const auto &c=spartan();
             const double part=(inner-8)/3;
             button("Original",8,24,part,610,true,c.mode==SpartanMode::Original);
             button("Books preset",12+part,24,part,611,allowed,c.mode==SpartanMode::Books);
@@ -309,12 +307,11 @@
             const auto &list=campaign_maps();
             map_page=static_cast<unsigned>(ManagerUI::clamp_page(map_page,list.size(),5));
             button("< Cheats",8,24,90,560);
-            button("Previous",102,24,80,561,map_page>0);
-            button("Next",186,24,70,562,map_page+5<campaign_maps().size());
-            line("Installed campaign maps",x+264,y+24,inner-256,muted);
+            line("Installed campaign maps",x+102,y+24,inner-94,muted);
+            const double row_width=draw_list_scrollbar(x+8,y+54,inner,map_page,list.size(),5);
             for(unsigned i=0;i<5 && map_page+i<list.size();++i) {
                 const auto &map=list[map_page+i];
-                button(map.code+" | "+map.title,8,54+i*24,inner,600+i,true,map_selected==map_page+i);
+                button(map.code+" | "+map.title,8,54+i*24,row_width,600+i,true,map_selected==map_page+i);
             }
             button(map_confirm?"Confirm load":"Load selected",8,180,130,563,!list.empty());
             line("map_name | campaign only | no server change",x+146,y+180,inner-138,muted);
@@ -350,7 +347,7 @@
                    20+2*effect_width,CheatsLayout::slow_effects_top,effect_width,FocusWorldAudioToggle,true,focus.world_audio);
             line(CheatsText::get(CheatsText::SlowMotionContext,language),x+8,y+140,inner,muted);
         } else {
-            const bool allowed=campaign_available();
+            const bool allowed=gameplay_cheats_available();
             const auto put=[&](unsigned index,std::string label,int id,bool enabled=true,bool selected=false) {
                 const auto box=CheatsLayout::general_control(index,inner);
                 button(std::move(label),box.left,box.top,box.width,id,enabled,selected);
@@ -373,7 +370,9 @@
             put(17,"+",578,allowed);
             line(CheatsText::get(CheatsText::CampaignContext,language),x+8,y+270,inner,muted);
         }
-        panel_control(r.status,static_cast<std::int16_t>(x+8),static_cast<std::int16_t>(y+h-40),
+        const double status_top=is_hud?PanelLayout::Footer::status_y(h):h-40;
+        const double help_top=is_hud?PanelLayout::Footer::help_y(h):h-22;
+        panel_control(r.status,static_cast<std::int16_t>(x+8),static_cast<std::int16_t>(y+status_top),
             static_cast<std::int16_t>(inner-14),17,yellow,false);
         const char *hint=is_hud?VisualText::get(VisualText::Preview,language):is_content?manager_hint(0,language):
             spartan_picker?spartan_hint(609,language):camera_picker?ExploreHelp::get(ExploreHelp::Explore,language):
@@ -382,7 +381,7 @@
             if(const auto *found=extra_hint(c.action,language))hint=found;
             break;
         }
-        panel_control(hint,static_cast<std::int16_t>(x+8),static_cast<std::int16_t>(y+h-22),
+        panel_control(hint,static_cast<std::int16_t>(x+8),static_cast<std::int16_t>(y+help_top),
             static_cast<std::int16_t>(inner-14),17,muted,false);
         const Rect resize{x+w-16,y+h-16,x+w,y+h};
         for(int i=0;i<3;++i)panel_rect({resize.right-4-i*4,resize.bottom-3-i*4,resize.right-2,resize.bottom-2-i*4},cyan);

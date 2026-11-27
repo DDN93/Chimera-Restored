@@ -20,6 +20,7 @@ namespace {
         }
     }
     SpartanSpeedState speed_state;
+    SpartanSpeedLease lan_speed;
     TagID jump_tag=TagID::null_id();
     float *jump_address=nullptr,jump_original=0,jump_applied=0;
     bool spartan_hook=false;
@@ -42,7 +43,7 @@ namespace {
         return enabled;
     }
     bool runtime_overshield() {
-        const auto *unit=campaign_available()?local_unit():nullptr;
+        const auto *unit=gameplay_cheats_available()?local_unit():nullptr;
         return overshield_active(spartan_config,unit!=nullptr,unit!=nullptr,
             unit?unit->object.shield_vitality:0);
     }
@@ -52,16 +53,27 @@ namespace {
     void spartan_forget() {
         forget_impacts();forget_acceleration();
         speed_state.invalidate();jump_tag=TagID::null_id();jump_address=nullptr;
+        lan_speed={};
         spartan_damage_logs=0;
     }
     void spartan_restore() {
-        if(world.ready && get_map_header().is_valid() && get_map_header().game_type==MAP_SINGLE_PLAYER && server_type()==SERVER_NONE) {
+        if(world.ready && get_map_header().is_valid()) {
             restore_acceleration();
-            auto *p=local_player();
-            speed_state.invalidate();
-            if(p){speed_state.apply(p->speed,SpartanConfig{},get_client_player_id().whole_id);log("SPARTAN_RESTORE speed="+std::to_string(p->speed));}
+            if(auto *p=local_player()) {
+                const auto id=get_client_player_id().whole_id;
+                bool restored=false;
+                if(campaign_session()){
+                    speed_state.invalidate();
+                    restored=speed_state.apply(p->speed,SpartanConfig{},id);
+                }
+                else restored=lan_speed.restore(p->speed,id);
+                if(restored)try {log("SPARTAN_RESTORE speed="+std::to_string(p->speed));}catch(...){}
+            }
             const auto *tag=checked_spartan_tag(jump_tag,TAG_CLASS_BIPED);
-            if(tag && reinterpret_cast<float *>(tag->data+biped_jump_offset)==jump_address && writable_float(jump_address) && *jump_address==jump_applied){*jump_address=jump_original;log("SPARTAN_RESTORE jump="+std::to_string(*jump_address));}
+            if(tag && reinterpret_cast<float *>(tag->data+biped_jump_offset)==jump_address && writable_float(jump_address) && *jump_address==jump_applied) {
+                *jump_address=jump_original;
+                try {log("SPARTAN_RESTORE jump="+std::to_string(*jump_address));}catch(...){}
+            }
         }
         spartan_forget();
     }
@@ -74,7 +86,7 @@ namespace {
     #include "spartan_damage.inc"
     void spartan_trace_tick() {
         static const bool enabled=[](){char value[8]{};return GetEnvironmentVariableA("CHIMERA_SPARTAN_TRACE",value,sizeof(value))==1 && value[0]=='1';}();
-        if(!enabled || !campaign_available())return;
+        if(!enabled || !gameplay_cheats_available())return;
         auto *p=local_player();const auto *o=local_unit();if(!p || !o)return;
         static ObjectID last=ObjectID::null_id();static unsigned generation=0;
         static float last_z=0,last_vz=0,start_z=0,peak_z=0;static bool rising=false;static unsigned samples=0;
@@ -102,10 +114,17 @@ namespace {
     }
     void spartan_tick() {
         if(!world.ready)return;
-        if(!campaign_available()){if(spartan_config.mode!=SpartanMode::Original)spartan_restore();return;}
+        if(!gameplay_cheats_available()){
+            if(spartan_config.mode!=SpartanMode::Original && (campaign_session() || jump_address || lan_speed.player!=~0U))spartan_restore();
+            return;
+        }
         const bool active=runtime_overshield();const auto effective=runtime_spartan();
-        if(auto *player=local_player();player && speed_state.apply(player->speed,effective,get_client_player_id().whole_id))
-            log("SPARTAN_SPEED_RECONCILE mode="+std::to_string(static_cast<int>(spartan_config.mode))+" value="+std::to_string(player->speed));
+        if(auto *player=local_player()) {
+            const auto id=get_client_player_id().whole_id;
+            const bool changed=campaign_session()?speed_state.apply(player->speed,effective,id):
+                effective.mode!=SpartanMode::Original && lan_speed.apply(player->speed,effective.speed,id);
+            if(changed)log("SPARTAN_SPEED_RECONCILE mode="+std::to_string(static_cast<int>(spartan_config.mode))+" value="+std::to_string(player->speed));
+        }
         static bool previous=false;
         if(active!=previous){previous=active;const auto *u=local_unit();
             log("SPARTAN_OVERSHIELD active="+std::to_string(active)+" shield="+std::to_string(u?u->object.shield_vitality:0)+
@@ -155,7 +174,7 @@ void save_spartan_custom(std::string &status) noexcept {
     }catch(...){status="Custom NOT saved: unexpected INI error";custom_save_due=0;}
 }
 void set_spartan_push_amount(float amount,std::string &status) noexcept {
-    if(!campaign_available() || spartan_config.mode==SpartanMode::Original || !std::isfinite(amount))return;
+    if(!gameplay_cheats_available() || spartan_config.mode==SpartanMode::Original || !std::isfinite(amount))return;
     amount=std::clamp(std::round(amount*20)/20,1.0F,2.0F);
     if(std::memcmp(&amount,&spartan_config.push_amount,sizeof(amount))==0)return;
     spartan_config.push_amount=amount;remember_spartan_custom();forget_impacts();
@@ -163,7 +182,7 @@ void set_spartan_push_amount(float amount,std::string &status) noexcept {
     log("SPARTAN_PUSH_AMOUNT value="+std::to_string(amount));
 }
 void set_spartan_slider(int id,float fraction,std::string &status) noexcept {
-    if(!campaign_available() || spartan_config.mode==SpartanMode::Original || !std::isfinite(fraction))return;
+    if(!gameplay_cheats_available() || spartan_config.mode==SpartanMode::Original || !std::isfinite(fraction))return;
     const auto *slider=spartan_slider(id);if(!slider)return;
     auto &field=spartan_slider_field(spartan_config,*slider);
     const float value=spartan_slider_value(*slider,fraction);
@@ -173,7 +192,7 @@ void set_spartan_slider(int id,float fraction,std::string &status) noexcept {
 }
 void spartan_action(int id,std::string &status) noexcept {
     if(id==610){save_spartan_custom(status);const bool unsaved=custom_dirty;spartan_restore();spartan_config={};if(!unsaved)status="Spartan: Original; saved Custom retained";return;}
-    if(!campaign_available()){status="Spartan preset requires a loaded campaign";return;}
+    if(!gameplay_cheats_available()){status="Spartan requires campaign or a solo private LAN host";return;}
     if(id==650 || id==613 || (id>=617 && id<=619) || (id>=640 && id<=649)) {
         if(spartan_config.mode==SpartanMode::Original){status="Select Books or Custom first";return;}
         auto &o=spartan_config.overshield;bool *flag=nullptr;

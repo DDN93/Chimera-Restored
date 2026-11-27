@@ -42,7 +42,8 @@ SpartanConfig runtime_spartan(){++effective_reads;return effective_spartan(spart
 #include "../source/chimera/src/chimera/settings_panels/spartan_impact.inc"
 using PlayerID=ID;
 struct TestPlayer {ObjectID object_id{99};} test_player;
-bool campaign_available(){return true;}
+bool gameplay_available=true;
+bool gameplay_cheats_available(){return gameplay_available;}
 TestPlayer *local_player(){return &test_player;}
 ID get_client_player_id(){return ID{3};}
 struct DamageTimer {};
@@ -51,6 +52,7 @@ constexpr unsigned damage_category_offset=0x1C6;
 VehicleMeleeCredit vehicle_melee_credit;
 #include "../source/chimera/src/chimera/settings_panels/spartan_damage.inc"
 #ifdef SPARTAN_DAMAGE_BASELINE
+bool campaign_available(){return true;}
 #define spartan_damage spartan_damage_before
 #include SPARTAN_DAMAGE_BASELINE
 #undef spartan_damage
@@ -59,6 +61,33 @@ unsigned checks=0;void check(bool x,const char *why){++checks;if(!x){std::cerr<<
 void reset(){test_hulk=false;tags[0].primary_class=TAG_CLASS_BIPED;spartan_config=books_spartan();forget_impacts();world.generation=1;actor={};actor.object.owner_team_index=1;victim={};victim.object.position.x=1;present=true;impacts=0;float scale=.9F;std::memcpy(biped.data()+32,&scale,4);}
 void hit(){observe_melee(ID{42},6,true,1.5F);}
 int main(){
+ {
+  float scalar=.9F;
+  SpartanSpeedLease lease;
+  check(lease.apply(scalar,1.2F,7) && scalar==1.2F,"solo LAN owns its applied player scalar");
+  check(!lease.apply(scalar,1.2F,7),"solo LAN repeated ticks never compound");
+  check(!lease.restore(scalar,8) && scalar==1.2F,"LAN cleanup rejects reused player slot");
+  check(lease.restore(scalar,7) && scalar==.9F,"LAN cleanup restores original custom map scalar");
+  lease.apply(scalar,1.2F,7);
+  scalar=.8F;
+  check(!lease.restore(scalar,7) && scalar==.8F,"LAN cleanup preserves a newer native/script change");
+  lease.apply(scalar,1.3F,7);
+  check(lease.restore(scalar,7) && scalar==.8F,"next LAN application captures the changed original");
+ }
+ {
+  reset();
+  gameplay_available=false;
+  auto target=ObjectID{42};
+  auto effect=TagID{9};
+  auto player=PlayerID{3};
+  auto source=ObjectID{99};
+  float native_multiplier=2.0F;
+  const auto reads=memory_reads;
+  check(spartan_damage(target,effect,native_multiplier,player,source) && native_multiplier==2.0F,
+        "damage hook leaves native damage intact once session eligibility changes");
+  check(memory_reads==reads,"blocked session damage does not inspect effect tags");
+  gameplay_available=true;
+ }
  {
   const auto books=books_spartan();
   auto custom=custom_spartan(books);

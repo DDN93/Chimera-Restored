@@ -56,9 +56,13 @@ namespace Chimera::SettingsPanels {
         return valid_map && alive && ((type==0 && server==0) ||
             (type==1 && server==2 && roster_valid && players==1));
     }
-    // Map type and connection state are independent: menus and hosted/remote
-    // multiplayer never dispatch cheats through this panel.
+    // Keep campaign-only operations, such as teleport, separate.
     inline bool cheats_allowed(bool valid_map,int map_type,int server_kind,bool player_alive) noexcept {
         return valid_map && map_type==0 && server_kind==0 && player_alive;
+    }
+    inline bool solo_lan_allowed(bool valid_map,int map_type,int server_kind,bool private_host,
+                                 bool local_listed,unsigned players,unsigned reported_players) noexcept {
+        return valid_map && map_type==1 && server_kind==2 && private_host && local_listed &&
+            players==1 && reported_players==1;
     }
 }

@@ -18,14 +18,14 @@ int main() {
         for(double panel_height:{l.minimum_height(),l.minimum_height()+28,height}) {
             for(unsigned row=0;row<l.properties;++row) {
                 require(l.property_y(row)>=l.property_top,"row starts in property region");
-                require(l.property_y(row)+l.row_height<l.status_y(panel_height),"every property visible above footer");
+                require(l.property_y(row)+l.row_height<Footer::status_y(panel_height),"every property visible above footer");
                 if(row)require(l.property_y(row-1)+l.row_height<l.property_y(row),"adjacent number hitboxes do not overlap");
                 const double center=l.property_y(row)+l.row_height/2;
                 require(std::abs(from_screen(to_screen(center))-center)<1e-9,"drawn property center maps back to same hit target");
             }
-            require(l.status_y(panel_height)+17<l.help_y(panel_height),"status and localized help do not overlap");
-            require(l.help_y(panel_height)+17<l.actions_y(panel_height),"localized help and save actions do not overlap");
-            require(l.actions_y(panel_height)+18<=panel_height-8,"save actions inside panel");
+            require(Footer::status_y(panel_height)+17<Footer::help_y(panel_height),"status and localized help do not overlap");
+            require(Footer::help_y(panel_height)+17<Footer::actions_y(panel_height),"localized help and save actions do not overlap");
+            require(Footer::actions_y(panel_height)+18<=panel_height-8,"save actions inside panel");
         }
         for(double aspect:{4.0/3,16.0/9,21.0/9}) {
             const auto viewport=from_screen(480*aspect);
@@ -35,6 +35,9 @@ int main() {
                 require(l.number_left+l.number_width<l.slider_left,"numbers clear slider hitboxes");
                 require(l.slider_right(width)-l.slider_left>=200,"usable slider travel at minimum width");
                 require(l.slider_right(width)<width,"slider stays inside panel");
+                require(Footer::left(2,width)+Footer::width(width)<=width-18,"shared footer clears the resize grip");
+                for(unsigned column:{0,1})require(Footer::left(column,width)+Footer::width(width)<Footer::left(column+1,width),
+                    "footer action hitboxes are separated");
                 for(unsigned row=0;row<l.properties;++row) {
                     const double sx=to_screen(l.slider_left+(l.slider_right(width)-l.slider_left)*.5);
                     require(std::abs(from_screen(sx)-(l.slider_left+l.slider_right(width))*.5)<1e-9,"slider midpoint inverse transform");

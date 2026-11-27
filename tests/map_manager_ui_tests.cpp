@@ -6,6 +6,7 @@
 #include "../source/chimera/src/chimera/font_categories/panel_input.hpp"
 #include "../source/chimera/src/map_downloader/map_manager.hpp"
 #include <iostream>
+#include <limits>
 #include <array>
 #include <set>
 #include <stdexcept>
@@ -49,24 +50,47 @@ int main() {
             std::set<unsigned> seen;std::size_t page=0;
             for(unsigned attempts=0;attempts<=count;++attempts) {
                 for(unsigned row=0;row<visible&&page+row<count;++row)seen.insert(static_cast<unsigned>(page+row));
-                const auto next=next_page(page,count,visible);if(next==page)break;
+                const auto next=scroll_rows(page,count,visible,visible);if(next==page)break;
                 check(next>page&&next<count,"next page stays within actual row data");page=next;
             }
             check(seen.size()==count,"all filtered entries accessible through bounded pages");
             check(clamp_page(10000,count,visible)==page,"snapshot shrink clamps to a valid final page");
-            while(page){const auto old=page;page=previous_page(page,visible);check(page<old,"previous page terminates at zero");}
+            while(page){const auto old=page;page=scroll_rows(page,count,visible,-static_cast<int>(visible));check(page<old,"Page Up terminates at zero");}
         }
-        check(clamp_page(2,0,0)==0&&next_page(0,8,0)==0,"empty and zero-row bounds safe");
+        check(clamp_page(2,0,0)==0&&scroll_rows(0,8,0,3)==0,"empty and zero-row bounds safe");
         Chimera::FontCategories::PanelWheel wheel;
         wheel.add_delta(-60);check(wheel.take_rows()==0,"partial wheel turn waits");
         wheel.add_delta(-60);check(wheel.take_rows()==3&&wheel.take_rows()==0,"down scrolls once after a whole wheel notch");
         wheel.add_delta(250);check(wheel.take_rows()==-6,"multiple wheel notches scroll up together");
         wheel.add_delta(110);check(wheel.take_rows()==-3,"high resolution wheel retains remaining delta");
         wheel.add_delta(-32768);check(wheel.take_rows()==36,"wheel bursts are bounded");
+        int raw_mouse[]={42,-25,-120};
+        wheel.capture(raw_mouse[2]);
+        check(raw_mouse[0]==42&&raw_mouse[1]==-25&&raw_mouse[2]==0,"tap consumes only the relative wheel axis");
+        wheel.capture(raw_mouse[2]);
+        check(wheel.take_rows()==3&&wheel.take_rows()==0,"captured wheel report is delivered once");
+        wheel.add_delta(40);wheel.add_delta(std::numeric_limits<int>::max());
+        check(wheel.take_rows()==-36,"all native signed deltas saturate without integer overflow");
         check(scroll_rows(0,33,5,3)==3 && scroll_rows(3,33,5,-3)==0,"wheel scrolls by rows");
         check(scroll_rows(27,33,5,3)==28 && scroll_rows(28,33,5,3)==28,"last page fills its reserved rows");
         check(scroll_rows(28,33,12,-3)==18 && scroll_rows(5,3,12,3)==0,"resize or filter clamps, including short lists");
-        check(next_page(25,33,5)==28 && previous_page(3,5)==0,"page controls accept wheel offsets");
+        check(scroll_rows(25,33,5,5)==28 && scroll_rows(3,33,5,-5)==0,"keyboard page moves accept wheel offsets");
+        check(!scroll_bar(96,0,0,5).last && !scroll_bar(96,0,5,5).last && !scroll_bar(96,0,9,0).last,
+            "short and empty lists do not expose a scrollbar hitbox");
+        for(unsigned count:{2,5,19,33,20000})for(unsigned visible:{1,3,5,10,20}) {
+            const auto last=last_page(count,visible);
+            if(!last)continue;
+            for(const auto first:{std::size_t(0),last/2,last,last+5}) {
+                const auto bar=scroll_bar(96,first,count,visible);
+                check(bar.rows==visible && bar.last==last && bar.bottom==96+(visible-1)*row_pitch+row_height,
+                    "thumb uses the exact visible row span");
+                check(bar.thumb_top>=bar.top && bar.thumb_bottom()<=bar.bottom+1e-8 && bar.thumb_height>=8,
+                    "thumb stays visible and inside its track");
+                check(bar.first_at(bar.thumb_top)==std::min(first,last),"dragging a stationary thumb preserves its first row");
+                check(bar.first_at(-100)==0 && bar.first_at(10000)==last,"dragging beyond the track reaches both ends");
+                check(bar.first_at(bar.top+(bar.bottom-bar.top-bar.thumb_height)/2)>=last/2,"track midpoint maps to middle of the list");
+            }
+        }
         check(label("line1\nline2\t\r")=="line1 line2  ","remote labels cannot add controls or extra lines");
         check(label("ééé",3)=="é..."&&label("地圖目錄",4)=="地...","UTF-8 truncation preserves complete glyphs");
         check(label("abc",3)=="abc"&&label("abcd",3)=="abc...","labels bounded with explicit truncation");
@@ -81,6 +105,8 @@ int main() {
             check(visible>0&&visible<=maximum_rows,"all actionable rows fit their reserved IDs");
             check(first+(visible-1)*row_pitch+row_height+row_gap<=controls,"last visible row stays clear of actions");
             check(visible==maximum_rows||first+visible*row_pitch+row_height+row_gap>controls,"no extra row fits above actions");
+            const auto bar=scroll_bar(first,42,100,visible);
+            check(bar.bottom+row_gap<=controls && scroll_gutter>scroll_width,"scrollbar clears actions and row hitboxes");
         };
         for(bool compact:{false,true})for(double height=minimum_height(compact);height<=600;++height) {
             const auto local=content_layout(height);
@@ -113,7 +139,7 @@ int main() {
             const auto resized=clamp_page(99,13,large);
             check(resized<13&&resized+large>=13,"last page remains reachable after resize");
             const auto smaller=clamp_page(resized,13,small);
-            check(smaller<=resized && next_page(smaller,13,small)<13,"page remains valid when shrinking again");
+            check(smaller<=resized && scroll_rows(smaller,13,small,small)<13,"offset remains valid when shrinking again");
         }
         check(map_nav_tabs==5&&map_nav_columns==3,"five main sections use readable three-column navigation");
         for(double inner:{464.0,544.0,624.0}) {
@@ -130,7 +156,7 @@ int main() {
         }
         for(auto view:{View::Local,View::Catalog,View::Collections,View::Installed,View::Downloads,View::Settings}) {
             check(download_view(view)==(view==View::Catalog||view==View::Collections),"only catalog and collections belong to Download maps");
-            check(48+content_offset(view)>=(download_view(view)?96:72),"page controls clear all visible navigation rows");
+            check(48+content_offset(view)>=(download_view(view)?96:72),"section controls clear all visible navigation rows");
         }
         for(auto language:{"en","it","de","es","fr","jp","kr","tw"}) {
             check(std::string(MapManagerText::get(MapManagerText::LocalTab,language))=="Play maps"&&

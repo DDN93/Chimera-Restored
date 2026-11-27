@@ -60,6 +60,7 @@ namespace Chimera::SettingsPanels {
     bool undo_hud(std::string &status) noexcept;
     bool hud_ready() noexcept;
     bool campaign_available() noexcept;
+    bool gameplay_cheats_available() noexcept;
     // -1 means unavailable, 0/1 are read from Halo's actual builtin globals.
     int cheat_state(unsigned index) noexcept;
     bool toggle_cheat(unsigned index,std::string &status) noexcept;

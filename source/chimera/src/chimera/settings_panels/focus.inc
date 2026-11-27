@@ -81,11 +81,16 @@ namespace {
 
     void focus_restore_speed() noexcept {
         if(!focus_speed_owned || !world.ready) return;
+        const auto connection=server_type();
+        if(connection!=SERVER_NONE && connection!=SERVER_LOCAL) {
+            focus_speed_owned=false;
+            return;
+        }
         if(!focus_speed_matches(simulation_speed())) {
             // A script or another feature changed the speed since activation.
             focus_speed_owned = false;
         }
-        else if(server_type() == SERVER_NONE && GetTickCount64() >= focus_next_restore_attempt) {
+        else if(GetTickCount64() >= focus_next_restore_attempt) {
             focus_next_restore_attempt = GetTickCount64() + 100;
             if(set_speed(focus_previous_speed)) focus_speed_owned = false;
         }
@@ -182,7 +187,7 @@ void focus_update(bool blocked, bool foreground) noexcept {
     }
 
     const bool playable = foreground && !blocked && !game_paused() && !get_console_open() &&
-        campaign_available() && local_unit() && !free_camera() &&
+        gameplay_cheats_available() && !free_camera() &&
         (camera_type() == CAMERA_FIRST_PERSON || camera_type() == CAMERA_VEHICLE) &&
         !get_cinematic_globals().cinematic_in_progress;
     if(!playable) {

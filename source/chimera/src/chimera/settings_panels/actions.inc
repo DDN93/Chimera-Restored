@@ -16,6 +16,18 @@ namespace {
         auto *p=local_player();auto *o=local_unit();
         if(p && o)disable_camo(o->unit.flags,o->unit.active_camouflage,o->unit.active_camouflage_super_amount,p->invisibility_time);
     }
+    ObjectID camouflage_owner=ObjectID::null_id();
+    void restore_camouflage() {
+        const auto id=std::exchange(camouflage_owner,ObjectID::null_id());
+        if(id.is_null())return;
+        auto *player=local_player();
+        if(!player || player->object_id!=id || player->invisibility_time || !object_table_ready())return;
+        auto *object=ObjectTable::get_object_table().get_dynamic_object(id);
+        if(!object || object->object.type!=OBJECT_TYPE_BIPED)return;
+        auto &unit=static_cast<UnitDynamicObject *>(object)->unit;
+        if(unit.active_camouflage_super_amount==0)
+            disable_camo(unit.flags,unit.active_camouflage,unit.active_camouflage_super_amount,player->invisibility_time);
+    }
     bool copy_memory(const void *from,void *to,SIZE_T size) {
         SIZE_T got=0;return ReadProcessMemory(GetCurrentProcess(),from,to,size,&got) && got==size;
     }
@@ -31,14 +43,19 @@ namespace {
                     log("MAP_READY generation="+std::to_string(world.generation));
                 }
             }
-            if(world.ready){spartan_tick();spawn_step();spawn_diagnostics_tick();}
+            if(world.ready){refresh_cheat_session();spartan_tick();spawn_step();spawn_diagnostics_tick();}
             if(!world.ready || pending_action<0)return;
             const auto action=static_cast<unsigned>(std::exchange(pending_action,-1));
-            if(!campaign_available() || !local_unit()){action_result="Action cancelled: player/map changed";return;}
+            if(!gameplay_cheats_available()){action_result="Action cancelled: player or session changed";return;}
             if(action==0) {
                 auto *o=local_unit();const bool before=camouflage_state()>0;
                 clear_camouflage();
-                if(!before){o->unit.flags|=1U<<UNIT_DATUM_FLAGS_ACTIVE_CAMOUFLAGED_BIT;o->unit.active_camouflage=1.0F;}
+                camouflage_owner=ObjectID::null_id();
+                if(!before){
+                    o->unit.flags|=1U<<UNIT_DATUM_FLAGS_ACTIVE_CAMOUFLAGED_BIT;
+                    o->unit.active_camouflage=1.0F;
+                    if(solo_lan_session())camouflage_owner=local_player()->object_id;
+                }
                 action_result=before?"Camouflage OFF":"Camouflage ON";
                 log(action_result+" flags="+std::to_string(o->unit.flags)+" amount="+std::to_string(o->unit.active_camouflage));
             }
@@ -47,7 +64,7 @@ namespace {
     }
 }
 int camouflage_state() noexcept {
-    if(!campaign_available())return -1;
+    if(!gameplay_cheats_available())return -1;
     const auto *o=local_unit();const auto *p=local_player();
     return o && p?int((o->unit.flags&camo_mask)!=0 || p->invisibility_time>0):-1;
 }

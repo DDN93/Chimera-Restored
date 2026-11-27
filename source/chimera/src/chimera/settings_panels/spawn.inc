@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Included after local_unit/copy_memory. No work is scheduled while in multiplayer.
+// Included after local_unit/copy_memory. Batches stop when gameplay cheats become unavailable.
 struct SpawnItem {TagID tag;std::string name;};
 SpawnLedger spawn_ledger;
 std::vector<SpawnItem> spawn_batch;
@@ -127,7 +127,7 @@ struct PanelSpawnCreationEffect {
 void spawn_step() {
     if(!spawn_busy())return;
     const auto *unit=local_unit();
-    if(spawn_generation!=world.generation || !campaign_available() || !unit || !unit->object.parent_object_index.is_null()) {
+    if(spawn_generation!=world.generation || !gameplay_cheats_available() || !unit || !unit->object.parent_object_index.is_null()) {
         spawn_cancel();action_result="Spawn cancelled: player or map changed";return;
     }
     if(spawn_delay){--spawn_delay;return;}

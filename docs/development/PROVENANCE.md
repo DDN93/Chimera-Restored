@@ -10,19 +10,25 @@ This public snapshot captures that integrated working tree with its original
 production source bytes. The local archive retains the earlier commit history.
 
 The [source manifest](../../source-current-manifest.json) records the inputs
-for the x86 candidate with SHA-256
-`88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f`.
+for the 27 November 2026 PE32 i386 build with SHA-256
+`598c8bccf2f079bc6d9cdb78262694b5b525048cd87f7b45dff16004508845b6`.
 The [local input manifest](../../local-build-inputs.json) identifies the files
 needed from the matching local build snapshot. See [BUILD.md](../../BUILD.md).
 
-Native compilation, import verification, layout and configuration checks,
-GDI font measurements, and the installed map verification worker tests passed.
-The preceding F10 candidate was tested with Halo's main menu, Fonts, Visual,
-and the real signed collections feed. The fixed row count observed by the
-tester led to the current adaptive lists. Final gameplay checks of the new
-layout and Verify all are pending. SAPP and FractumSeraph transport tests
-refer to earlier builds and their own test conditions. See the build guide
-for standalone checks that can be run with this snapshot.
+- **Compilation** succeeded with MSYS2 MINGW32. The complete compiler manifest
+  covers 931 files. The PE format and the 13 imports were verified.
+- **Automatic checks** passed for cheat eligibility and restoration, spawn,
+  Spartan profiles and shields, Slow motion, settings, and localized panel
+  layout and GDI text metrics. The preceding revision's automatic checks
+  covered the x86 wheel trampoline, the installed map verification worker,
+  the signed catalog and payload validation.
+- **Assisted gameplay** in English Individual confirmed cheats in a solo
+  hosted LAN match. The log recorded Deathless and Super jump activation.
+  The rollback matched all 240 file hashes and the 84-directory inventory.
+  The second-player transition was exercised in the automatic fixtures.
+- **Earlier gameplay** on build `7755b69e` confirmed physical wheel scrolling,
+  dragging the scrollbar and using the controls in the bottom row. The live
+  signed feed and selected P2P and SAPP tests also used earlier binaries.
 
 The restoration overlays under `main_menu_labels` contain project-created
 vector-derived lettering and scalar compatibility references. The

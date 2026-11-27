@@ -20,7 +20,7 @@ Tag tags[]={{ID{2},1,scenery.data(),path},{ID{3},2,collision_data.data()},{ID{4}
 bool campaign=true,on_player=true,freecam=false,ray_hit=true;int ray_type=3;unsigned damage_calls=0;
 float native_damage=.5F;
 SpartanConfig config=books_spartan();
-bool campaign_available(){return campaign;}Object *local_unit(){return &player;}
+bool gameplay_cheats_available(){return campaign;}Object *local_unit(){return &player;}
 struct Player {ID object_id{1};} local;
 Player *local_player(){return &local;}ID get_client_player_id(){return ID{9};}
 SpartanConfig runtime_spartan(){return effective_spartan(config,config.overshield.enabled);}

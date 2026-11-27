@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
     bool spartan_damage(ObjectID &target,TagID &effect,float &multiplier,PlayerID &player,ObjectID &source) {
         DamageTimer timing;
-        if(spartan_config.mode==SpartanMode::Original || !campaign_available() || !std::isfinite(multiplier) || multiplier<0)return true;
+        if(spartan_config.mode==SpartanMode::Original || !gameplay_cheats_available() || !std::isfinite(multiplier) || multiplier<0)return true;
         const auto *local=local_player();
         if(!local || local->object_id.is_null())return true;
         const bool to_player=target==local->object_id;

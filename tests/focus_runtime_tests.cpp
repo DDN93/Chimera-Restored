@@ -14,11 +14,12 @@ namespace Chimera::SettingsPanels {
     constexpr int VK_CONTROL = 0x11, VK_SHIFT = 0x10, VK_MENU = 0x12;
     constexpr int VK_LWIN = 0x5B, VK_RWIN = 0x5C;
     constexpr int VK_LBUTTON = 0x01, VK_ESCAPE = 0x1B, VK_F10 = 0x79;
-    constexpr int CAMERA_FIRST_PERSON = 0, CAMERA_VEHICLE = 1, SERVER_NONE = 0;
+    constexpr int CAMERA_FIRST_PERSON = 0, CAMERA_VEHICLE = 1, SERVER_NONE = 0, SERVER_LOCAL = 2;
     struct { bool ready = true; } world;
     struct { bool cinematic_in_progress = false; } cinematic;
     bool initialized = true, paused = false, console = false, alive = true;
     bool flying = false, campaign = true, held = false, reject_speed = false;
+    bool solo_lan=false;
     std::array<bool, 256> keyboard{};
     int connection = SERVER_NONE, writes = 0;
     ULONGLONG clock_ms = 100;
@@ -52,8 +53,9 @@ namespace Chimera::SettingsPanels {
     }
     bool game_paused() noexcept { return paused; }
     bool get_console_open() noexcept { return console; }
-    bool campaign_available() noexcept { return campaign && connection == SERVER_NONE; }
-    bool local_unit() noexcept { return alive; }
+    bool gameplay_cheats_available() noexcept {
+        return alive && ((campaign && connection==SERVER_NONE) || (solo_lan && connection==SERVER_LOCAL));
+    }
     bool free_camera() noexcept { return flying; }
     int camera_type() noexcept { return CAMERA_FIRST_PERSON; }
     const auto &get_cinematic_globals() noexcept { return cinematic; }
@@ -111,6 +113,7 @@ void fresh() {
     mixer_calls = 0;
     hud_visibility = 1;
     world.ready = alive = campaign = true;
+    solo_lan=false;
     paused = console = flying = reject_speed = cinematic.cinematic_in_progress = false;
     keyboard.fill(false);
     connection = SERVER_NONE;
@@ -381,9 +384,25 @@ int main(int argc, char **argv) {
     step(1, true);
     check(!focus_active() && near(speed, 1.5F) && writes == 1, "external speed change is preserved");
     fresh();
-    connection = 2;
+    connection = SERVER_LOCAL;
     step(1, true);
-    check(writes == 0 && !focus_active(), "multiplayer cannot start Focus");
+    check(writes == 0 && !focus_active(), "shared LAN cannot start Focus");
+    fresh();
+    campaign=false;
+    connection=SERVER_LOCAL;
+    solo_lan=true;
+    speed=1.2F;
+    step(1,true);
+    check(focus_active() && near(speed,.9F),"solo LAN can start Focus over the existing simulation speed");
+    solo_lan=false;
+    step(1,true);
+    check(!focus_active() && near(speed,1.2F),"peer arrival restores the old speed of the local host");
+    fresh();
+    step(1,true);
+    connection=1;
+    const auto remote_writes=writes;
+    step(1,true);
+    check(!focus_active() && writes==remote_writes && !focus_speed_owned,"remote transition forgets the old speed lease without a write");
     for(int key : {0xA0, 0xA2}) {
         fresh();
         keyboard[key] = true;

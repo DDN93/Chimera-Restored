@@ -14,9 +14,14 @@ int main() {
         VisualLayout::margin_y,VisualLayout::hud_options,VisualLayout::widescreen_heading,VisualLayout::widescreen,
         VisualLayout::fov_heading,VisualLayout::fov_number,VisualLayout::fov_modes,VisualLayout::weapon_fov};
     for(unsigned row=1;row<std::size(hud_rows);++row)assert(hud_rows[row-1]+18<=hud_rows[row]);
-    assert(hud_rows[0]>46+18 && hud_rows[std::size(hud_rows)-1]+18<=VisualLayout::minimum_height(true)-40);
-    assert(VisualLayout::fps_options+18<=VisualLayout::fps_number &&
-        VisualLayout::fps_number+18<=VisualLayout::minimum_height(false)-40);
+    assert(hud_rows[0]>VisualLayout::tabs+18 && hud_rows[std::size(hud_rows)-1]+18<Footer::status_y(VisualLayout::minimum_height(true)));
+    assert(VisualLayout::fps_options>VisualLayout::tabs+18 && VisualLayout::fps_options+18<=VisualLayout::fps_number &&
+        VisualLayout::fps_number+18<Footer::status_y(VisualLayout::minimum_height(false)));
+    for(bool hud:{false,true})for(double height:{VisualLayout::minimum_height(hud),480.0,600.0}) {
+        assert(Footer::status_y(height)+17<Footer::help_y(height));
+        assert(Footer::help_y(height)+17<Footer::actions_y(height));
+        assert(Footer::actions_y(height)+18<height);
+    }
     const auto linear=[](std::uint32_t byte) {
         const auto channel=byte/255.0;
         return channel<=.04045?channel/12.92:std::pow((channel+.055)/1.055,2.4);

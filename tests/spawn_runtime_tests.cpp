@@ -43,10 +43,10 @@ struct ObjectTable {
 ObjectTable &ObjectTable::get_object_table(){return table;}
 ULONGLONG clock_ms=10000;
 ULONGLONG GetTickCount64(){return clock_ms;}
-bool alive=true,campaign=true;
+bool alive=true,gameplay_available=true;
 Obj actor;
 Obj *local_unit(){return alive?&actor:nullptr;}
-bool campaign_available(){return campaign;}
+bool gameplay_cheats_available(){return gameplay_available && alive;}
 TagDataHeader &get_tag_data_header(){return header;}
 const void *get_tag_data_address(){return &header;}
 bool copy_memory(const void *from,void *to,std::size_t size){if(!from)return false;std::memcpy(to,from,size);return true;}
@@ -71,7 +71,7 @@ unsigned checks=0;
 void check(bool ok,const char *why){++checks;if(!ok){std::cerr<<why<<'\n';std::exit(1);}}
 void setup() {
     static_assert(sizeof(void*)==4);
-    spawn_forget();table={};actor={};alive=campaign=true;create_calls=0;events.clear();clock_ms+=10000;world.generation=1;header={};
+    spawn_forget();table={};actor={};alive=gameplay_available=true;create_calls=0;events.clear();clock_ms+=10000;world.generation=1;header={};
     for(unsigned i=0;i<tags.size();++i) {
         data[i].fill({});paths[i].fill(0);TagID id;id.whole_id=0x12340000+i;
         tags[i]={TAG_CLASS_GLOBALS,id,paths[i].data(),data[i].data()};
@@ -117,7 +117,10 @@ int main() {
     setup();spawn_loaded(3);spawn_step();spawn_cancel();check(create_calls==1 && !spawn_busy(),"checkpoint cancels pending batch");
     check(spawn_ledger.count(SpawnKind::Vehicle)==1,"checkpoint cannot erase ownership budget");
     auto old=table.ids[0];table.ids[0].index.id++;spawn_prune();check(spawn_ledger.count(SpawnKind::Vehicle)==0,"salted recycled slot is pruned");
-    setup();spawn_loaded(1);campaign=false;spawn_step();check(create_calls==0 && !spawn_busy(),"no queued spawn in multiplayer");
+    setup();spawn_loaded(1);gameplay_available=false;spawn_step();check(create_calls==0 && !spawn_busy(),"disallowed session cannot start a queued batch");
+    setup();spawn_loaded(1);spawn_step();gameplay_available=false;spawn_step();
+    check(create_calls==1 && !spawn_busy() && spawn_ledger.count(SpawnKind::Weapon)==1,
+        "peer arrival cancels queued spawns while completed creations retain their receipts");
     setup();spawn_loaded(1);++world.generation;spawn_step();check(create_calls==0 && !spawn_busy(),"old map cannot finish queued spawn");
     setup();spawn_loaded(1);alive=false;spawn_step();check(create_calls==0,"dead player cancels spawn");
     setup();actor.object.parent_object_index.whole_id=3;spawn_loaded(3);check(!spawn_busy(),"inside vehicle request denied");

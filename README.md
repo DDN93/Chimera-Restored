@@ -7,13 +7,18 @@ and adds localized controls, campaign options and a map manager.
 - **Fonts** offers seven live adjustments, language presets, font matching
   and a comparison with the game's typefaces. Help and context use the
   language of the game in all eight supported editions.
-- **Visual** exposes FOV, widescreen, safe zones and frame rate controls.
-- **Cheats** organizes the general campaign options, Spartan profiles, camera
-  controls and remappable slow motion into separate pages.
+- **Visual** groups margins, widescreen and FOV under HUD, and frame rate
+  controls under Frame rate. Fonts and Visual use a common Save, Reload and
+  Undo row at the bottom of the panel.
+- **Cheats** organizes General, Spartan profiles, camera controls and
+  remappable slow motion into separate pages. They are available in campaign
+  and in a private LAN match with you as the only player on your own host.
+  Teleport and `map_name` are reserved for campaign.
 - **Maps** groups map playback, downloads, installed files, the queue and P2P
-  sharing. Lists fit the current panel height. Collections provide ordered
-  campaign and Firefight map lists and check the exact version before download.
-  Verify all checks the installed gameplay maps in both folders in the background.
+  sharing. Lists fit the current panel height and respond to the mouse wheel,
+  a draggable scrollbar and Page Up/Page Down. Verify all checks maps in both
+  local map folders in the background. Collections provide ordered campaign
+  and Firefight lists and check the exact version of each map before download.
 - The [signed collections catalog](https://github.com/DDN93/chimera-map-collections)
   refreshes over HTTPS and retains a verified copy for offline use. The map
   author supplies the scripts that govern campaign progression.

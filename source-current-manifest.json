@@ -1,6 +1,6 @@
 {
-  "dll_sha256": "1e7482b2343ca53cad9b65dce01cf98897c21400c91905e32a4897000541d8ad",
-  "kind": "Mouse wheel navigation, button roles, and Visual HUD/FPS sections",
+  "dll_sha256": "598c8bccf2f079bc6d9cdb78262694b5b525048cd87f7b45dff16004508845b6",
+  "kind": "Gameplay cheats in a solo private LAN listen host",
   "schema_version": 1,
   "source_files": [
     {
@@ -1441,7 +1441,7 @@
     },
     {
       "path": "src/chimera/font_categories/cheats_text.hpp",
-      "sha256": "576864ae134912383a98ae220e781467a7ab6015de4a9ebcfc3e2749a8c93e8a"
+      "sha256": "5e8f155b4e7ed7cc3a553ef88a4631e755684c66918c3d47ac3bd4d21de60782"
     },
     {
       "path": "src/chimera/font_categories/config.cpp",
@@ -1449,7 +1449,7 @@
     },
     {
       "path": "src/chimera/font_categories/editor.cpp",
-      "sha256": "d413b1e00b49fdcb3683a86887884524819870ca19247a2f1c7e0146c1cf15a1"
+      "sha256": "126e0e3129caa32e3cfac4775edf43ed56e86fc94e1ac494ab46519973a88559"
     },
     {
       "path": "src/chimera/font_categories/editor.hpp",
@@ -1457,7 +1457,7 @@
     },
     {
       "path": "src/chimera/font_categories/extra_panels.inc",
-      "sha256": "e142e73468c0c353a1d0abef3742619ec939043a413224ea39d89923c42ef21e"
+      "sha256": "d6b5a66decf75d568d4281788fe9c30b984bd3373a4c59659babc768c06ac27f"
     },
     {
       "path": "src/chimera/font_categories/focus_hud.hpp",
@@ -1465,7 +1465,7 @@
     },
     {
       "path": "src/chimera/font_categories/focus_text.hpp",
-      "sha256": "b74ef9ec9d9052e605cac66a5de760503752b01ebc31337af606f957f4d6a3ee"
+      "sha256": "a6fdffc5d421fd2ddc89606d2449d763ad1de91f42516263fac4b05d85198e30"
     },
     {
       "path": "src/chimera/font_categories/font_categories.cpp",
@@ -1505,11 +1505,11 @@
     },
     {
       "path": "src/chimera/font_categories/map_manager_panel_draw.inc",
-      "sha256": "4dd377fceb69bd2d5fcb1fe6b3356eb3b9f55f56f7fc8006fff820286f634676"
+      "sha256": "e17d0194c6a280677475c15b884d1565f258f632bf9dfa25b6fcba1806f7465d"
     },
     {
       "path": "src/chimera/font_categories/map_manager_panel_state.inc",
-      "sha256": "2312c9a2498a4fcb5489e196ad1873bed811603244c4e3a7bf4ab1cc26467d42"
+      "sha256": "ecd0c0e8db4d2cb68bfb5b509afc64339595a010bbc1503f625e52c4f265659f"
     },
     {
       "path": "src/chimera/font_categories/map_manager_search_input.inc",
@@ -1521,15 +1521,15 @@
     },
     {
       "path": "src/chimera/font_categories/panel_help.hpp",
-      "sha256": "f03a677a422727cdff081acb0fb9cc8876c64e293927df82f690e03e8b742ffa"
+      "sha256": "27d155e87e5e641660b6404373f23854842855b0782f57e404bf05e8e20cb365"
     },
     {
       "path": "src/chimera/font_categories/panel_input.hpp",
-      "sha256": "7948547afd18e37919c62fcd650a8dc4e063e25538f89f491955839ddf4d7863"
+      "sha256": "4fc3d87fd39d11b1fd7cd82826a67077cbb808a77782a8d776ee8ca05533dfc3"
     },
     {
       "path": "src/chimera/font_categories/panel_layout.hpp",
-      "sha256": "ab838d70e3e38789deb65e5b387a9c9b592e04d4b52fc9b3bdbaab31e8b7525a"
+      "sha256": "42fbf22666b2ce97d096a8e0ec00d8c46de9e888efd645bc0a4012be1fc04c83"
     },
     {
       "path": "src/chimera/font_categories/presets.cpp",
@@ -2909,7 +2909,11 @@
     },
     {
       "path": "src/chimera/settings_panels/actions.inc",
-      "sha256": "be566d64bcd4b629065e5a78e6387e1740cb239a9fbe5a412208aac79bac0ba2"
+      "sha256": "23ad86c75df8287864e2a63710986fa7be0cd44f93e36264578fad9eb5bbbca3"
+    },
+    {
+      "path": "src/chimera/settings_panels/cheat_session.inc",
+      "sha256": "62e06f6cef527097812da223892ad3e9ee3dd04471f0bf1653aae4d235beb636"
     },
     {
       "path": "src/chimera/settings_panels/config.cpp",
@@ -2937,15 +2941,15 @@
     },
     {
       "path": "src/chimera/settings_panels/exploration.inc",
-      "sha256": "cbca3069a170470d66d121922b4712e97fa8b9ad57af61150452f5f384fa60ad"
+      "sha256": "74679ea6330f67269d6a8558c57d22c7c36cef1d3237107cb2ad74c38bfab1ad"
     },
     {
       "path": "src/chimera/settings_panels/exploration_help.hpp",
-      "sha256": "3f01c600f1d50bd0f64da0131488e4db1c53de82a2bb9aa0f99d795be17b0d46"
+      "sha256": "edba5179383a517bf4ddbd50e9d00ae1796a9bfb9fef0c456b95eea68925ce68"
     },
     {
       "path": "src/chimera/settings_panels/focus.inc",
-      "sha256": "bea7507cb8bf2f8a452ea3d73c3a0c2d5c21d1ad66739a9ae461a0cfca067f70"
+      "sha256": "41781c7d92a2ee399824ebb0489dd92400a4fb3d87999aca7f06ad693cb8cee4"
     },
     {
       "path": "src/chimera/settings_panels/focus_audio.cpp",
@@ -2969,7 +2973,7 @@
     },
     {
       "path": "src/chimera/settings_panels/help.hpp",
-      "sha256": "3360694908dc967fc6b80600925be0ec5cf7024a5e242c7b291b17d530f78376"
+      "sha256": "9a60f99dac540ae58a9c8b4fcb734717aeee038a885e013a54aca83685663bfc"
     },
     {
       "path": "src/chimera/settings_panels/input_signature.hpp",
@@ -2981,7 +2985,7 @@
     },
     {
       "path": "src/chimera/settings_panels/map_manager_layout.hpp",
-      "sha256": "a597eee3dea436e4c98f528bebdc6b35692e08c9036c0975602dca68d7cb42fb"
+      "sha256": "3fd40c5a47ba7403d5d7defac59c55c71f0e83603fef807e951ecc5c2954d89d"
     },
     {
       "path": "src/chimera/settings_panels/map_manager_text.hpp",
@@ -2989,31 +2993,31 @@
     },
     {
       "path": "src/chimera/settings_panels/model.hpp",
-      "sha256": "80b9c6a5d577a52cb8239982bb7cc129742aceb440654a7a9b9644074f4207df"
+      "sha256": "e455aeccc7dbdda04bfbae3e8e0a04f79cce95ff2a378ac1bbcc1b78cea82162"
     },
     {
       "path": "src/chimera/settings_panels/runtime.cpp",
-      "sha256": "be0dbbfa24428d907a8812cf70e61b80b08137ceb56f4db3e20aeb78621e7607"
+      "sha256": "7d12a23158d9819baefba1be92d71427f403048a8404ff82d22e90bc28e1fbc9"
     },
     {
       "path": "src/chimera/settings_panels/runtime.hpp",
-      "sha256": "dd6182cabb765960ab27d7bb4da05681ce7dfc2af5c659b54c08d3cea4c696fb"
+      "sha256": "b8def5a230d0cc58880e7d338c10333404c43d58177b636079d001c19a7ae868"
     },
     {
       "path": "src/chimera/settings_panels/spartan.inc",
-      "sha256": "2ac9aba290fb2c809cf16cd1202101057d7851cb526e2752551239c5c343a3f8"
+      "sha256": "c6b4b8eb1f3022853e65c08c2abbfe838a362807fa248155986cc31a9d70826f"
     },
     {
       "path": "src/chimera/settings_panels/spartan_contact.inc",
-      "sha256": "adcc80706566dbeb0d5a8966534d2a88abc5420561132bdb4a5873c82403c7bd"
+      "sha256": "068e8eadc4a64b7bb95df47ce4d358ac601c81d3a6080ad46754b0b22c2889fc"
     },
     {
       "path": "src/chimera/settings_panels/spartan_damage.inc",
-      "sha256": "afb87eba9e566eabe1157ca2c390ecadbd2729bd76688cc766cec5bcd0947bd0"
+      "sha256": "7f097348d21e6da4d039135c37d2eb4bb32b5d0b4240b6567b3fe71f4317a0be"
     },
     {
       "path": "src/chimera/settings_panels/spartan_help.hpp",
-      "sha256": "a64ad029ea38cd38e97433b80c37c14b8e744ab2ee2536bc4bc91b31df34f116"
+      "sha256": "669128e5d064c8f16dd2efd1c335c312a6cc76925e3acfb40b5f4c1b245f60f3"
     },
     {
       "path": "src/chimera/settings_panels/spartan_impact.inc",
@@ -3021,11 +3025,11 @@
     },
     {
       "path": "src/chimera/settings_panels/spartan_model.hpp",
-      "sha256": "23a8e07b7ebfee530a8aecf6822b52c1c9787400456f67b2e59da4726a623640"
+      "sha256": "b2f0cd35e1d460594ff5a9999bca23e84c22c20c756b63eef3deec15b52a7ba9"
     },
     {
       "path": "src/chimera/settings_panels/spartan_shield.inc",
-      "sha256": "86c224a2c504e5a72ce67964af9d967f7a1745a2f9fbde29cee08c789031c1f3"
+      "sha256": "feba54a46d1a871ab4ee6cfef768c4626d58b57e9edd6ae275ca816ff4330714"
     },
     {
       "path": "src/chimera/settings_panels/spartan_shield_model.hpp",
@@ -3033,7 +3037,7 @@
     },
     {
       "path": "src/chimera/settings_panels/spawn.inc",
-      "sha256": "b0b6e8faa74a1e33623999df9306d7bc3deb8bc88e92670fca87677ae20ed5b9"
+      "sha256": "5a8557777f0aac8b4381bfac7aa12379723544ea3cda4e7b705cd257ac6f7ff7"
     },
     {
       "path": "src/chimera/settings_panels/spawn_diagnostics.inc",
@@ -3073,7 +3077,7 @@
     },
     {
       "path": "src/chimera/signature/signature.cpp",
-      "sha256": "c3f134d0979eb8f137b853e905cea5f2c33b88b8b771adebf839a0d529b21902"
+      "sha256": "7b8f75ba043c06b80984a0c846857a48e29ba2ca87474b73c2268bee50fec8f7"
     },
     {
       "path": "src/chimera/signature/signature.hpp",
@@ -3724,5 +3728,5 @@
       "sha256": "3836ec51b142f0068348d2d02d449af2655d3db82257adc9d35890be5f0bc583"
     }
   ],
-  "base_dll_sha256": "88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f"
+  "base_dll_sha256": "7755b69e06ba649aae1de22c8eabde7b6477c3e5caf704a789cf67526a3ec965"
 }

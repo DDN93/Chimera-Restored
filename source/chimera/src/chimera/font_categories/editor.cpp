@@ -48,7 +48,6 @@
 #include "../text_calibration/render.hpp"
 #include "../text_calibration/widget_bridge.hpp"
 #include <windows.h>
-#include <windowsx.h>
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -74,7 +73,7 @@ namespace {
     constexpr unsigned property_count=static_cast<unsigned>(Property::Count);
     enum Action { Save=1,Cancel,ToggleMode,Reload,ToggleEnabled,PreviousCategory,NextCategory,
                   ToggleCategory,RestoreCategory,Family,Header,Compact,NextProperty,Resize,ScrollUp,ScrollDown,ScrollThumb,
-                  ToggleHighlight,ExportPreset,ApplyFamily,CloseFamily,FamilyPageUp,FamilyPageDown,MatchFont,MatchAllFonts,
+                  ToggleHighlight,ExportPreset,ApplyFamily,CloseFamily,ListScroll,MatchFont,MatchAllFonts,
                   FontGame,FontReplacement,FontManual,FontPreset,
                   TabFonts=40,TabHud,TabCheats,HudPC,HudRestored,HudXbox,HudManual,HudGuides,CheatsOff,
                   NumberBase=100,SliderBase=200,FamilyRowBase=300,CheatToggleBase=500,CheatActionBase=520,
@@ -82,9 +81,9 @@ namespace {
                   FocusAudioToggle,FocusVignetteToggle,FocusWorldAudioToggle,
                   CheatsGeneral=681,CheatsSpartan,CheatsCamera,CheatsSlowMotion,
                   TabContent=690,ContentCampaigns=700,ContentFirefight,ContentLevels,ContentRefresh,ContentBack,
-                  ContentPrevious,ContentNext,ContentLoad,ContentFonts,ContentRowBase=720,
+                  ContentLoad,ContentFonts,ContentRowBase=720,
                   ManagerLocal=800,ManagerCatalog,ManagerDownloads,ManagerSettings,ManagerFilter,ManagerRefresh,
-                  ManagerPrevious,ManagerNext,ManagerDownload,ManagerCancel,ManagerRetry,ManagerP2P,ManagerRowBase=860 };
+                  ManagerDownload,ManagerCancel,ManagerRetry,ManagerP2P,ManagerRowBase=860 };
     constexpr int ManagerSearch=830,ManagerSort=831,ManagerClearSelection=832;
     constexpr int ManagerInstalled=833,ManagerVerify=834,ManagerRemove=835,ManagerShare=836,ManagerSharing=837,
         ManagerPause=838,ManagerResume=839,ManagerPriority=840;
@@ -134,8 +133,7 @@ namespace {
             case ScrollUp:return PanelHelp::get(Key::Scroll,language);
             case ScrollDown:return PanelHelp::get(Key::Scroll,language);
             case ScrollThumb:return PanelHelp::get(Key::Scroll,language);
-            case FamilyPageUp:return PanelHelp::get(Key::ScrollFonts,language);
-            case FamilyPageDown:return PanelHelp::get(Key::ScrollFonts,language);
+            case ListScroll:return PanelHelp::get(Key::ScrollList,language);
             default:return nullptr;
         }
     }
@@ -146,6 +144,9 @@ namespace {
         std::vector<Control> controls;
         Rect wheel_bounds{};
         PanelWheel wheel;
+        SettingsPanels::MapManagerUI::ScrollBar list_scroll;
+        double list_grab=0;
+        bool list_drag=false;
         std::string status,number;
         std::wstring family;
         std::vector<std::wstring> font_names;
@@ -179,33 +180,23 @@ namespace {
     }
     double virtual_width() noexcept { return r.height?r.width*480.0/r.height:640; }
     double layout_width() noexcept {return PanelLayout::from_screen(virtual_width());}
-    HHOOK panel_wheel_hook=nullptr;
-    LRESULT CALLBACK panel_wheel_message(int code,WPARAM mode,LPARAM value) noexcept {
-        if(code==HC_ACTION && mode==PM_REMOVE) {
-            auto &message=*reinterpret_cast<MSG *>(value);
-            const auto bounds=r.wheel_bounds;
-            if(message.message==WM_MOUSEWHEEL && r.open && r.input_safe && !r.controls.empty() &&
-                !r.panel_drag && !r.panel_resize && r.slider<0 && bounds.right>bounds.left &&
-                message.hwnd==GetForegroundWindow()) {
-                POINT pointer{GET_X_LPARAM(message.lParam),GET_Y_LPARAM(message.lParam)};
-                RECT client{};
-                if(ScreenToClient(message.hwnd,&pointer) && GetClientRect(message.hwnd,&client) &&
-                    client.right>0 && client.bottom>0 &&
-                    inside(bounds,pointer.x*layout_width()/client.right,pointer.y*PanelLayout::height/client.bottom)) {
-                    r.wheel.add_delta(GET_WHEEL_DELTA_WPARAM(message.wParam));
-                    message.message=WM_NULL;
-                }
-            }
-        }
-        return CallNextHookEx(nullptr,code,mode,value);
-    }
-    void start_panel_wheel(HWND window) noexcept {
-        // Keep the hook on the panel's own window thread.
-        const auto thread=GetWindowThreadProcessId(window,nullptr);
-        if(thread==GetCurrentThreadId() && !panel_wheel_hook)
-            panel_wheel_hook=SetWindowsHookExW(WH_GETMESSAGE,panel_wheel_message,nullptr,thread);
-    }
     bool gameplay_input_owned=false,map_picker=false,map_confirm=false,camera_picker=false,spartan_picker=false,overshield_picker=false,slow_motion_picker=false;
+    // The converter's first argument is passed in ECX by Halo. This tap runs
+    // once per successful report, before Halo divides the wheel delta.
+    void __attribute__((fastcall)) capture_panel_wheel(int *relative_axes) noexcept {
+        if(!relative_axes[2] || !r.open || !r.input_safe || !foreground())return;
+        // The panel owns mouse input while it is open. The preframe applies
+        // the delta only over the painted list, using the same pointer as clicks.
+        r.wheel.capture(relative_axes[2]);
+    }
+    void install_panel_wheel_hook() {
+        if(auto *entry=get_chimera().get_signature("panel_mouse_state_sig").data()) {
+            static Hook hook;
+            // Leave the first mov in place. The trampoline preserves its EAX
+            // result and ECX, and relocates push ebx/push ebp/mov ebp,[esp+12].
+            write_jmp_call(entry+2,hook,reinterpret_cast<const void *>(capture_panel_wheel));
+        }
+    }
     bool controls_hook_ready=false;
     using ControlsUpdate=std::uint32_t (*)();
     ControlsUpdate native_controls_update=nullptr;
@@ -372,8 +363,7 @@ namespace {
         SettingsPanels::save_spartan_custom(r.status);
         r.highlights.clear();
         r.open=false;r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=r.numeric=-1;r.family_input=false;
-        if(panel_wheel_hook)UnhookWindowsHookEx(std::exchange(panel_wheel_hook,nullptr));
-        r.wheel={};r.wheel_bounds={};
+        r.wheel={};r.wheel_bounds={};r.list_scroll={};r.list_drag=false;
         r.family_select_all=r.focus_capture=false;r.controls.clear();r.drain=2;release_gameplay_input();
     }
     void block_gameplay_tick() {
@@ -674,7 +664,7 @@ namespace {
         return true;
     }
     void action(int id) {
-        r.wheel={};
+        r.wheel={};r.list_drag=false;
         if(r.focus_capture && id!=FocusAssign) {
             r.focus_capture=false;
             r.status=focus_text(FocusText::Cancelled);
@@ -708,11 +698,6 @@ namespace {
             }
             if(id==ContentBack){content_group.clear();content_view();r.controls.clear();return;}
             const auto rows=SettingsPanels::content_layout(panel_height()).rows;
-            if(id==ContentPrevious || id==ContentNext) {
-                content_page=static_cast<unsigned>(id==ContentPrevious?ManagerUI::previous_page(content_page,rows):
-                    ManagerUI::next_page(content_page,content_rows.size(),rows));
-                content_selected=content_page;content_confirm=false;r.controls.clear();return;
-            }
             if(id>=ContentRowBase&&id<ContentRowBase+static_cast<int>(rows)) {
                 const auto selected=content_page+id-ContentRowBase;if(selected>=content_rows.size())return;
                 const auto row=content_rows[selected];content_confirm=false;
@@ -830,11 +815,6 @@ namespace {
             }
             if(id>=572 && id<=579){SettingsPanels::exploration_action(id,r.status);return;}
             if(id==560){camera_picker=spartan_picker=map_picker=slow_motion_picker=false;action(TabContent);return;}
-            if(id==561 || id==562) {
-                map_page=static_cast<unsigned>(id==561?ManagerUI::previous_page(map_page,5):
-                    ManagerUI::next_page(map_page,SettingsPanels::campaign_maps().size(),5));
-                map_confirm=false;r.controls.clear();return;
-            }
             if(id>=600 && id<605){map_selected=map_page+id-600;map_confirm=false;return;}
             if(id==563){
                 if(map_selected>=SettingsPanels::campaign_maps().size())return;
@@ -890,8 +870,6 @@ namespace {
         }
         else if(id==ApplyFamily && r.family_input)commit_family();
         else if(id==CloseFamily && r.family_input)close_family();
-        else if(id==FamilyPageUp && r.family_input)move_family_selection(-static_cast<int>(family_rows()));
-        else if(id==FamilyPageDown && r.family_input)move_family_selection(static_cast<int>(family_rows()));
         else if(r.family_input && id>=FamilyRowBase && static_cast<std::size_t>(id-FamilyRowBase)<r.font_matches.size())
             r.font_selection=static_cast<std::size_t>(id-FamilyRowBase);
         else if(id==ExportPreset)export_preset();
@@ -1022,9 +1000,9 @@ namespace {
     }
     PanelPointer panel_pointer;
 #include "map_manager_search_input.inc"
-    void scroll_panel_list(int step) noexcept {
+    template<class Next> void move_panel_list(const Next &next_first) noexcept {
         auto scroll=[&](auto &first,std::size_t count,std::size_t visible) {
-            const auto next=ManagerUI::scroll_rows(first,count,visible,step);
+            const auto next=next_first(first,count,visible);
             if(first==next)return false;
             first=next;r.controls.clear();return true;
         };
@@ -1033,12 +1011,17 @@ namespace {
                 if(scroll(content_page,content_rows.size(),SettingsPanels::content_layout(panel_height()).rows))
                     content_confirm=false;
             }
-            else manager_scroll_rows(step);
+            else manager_move_list(next_first);
         }
         else if(r.tab==PanelTab::Fonts && r.family_input)scroll(r.font_first,r.font_matches.size(),family_rows());
         else if(r.tab==PanelTab::Cheats && map_picker) {
             if(scroll(map_page,SettingsPanels::campaign_maps().size(),5))map_confirm=false;
         }
+    }
+    void scroll_panel_list(int step) noexcept {
+        move_panel_list([step](std::size_t first,std::size_t count,std::size_t visible) {
+            return ManagerUI::scroll_rows(first,count,visible,step);
+        });
     }
     void mouse_input() {
         // The panel uses the Windows pointer, independently of Halo's legacy
@@ -1046,7 +1029,7 @@ namespace {
         // client-to-viewport ratio also works with Windows display scaling.
         auto window=GetForegroundWindow();DWORD window_pid=0;
         if(!window || !GetWindowThreadProcessId(window,&window_pid) || window_pid!=GetCurrentProcessId()) {
-            r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;return;
+            r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=r.list_drag=false;r.slider=-1;return;
         }
         POINT pointer{};RECT client{};
         const bool windows_pointer=GetCursorPos(&pointer) && ScreenToClient(window,&pointer) && GetClientRect(window,&client) &&
@@ -1055,7 +1038,7 @@ namespace {
             // Never reinterpret a pointer outside the client as a game cursor.
             // No capture, clipping, activation or visibility changes are made.
             if(pointer.x<client.left || pointer.x>=client.right || pointer.y<client.top || pointer.y>=client.bottom) {
-                r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;return;
+                r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=r.list_drag=false;r.slider=-1;return;
             }
             double native_x=0,native_y=0;
             const bool native=category_editor_safe() && TextCalibration::widget_cursor(native_x,native_y);
@@ -1065,14 +1048,18 @@ namespace {
             r.mouse_x=panel_pointer.x;r.mouse_y=panel_pointer.y;
         }
         else if(!TextCalibration::widget_cursor(r.mouse_x,r.mouse_y)) {
-            r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;
+            r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=r.list_drag=false;r.slider=-1;
             r.status="Engine cursor unavailable; use the keyboard shortcuts";return;
         }
         if(!windows_pointer) {
             r.mouse_x=PanelLayout::from_screen(r.mouse_x);
             r.mouse_y=PanelLayout::from_screen(r.mouse_y);
         }
-        if(const auto rows=r.wheel.take_rows();rows)scroll_panel_list(rows);
+        if(!r.controls.empty() && r.list_scroll.last && !r.keys[VK_LBUTTON] &&
+            inside(r.wheel_bounds,r.mouse_x,r.mouse_y)) {
+            if(const auto rows=r.wheel.take_rows();rows)scroll_panel_list(rows);
+        }
+        else r.wheel={};
         if(pressed(VK_LBUTTON)) {
             for(const auto &control:r.controls)if(inside(control.bounds,r.mouse_x,r.mouse_y)) {
                 if(control.action==Header) { r.panel_drag=true;r.drag_x=r.mouse_x-r.panel_x;r.drag_y=r.mouse_y-r.panel_y; }
@@ -1081,8 +1068,14 @@ namespace {
                     r.resize_x=r.panel_w-(r.mouse_x-r.panel_x);r.resize_y=panel_height()-(r.mouse_y-r.panel_y);
                 }
                 else if(control.action==ScrollThumb) { r.scroll_drag=true;r.panel_drag=r.panel_resize=false;r.slider=-1; }
+                else if(control.action==ListScroll) {
+                    r.list_drag=true;r.slider=-1;
+                    const auto &bar=r.list_scroll;
+                    r.list_grab=r.mouse_y>=bar.thumb_top && r.mouse_y<=bar.thumb_bottom()?
+                        r.mouse_y-bar.thumb_top:bar.thumb_height/2;
+                }
                 else if(SettingsPanels::spartan_slider(control.action)) {
-                    if(SettingsPanels::campaign_available() && SettingsPanels::spartan().mode!=SettingsPanels::SpartanMode::Original)r.slider=control.action;
+                    if(SettingsPanels::gameplay_cheats_available() && SettingsPanels::spartan().mode!=SettingsPanels::SpartanMode::Original)r.slider=control.action;
                 }
                 else if(control.action>=SliderBase && control.action<SliderBase+static_cast<int>(property_count)) {
                     if(editable()) { r.numeric=-1;r.family_input=false;r.family_select_all=false;r.slider=control.action-SliderBase;r.property=static_cast<unsigned>(r.slider); }
@@ -1091,7 +1084,7 @@ namespace {
                 break;
             }
         }
-        if(!r.keys[VK_LBUTTON]) { if(SettingsPanels::spartan_slider(r.slider))SettingsPanels::save_spartan_custom(r.status);r.slider=-1;r.panel_drag=r.panel_resize=r.scroll_drag=false;return; }
+        if(!r.keys[VK_LBUTTON]) { if(SettingsPanels::spartan_slider(r.slider))SettingsPanels::save_spartan_custom(r.status);r.slider=-1;r.panel_drag=r.panel_resize=r.scroll_drag=r.list_drag=false;return; }
         if(r.panel_resize) {
             r.panel_w=std::clamp(r.mouse_x-r.panel_x+r.resize_x,std::min(minimum_width,layout_width()-r.panel_x),layout_width()-r.panel_x);
             auto &height=r.compact?r.compact_h:r.full_height;
@@ -1101,6 +1094,15 @@ namespace {
         else if(r.panel_drag) {
             r.panel_x=std::clamp(r.mouse_x-r.drag_x,tab_rail,std::max(tab_rail,layout_width()-r.panel_w));
             r.panel_y=std::clamp(r.mouse_y-r.drag_y,0.0,PanelLayout::height-panel_height());
+        }
+        else if(r.list_drag) {
+            if(r.controls.empty() || !r.list_scroll.last)r.list_drag=false;
+            else {
+                const auto row=r.list_scroll.first_at(r.mouse_y-std::min(r.list_grab,r.list_scroll.thumb_height));
+                move_panel_list([row](std::size_t,std::size_t count,std::size_t visible) {
+                    return ManagerUI::clamp_page(row,count,visible);
+                });
+            }
         }
         else if(r.scroll_drag && !r.compact) {
             const double top=r.panel_y+property_top+18,bottom=r.panel_y+r.full_height-86;
@@ -1152,7 +1154,7 @@ namespace {
             }
             const auto res=get_resolution();
             if(res.width!=r.width || res.height!=r.height) {
-                r.width=res.width;r.height=res.height;panel_pointer.reset();r.controls.clear();r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;
+                r.width=res.width;r.height=res.height;panel_pointer.reset();r.controls.clear();r.panel_drag=r.panel_resize=r.scroll_drag=r.list_drag=false;r.slider=-1;
                 clamp_panel();
             }
             const bool active=focus.active_window,console_open=get_console_open();
@@ -1164,7 +1166,7 @@ namespace {
             if(!r.input_safe) {
                 if(r.open)hide_panel();
                 release_gameplay_input();
-                r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;r.repeat.fill(0);
+                r.panel_drag=r.panel_resize=r.scroll_drag=r.list_drag=false;r.slider=-1;r.repeat.fill(0);
                 return;
             }
             const bool ctrl=r.keys[VK_CONTROL],shift=r.keys[VK_SHIFT];
@@ -1185,7 +1187,6 @@ namespace {
                     r.mouse_x=std::clamp(r.mouse_x,4.0,layout_width()-4);
                     r.mouse_y=std::clamp(r.mouse_y,4.0,PanelLayout::height-4);
                     r.open=true;r.highlight_armed=true;r.numeric=r.slider=-1;
-                    start_panel_wheel(window);
                     r.family_input=false;
                     const auto lang=TextCalibration::loaded_ui_language();
                     r.status=r.tab==PanelTab::Fonts?PanelHelp::get(PanelHelp::Key::Intro,lang):
@@ -1223,6 +1224,11 @@ namespace {
                 if(pressed(VK_ESCAPE)){hide_panel();return;}
                 if(ctrl && pressed('H'))action(Compact);
                 if(r.tab==PanelTab::Content && maps_search && ctrl && pressed('F'))action(ManagerSearch);
+                if(r.tab==PanelTab::Content && r.list_scroll.last && !r.list_drag && !ctrl) {
+                    const auto page=static_cast<int>(r.list_scroll.rows);
+                    if(pressed(VK_PRIOR,true))scroll_panel_list(-page);
+                    if(pressed(VK_NEXT,true))scroll_panel_list(page);
+                }
                 if(r.tab==PanelTab::HUD) {
                     if(pressed(VK_TAB))r.property=visual_hud_page?(r.property+1)%3:3;
                     if(ctrl && pressed('N'))start_number(r.property);
@@ -1451,11 +1457,27 @@ namespace {
             static_cast<std::int16_t>(bounds.top),static_cast<std::int16_t>(width-2*padding),18,
             rgb(colors.text),!fonts || id!=Family);
         r.controls.push_back({bounds,id});
-        if(list_row) {
-            if(r.wheel_bounds.right<=r.wheel_bounds.left)
-                r.wheel_bounds={bounds.left,bounds.top,r.panel_x+r.panel_w-8,bounds.bottom};
-            else r.wheel_bounds.bottom=std::max(r.wheel_bounds.bottom,bounds.bottom);
-        }
+    }
+    double draw_list_scrollbar(double left,double top,double width,std::size_t first,
+                               std::size_t count,std::size_t rows,double pitch=ManagerUI::row_pitch) {
+        const auto bar=ManagerUI::scroll_bar(top,first,count,rows,pitch);
+        if(!bar.last)return width;
+        r.list_scroll=bar;
+        r.wheel_bounds={left,bar.top,left+width,bar.bottom};
+        const Rect track{left+width-ManagerUI::scroll_width,bar.top,left+width,bar.bottom};
+        const ColorARGB edge{1,.32F,.48F,.56F};
+        panel_rect(track,{1,.08F,.13F,.19F});outline(track,edge);
+        panel_rect({track.left+2,bar.thumb_top+1,track.right-2,bar.thumb_bottom()-1},{1,.35F,.77F,.87F});
+        r.controls.push_back({track,ListScroll});
+        return width-ManagerUI::scroll_gutter;
+    }
+    template<class Button> void draw_settings_footer(const Button &button,double width,double height,
+            const char *save,const char *reload,const char *undo,bool ready=true) {
+        using PanelLayout::Footer;
+        const auto y=Footer::actions_y(height),cell=Footer::width(width);
+        button(save,Footer::left(0,width),y,cell,Save,ready);
+        button(reload,Footer::left(1,width),y,cell,Reload);
+        button(undo,Footer::left(2,width),y,cell,Cancel,ready);
     }
 #include "extra_panels.inc"
     void scene(LPDIRECT3DDEVICE9) noexcept {
@@ -1480,7 +1502,7 @@ namespace {
                 (r.highlights.truncated?"+":"")+" texts | panel covers "+std::to_string(covered);
             if(r.highlight && r.highlights.count)draw_category_highlight_outlines(r.highlights.boxes.data(),r.highlights.count);
             panel_rect({x,y,x+width,y+height},{.96F,.02F,.035F,.06F});
-            outline({x,y,x+width,y+height},cyan);r.controls.clear();r.wheel_bounds={};draw_tabs();
+            outline({x,y,x+width,y+height},cyan);r.controls.clear();r.wheel_bounds={};r.list_scroll={};draw_tabs();
             auto button=[&](std::string label,double left,double top,double width,int id,bool enabled=true,bool selected=false) {
                 draw_panel_button(std::move(label),{x+left,y+top,x+left+width,y+top+18},id,enabled,selected);
             };
@@ -1527,13 +1549,10 @@ namespace {
                 r.font_first=ManagerUI::clamp_page(r.font_first,count,rows);
                 button(r.family.empty()?"Search fonts...":"Search: "+narrow(r.family)+"_",8,layout.family_top,inner-74,Family);
                 button("Close",width-78,layout.family_top,70,CloseFamily);
+                const double row_width=draw_list_scrollbar(x+8,y+property_top,inner,r.font_first,count,rows,22);
                 for(std::size_t i=r.font_first;i<std::min(count,r.font_first+rows);++i) {
                     const double top=property_top+(i-r.font_first)*22;
-                    button(narrow(r.font_names[r.font_matches[i]]),8,top,inner-26,FamilyRowBase+static_cast<int>(i),true,i==r.font_selection);
-                }
-                if(count>rows) {
-                    button("^",width-29,property_top,21,FamilyPageUp,r.font_first>0);
-                    button("v",width-29,property_top+(rows-1)*22,21,FamilyPageDown,r.font_first+rows<count);
+                    button(narrow(r.font_names[r.font_matches[i]]),8,top,row_width,FamilyRowBase+static_cast<int>(i),true,i==r.font_selection);
                 }
                 if(!count)line("No matching font names",x+8,y+property_top,inner,muted);
                 const double preview_top=height-64;
@@ -1573,13 +1592,9 @@ namespace {
                 static_assert(PanelLayout::FontLayout::properties==property_count);
                 for(unsigned row=0;row<property_count;++row)render_property(row,layout.property_y(row));
                 const bool show_status=r.numeric>=0 || GetTickCount64()<r.export_notice_until;
-                line(show_status?status:highlight_status,x+8,y+layout.status_y(height),inner-14,yellow);
-                line(PanelHelp::get(PanelHelp::Key::Intro,effective.language),x+8,y+layout.help_y(height),inner-14,muted);
-                // Save actions belong to all font categories, below the local
-                // category controls. Keep the resize corner outside their hitboxes.
-                button("Save all fonts",8,layout.actions_y(height),122,Save);
-                button("Reload fonts from INI",134,layout.actions_y(height),174,Reload);
-                button("Discard & close",312,layout.actions_y(height),width-338,Cancel);
+                line(show_status?status:highlight_status,x+8,y+PanelLayout::Footer::status_y(height),inner-14,yellow);
+                line(PanelHelp::get(PanelHelp::Key::Intro,effective.language),x+8,y+PanelLayout::Footer::help_y(height),inner-14,muted);
+                draw_settings_footer(button,width,height,"Save all fonts","Reload fonts from INI","Undo & close");
             }
             const Rect resize{x+width-16,y+height-16,x+width,y+height};
             for(int i=0;i<3;++i)panel_rect({resize.right-4-i*4,resize.bottom-3-i*4,resize.right-2,resize.bottom-2-i*4},cyan);
@@ -1588,7 +1603,7 @@ namespace {
             // the font picker and resize handle, in both panel layouts.
             if(r.numeric<0)for(const auto &control:r.controls)if(inside(control.bounds,r.mouse_x,r.mouse_y)) {
                 if(const auto *hint=action_hint(control.action,effective.language)) {
-                    const double help_y=y+(r.family_input?height-26:layout.help_y(height));
+                    const double help_y=y+(r.family_input?height-26:PanelLayout::Footer::help_y(height));
                     panel_rect({x+8,help_y,x+width-22,help_y+17},{1,.02F,.035F,.06F});
                     // Hints are UTF-8: do not apply the general 70-byte status limit.
                     panel_control(hint,static_cast<std::int16_t>(x+8),
@@ -1640,7 +1655,7 @@ namespace {
         if(r.initialized)return;
         try {
             r.saved=saved_config();r.working=r.saved;
-            install_controls_hook();install_cursor_hook();
+            install_controls_hook();install_cursor_hook();install_panel_wheel_hook();
             add_preframe_event(preframe,EVENT_PRIORITY_BEFORE);
             add_pretick_event(block_gameplay_tick,EVENT_PRIORITY_AFTER);
             add_d3d9_end_scene_event(scene,EVENT_PRIORITY_AFTER);

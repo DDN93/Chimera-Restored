@@ -36,7 +36,7 @@ static double budget(M::Key key) {
         key==M::CollectionFirefight||key==M::CollectionMultiplayer||key==M::CollectionBack||key==M::ScanInstalled||
         key==M::RefreshCatalog||key==M::CollectionRefresh)return (464.0-12)/4-4;
     if(key==M::CollectionMissing||key==M::CollectionConflict||key==M::CollectionUnavailable||key==M::Verified||key==M::Queued||
-        key==M::Verifying||key==M::CorrectVersion)return 464*.34;
+        key==M::Verifying||key==M::CorrectVersion)return (464-U::scroll_gutter)*.34;
     if(key==M::Pause||key==M::Resume||key==M::PriorityLow||key==M::PriorityNormal||key==M::PriorityHigh||
         key==M::Verify||key==M::VerifyAll||key==M::StopVerify||key==M::ConsentOn||key==M::ConsentOff)return (464.0-8)/3-4;
     if(key==M::UploadIdle||key==M::UploadMulti)return 464-152-4;
@@ -67,12 +67,13 @@ int main(int argc,char **argv) {
             require(GetTextExtentPoint32W(dc,summary.c_str(),static_cast<int>(summary.size()),&summary_size) &&
                 summary_size.cx<=464*scale+1,"verification progress fits with the maximum inventory size");
             struct VisualLabel {V::Key key; double width; bool checkbox;};
+            constexpr auto footer_width=Chimera::FontCategories::PanelLayout::Footer::width(480)-4;
             constexpr VisualLabel visual_labels[]={
                 {V::FrameRate,226,false},{V::Margins,464,false},{V::Widescreen,464,false},
                 {V::FieldOfView,464,false},{V::Visible,226,true},{V::Guides,226,true},
                 {V::Auto,226,false},{V::Original,226,false},{V::Weapon,460,true},
-                {V::ShowFPS,226,true},{V::Limit,226,true},{V::Save,148,false},
-                {V::Load,148,false},{V::Undo,148,false}
+                {V::ShowFPS,226,true},{V::Limit,226,true},{V::Save,footer_width,false},
+                {V::Load,footer_width,false},{V::Undo,footer_width,false}
             };
             for(const auto &label:visual_labels) {
                 const auto text=wide(std::string(label.checkbox?"[x] ":"")+V::get(label.key,language));
@@ -81,6 +82,11 @@ int main(int argc,char **argv) {
                 if(size.cx>label.width*scale+1) {
                     fits=false;std::cout<<"VISUAL OVERFLOW "<<language<<" key="<<label.key<<" height="<<height<<" width="<<size.cx<<"\n";
                 }
+            }
+            for(const auto *label:{"Save all fonts","Reload fonts from INI","Undo & close"}) {
+                const auto text=wide(label);SIZE size{};
+                require(GetTextExtentPoint32W(dc,text.c_str(),static_cast<int>(text.size()),&size) &&
+                    size.cx<=(footer_width-2)*scale+1,"font footer labels fit the shared columns");
             }
             for(unsigned key=0;key<M::Count;++key) {
                 const auto suffix=key==M::Remove||key==M::ConfirmRemove?" (16)":key==M::CollectionGetMissing?" (32)":"";

@@ -4,6 +4,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <cmath>
 #include <string>
 #include <string_view>
 #include <set>
@@ -29,6 +30,7 @@ namespace Chimera::SettingsPanels::MapManagerUI {
     constexpr double content_offset(View view) noexcept {return download_view(view)?48.0:24.0;}
     constexpr double minimum_height(bool compact) noexcept {return compact?374.0:422.0;}
     inline constexpr double row_height=18.0,row_pitch=24.0,row_gap=4.0;
+    inline constexpr double scroll_width=12.0,scroll_gutter=scroll_width+4.0;
     // Both drawing and input reserve this many contiguous row action IDs.
     inline constexpr unsigned maximum_rows=20;
 
@@ -39,14 +41,14 @@ namespace Chimera::SettingsPanels::MapManagerUI {
 
     struct CatalogLayout {unsigned rows;double list_top,action_top,detail_top,summary_top;};
     constexpr CatalogLayout catalog_layout(double height) noexcept {
-        constexpr double top=140.0;
+        constexpr double top=116.0;
         const double action=height-content_offset(View::Catalog)-110.0;
         return {fitted_rows(top,action),top,action,action+22,action+44};
     }
 
     struct OperationsLayout {unsigned rows;double list_top,primary_top,secondary_top,detail_top,counters_top,error_top;};
     constexpr OperationsLayout operations_layout(double height,bool installed) noexcept {
-        const double top=installed?116.0:92.0;
+        const double top=installed?92.0:68.0;
         const double primary=height-content_offset(View::Installed)-158.0;
         return {fitted_rows(top,primary),top,primary,primary+24,primary+48,primary+68,primary+88};
     }
@@ -117,18 +119,30 @@ namespace Chimera::SettingsPanels::MapManagerUI {
     constexpr std::size_t clamp_page(std::size_t page,std::size_t count,std::size_t row_count) noexcept {
         return std::min(page,last_page(count,row_count));
     }
-    constexpr std::size_t previous_page(std::size_t page,unsigned row_count) noexcept {
-        return page>row_count?page-row_count:0;
-    }
-    constexpr std::size_t next_page(std::size_t page,std::size_t count,unsigned row_count) noexcept {
-        const auto last=last_page(count,row_count);
-        return page<last?page+std::min(last-page,static_cast<std::size_t>(row_count)):page;
-    }
     constexpr std::size_t scroll_rows(std::size_t first,std::size_t count,std::size_t visible,int step) noexcept {
         const auto last=last_page(count,visible);
         first=std::min(first,last);
         if(step>=0)return first+std::min(last-first,static_cast<std::size_t>(step));
         return first-std::min(first,static_cast<std::size_t>(-static_cast<std::int64_t>(step)));
+    }
+    struct ScrollBar {
+        double top=0,bottom=0,thumb_top=0,thumb_height=0;
+        std::size_t last=0,rows=0;
+        double thumb_bottom() const noexcept {return thumb_top+thumb_height;}
+        std::size_t first_at(double thumb) const noexcept {
+            if(!last || thumb<=top)return 0;
+            const auto travel=bottom-top-thumb_height;
+            if(thumb>=top+travel)return last;
+            return static_cast<std::size_t>(std::round((thumb-top)/travel*last));
+        }
+    };
+    constexpr ScrollBar scroll_bar(double top,std::size_t first,std::size_t count,std::size_t rows,double pitch=row_pitch) noexcept {
+        const auto last=last_page(count,rows);
+        if(!last)return {};
+        const auto height=row_height+(rows-1)*pitch;
+        const auto thumb=std::max(8.0,height*rows/count);
+        const auto position=(height-thumb)*std::min(first,last)/last;
+        return {top,top+height,top+position,thumb,last,rows};
     }
     // Remote metadata is always presented as a bounded single line. The backend
     // validates UTF-8; this guard preserves complete code points at the UI limit.

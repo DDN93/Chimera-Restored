@@ -47,7 +47,7 @@ void __cdecl player_melee_contact(ObjectID actor) {
     vehicle_melee_credit.active=false;
     finish_shield_contact(shield,actor);
     for(unsigned i=0;i<vehicle_melee_credit.count;++i){ObjectID id;id.whole_id=vehicle_melee_credit.targets[i];confirm_vehicle_kill(id);}
-    if(!campaign_available() || spartan_config.mode==SpartanMode::Original || !contact_ray || free_camera() || camera_type()!=CAMERA_FIRST_PERSON)return;
+    if(!gameplay_cheats_available() || spartan_config.mode==SpartanMode::Original || !contact_ray || free_camera() || camera_type()!=CAMERA_FIRST_PERSON)return;
     const auto *player=local_player();const auto *unit=local_unit();
     if(!player || !unit || player->object_id!=actor || !unit->object.parent_object_index.is_null())return;
     const auto camera=camera_data();auto direction=camera.orientation[0];

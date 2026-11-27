@@ -46,7 +46,7 @@ Automatic initialization applies only to verified original maps and UI. With an 
 2. Choose **Manual** to edit the current preview. Use **Reload fonts from INI** to begin with saved values.
 3. Enable **Highlight** to highlight visible text in the selected category.
 4. Change one value at a time. Check **Loaded** to see the font actually in use.
-5. Select **Save all fonts** when you are happy with the preview.
+5. In the bottom row, select **Save all fonts** when you are happy with the preview. **Reload fonts from INI** and **Undo & close** are alongside it.
 
 | Control | Effect |
 | --- | --- |
@@ -60,7 +60,7 @@ Automatic initialization applies only to verified original maps and UI. With an 
 
 > **Result:** The preview updates immediately. Saving keeps the values in `chimera.ini`.
 
-**Restore:** Use **Discard & close** before saving. **Reload fonts from INI** rereads the file values in manual mode. **Apply & save preset** replaces all six categories, so keep a copy of the INI first.
+**Restore:** Use **Undo & close** before saving. **Reload fonts from INI** rereads the file values in manual mode. **Apply & save preset** replaces all six categories, so keep a copy of the INI first.
 
 ## 03 · Field of view, FPS and HUD
 
@@ -70,21 +70,21 @@ Automatic initialization applies only to verified original maps and UI. With an 
 2. Choose **FOV Auto** to adapt to the aspect ratio, **Game FOV** to let Halo control it, or set a manual value between **30 and 150 degrees**.
 3. Choose a widescreen HUD layout. **Off** is unavailable when the HUD font system is active. **Lock weapon FOV** keeps the weapon model's field of view stable when the camera FOV changes.
 4. Open **Frame rate (FPS)** for **Show FPS** and an optional **FPS limit** between **30 and 1000**. Driver limits and VSync may still apply.
-5. Save to the INI.
+5. Select **Save to INI** in the bottom row of either Visual page.
 
 ### Position the HUD
 
-Open **Visual → HUD**. **Restored** uses horizontal and vertical margins of **32/24**, **OG Xbox** uses **48/36**, and **PC** uses **8/8**. Use **Manual** to adjust the margins in HUD units. Margin guides and HUD visibility apply to the session.
+Open **Visual → HUD**. **Restored** uses horizontal and vertical margins of **32/24**, **OG Xbox** uses **48/36**, and **PC** uses **8/8**. Use **Manual** to adjust the margins in HUD units. Margin guides and HUD visibility apply to the session. A fresh package starts in **Restored**.
 
 > **Result:** Chimera loads the saved `[visual]` and `[hud_layout]` sections on the next launch. Resolution and refresh rate remain under `[video_mode]`.
 
-**Restore:** Undo restores the latest saved or loaded settings. Reloading the INI discards the preview and reads the file again.
+**Restore:** **Undo changes** restores the latest saved or loaded settings. **Reload INI** discards the preview and reads the file again. Both controls are in the bottom row of each Visual page.
 
 ## 04 · Campaign, Spartan and shields
 
 ### Choose Spartan effects
 
-1. In a loaded campaign, open **Ctrl+F10 → Cheats → Spartan**.
+1. While playing, open **Ctrl+F10 → Cheats → Spartan**.
 2. Choose **Original**, **Books preset** or **Custom**. Books applies preset values. Changing one of them switches to Custom.
 3. Adjust melee damage and push separately. Open **Overshield boosts >** to configure temporary effects while overshield is active.
 4. Close the panel to resume control.
@@ -100,7 +100,7 @@ Open **Visual → HUD**. **Restored** uses horizontal and vertical margins of **
 
 **Books preset** enables the option. In **Custom**, turn it on or off directly. A hit on a compatible barrier applies **70%** of the weapon's melee damage, followed by the Spartan multiplier. In the `b30` trial with a plasma rifle equipped and a fully charged shield, it took **3 hits at 1×**, **2 in Books**, and **1 at 3×**. The shield recharges. The weapon and conditions affect the number of hits.
 
-> **Result:** These controls operate in campaign. Custom retains its values in `[spartan_custom]`, while the game always starts in **Original**.
+> **Result:** General and Spartan are available in campaign and in a nonpublic LAN match you host as the sole player. Custom retains its values in `[spartan_custom]`. The game starts in **Original**.
 
 **Restore:** Select **Original** for normal Spartan effects. **General → Disable cheats** clears the cheat toggles. Reset camera, wireframe and game speed using their own controls. Objects already spawned remain.
 
@@ -108,11 +108,13 @@ Open **Visual → HUD**. **Restored** uses horizontal and vertical margins of **
 
 Use **Maps → Play maps** to select and load an installed campaign map. Select a profile and save your progress first. **Cheats → Camera** opens free-camera and wireframe controls. Camera and wireframe also work in solo local-host sessions. Teleporting to the camera is a campaign feature.
 
-**Cheats → General → Game speed** changes global simulation speed in campaign. Click the center value to return to **1×**. The player character follows the same global speed.
+**Cheats → General → Game speed** changes global simulation speed, including the player. Click the center value to return to **1×**.
 
-## 05 · Campaign slow motion
+## 05 · Slow motion
 
-Slow motion temporarily slows down the whole game, including the player. It works only in the campaign.
+Slow motion temporarily slows down the whole game, including the player. It is available in campaign and in a nonpublic LAN match you host as the sole player.
+
+If another player joins or the LAN match becomes public, Chimera cancels queued spawns and undoes the temporary effects it applied. Spawned objects and damage remain until the map resets.
 
 ### Enable slow motion and bind a key
 
@@ -222,7 +224,7 @@ Official Chimera retains its standard features, but not the Restored panels, lan
 
 ## 11 · Find maps and download collections
 
-Drag the lower-right corner downward to show more rows. Scroll with the wheel over the list, or use **Prev page** and **Next page**.
+Drag the lower-right corner down to show more rows. Scroll with the wheel over the list, drag the scrollbar, or use Page Up and Page Down.
 
 ### Single maps
 
@@ -252,6 +254,6 @@ Multiplayer downloads go to `My Games\Halo CE\chimera\maps` in the standard port
 
 ### Choose what to share
 
-Open **P2P sharing**. **P2P downloads** controls new BitTorrent downloads. **Share maps** controls uploads. Both start enabled with the default settings, and **Share: all eligible maps** offers eligible, verified custom maps. Existing OFF settings in the INI take precedence. Players who exchange data with you over P2P can see your IP address.
+Open **P2P sharing**. **P2P downloads** controls new BitTorrent downloads. **Share maps** controls uploads. The supplied INI enables both, and **Share: all eligible maps** offers eligible, verified custom maps. Existing OFF settings in the INI take precedence. Players who exchange data with you over P2P can see your IP address.
 
 To pick individual files, switch to **Share: selected this session** and choose **Share this session** in **Installed maps** for each verified file. **Upload: menus / campaign** defaults to **2 MiB/s** and **Upload: multiplayer** defaults to **1 MiB/s**. These are total limits that switch automatically when you join or leave multiplayer. Persistent settings save immediately under `[map_p2p]` in `chimera.ini`. Individual choices apply to the current session.

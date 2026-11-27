@@ -46,7 +46,7 @@ L’initialisation automatique concerne uniquement les cartes et UI originales r
 2. Choisissez **Manual** pour modifier l’aperçu. **Reload fonts from INI** recharge les valeurs enregistrées.
 3. Activez **Highlight** pour mettre en évidence les textes visibles dans la catégorie.
 4. Changez une valeur à la fois. **Loaded** indique la police réellement chargée.
-5. Lorsque le résultat vous convient, cliquez sur **Save all fonts**.
+5. Lorsque le résultat vous convient, cliquez sur **Save all fonts** en bas, à côté de **Reload fonts from INI** et **Undo & close**.
 
 | Commande | Fonction |
 | --- | --- |
@@ -60,7 +60,7 @@ L’initialisation automatique concerne uniquement les cartes et UI originales r
 
 > **Résultat :** L’aperçu se met à jour immédiatement. L’enregistrement conserve les valeurs dans `chimera.ini`.
 
-**Rétablir :** Utilisez **Discard & close** avant d’enregistrer. **Reload fonts from INI** relit les valeurs en mode manuel. Faites une copie avant d’utiliser **Apply & save preset**, qui remplace les six catégories.
+**Rétablir :** Utilisez **Undo & close** avant d’enregistrer. **Reload fonts from INI** relit les valeurs en mode manuel. Faites une copie avant d’utiliser **Apply & save preset**, qui remplace les six catégories.
 
 ## 03 · Champ de vision, FPS et HUD
 
@@ -70,21 +70,21 @@ L’initialisation automatique concerne uniquement les cartes et UI originales r
 2. Choisissez le champ de vision automatique, celui du jeu ou une valeur manuelle entre **30 et 150 degrés**.
 3. Choisissez la disposition du HUD en écran large. L’option **Désactivé** est indisponible lorsque le système de polices du HUD est actif. **Fixer FOV de l’arme** conserve le champ de vision du modèle de l’arme quand celui de la caméra change.
 4. Ouvrez **Fréquence d’images (FPS)** pour afficher le compteur et fixer une limite de **30 à 1000 FPS**. Le pilote graphique et la synchronisation verticale peuvent aussi limiter le débit.
-5. Enregistrez les réglages dans l’INI.
+5. Cliquez sur **Enregistrer INI** dans la rangée du bas de l’une des deux pages d’Affichage.
 
 ### Positionner le HUD
 
-Ouvrez **Affichage → HUD**. Les marges horizontale et verticale sont de **32/24** en **Restored**, **48/36** en **OG Xbox** et **8/8** en **PC**. L’option **Manuel** permet de les régler en unités du HUD. Les repères de marge et la visibilité du HUD s’appliquent à la session.
+Ouvrez **Affichage → HUD**. Les marges horizontale et verticale sont de **32/24** en **Restored**, **48/36** en **OG Xbox** et **8/8** en **PC**. L’option **Manuel** permet de les régler en unités du HUD. Les repères de marge et la visibilité du HUD s’appliquent à la session. Une nouvelle extraction démarre en **Restored**.
 
 > **Résultat :** Chimera relit les sections `[visual]` et `[hud_layout]` au prochain lancement. La résolution et la fréquence de rafraîchissement se règlent dans `[video_mode]`.
 
-**Rétablir :** Annulez l’aperçu ou rechargez le fichier INI.
+**Rétablir :** **Annuler les changements** rétablit les dernières valeurs chargées ou enregistrées. **Recharger INI** abandonne l’aperçu et relit le fichier. Les deux boutons sont en bas de chaque page d’Affichage.
 
 ## 04 · Campagne, Spartan et boucliers
 
 ### Choisir les effets Spartan
 
-1. Dans une campagne chargée, ouvrez **Ctrl+F10 → Cheats → Spartan**.
+1. En cours de partie, ouvrez **Ctrl+F10 → Cheats → Spartan**.
 2. Sélectionnez **Original**, **Books preset** ou **Custom**. Books charge des valeurs prédéfinies. Toute modification de ces valeurs fait passer à Custom.
 3. Réglez séparément les dégâts de mêlée et la poussée. Dans **Overshield boosts >**, définissez les effets temporaires pendant l’activation du surbouclier.
 4. Fermez le panneau pour reprendre la main.
@@ -100,7 +100,7 @@ Ouvrez **Affichage → HUD**. Les marges horizontale et verticale sont de **32/2
 
 **Books preset** active l’option. Vous pouvez la régler séparément en **Custom**. Un coup sur une barrière compatible applique **70 %** des dégâts de mêlée de l’arme équipée, puis le multiplicateur Spartan. Lors de l’essai sur `b30`, fusil à plasma équipé et barrière chargée, il a fallu **3 coups à 1×**, **2 en Books** et **1 à 3×**. La barrière se recharge. Le nombre de coups dépend de l’arme et des conditions.
 
-> **Résultat :** Ces réglages s’appliquent en campagne. Custom enregistre ses valeurs sous `[spartan_custom]`. Le jeu démarre toujours en **Original**.
+> **Résultat :** General et Spartan sont disponibles en campagne et dans une partie LAN non publique que vous hébergez en solo. Custom conserve ses valeurs dans `[spartan_custom]`. Le jeu démarre en **Original**.
 
 **Rétablir :** Sélectionnez **Original** pour rétablir Spartan. **General → Disable cheats** décoche les options de triche. Rétablissez la caméra, l’affichage filaire et la vitesse avec leurs propres commandes. Les objets déjà générés restent sur la carte.
 
@@ -108,11 +108,13 @@ Ouvrez **Affichage → HUD**. Les marges horizontale et verticale sont de **32/2
 
 **Maps → Play maps** permet de charger une carte de campagne installée. Sélectionnez un profil et sauvegardez d’abord votre progression. **Cheats → Camera** donne accès à la caméra libre et à l’affichage filaire. Les deux s’utilisent aussi dans une partie locale hébergée en solo. La téléportation vers la caméra est disponible en campagne.
 
-**Cheats → General → Game speed** change la vitesse globale de la campagne, y compris celle du personnage. Cliquez sur la valeur centrale pour revenir à **1×**.
+**Cheats → General → Game speed** change la vitesse globale du jeu, personnage compris. Cliquez sur la valeur centrale pour revenir à **1×**.
 
-## 05 · Ralenti en campagne
+## 05 · Ralenti
 
-Le ralenti réduit temporairement la vitesse de tout le jeu, joueur compris. Il s’utilise uniquement en campagne.
+Le ralenti réduit temporairement la vitesse du jeu, personnage compris. Il s’utilise en campagne et dans une partie LAN non publique que vous hébergez en solo.
+
+Si un autre joueur rejoint la partie ou si la partie LAN devient publique, Chimera annule les apparitions en attente et rétablit les effets temporaires qu’il a appliqués. Les objets déjà créés et les dégâts persistent jusqu’à la réinitialisation de la carte.
 
 ### Activer le ralenti et attribuer une touche
 
@@ -222,7 +224,7 @@ Chimera officiel garde ses fonctions standard, mais pas les panneaux Restored, p
 
 ## 11 · Rechercher et télécharger des cartes
 
-Faites glisser le coin inférieur droit vers le bas pour afficher plus de lignes. Faites défiler la liste avec la molette ou utilisez **Prev page** et **Next page**.
+Faites glisser le coin inférieur droit vers le bas pour afficher plus de lignes. Utilisez la molette sur la liste, faites glisser la barre de défilement ou appuyez sur Page haut et Page bas.
 
 ### Cartes individuelles
 
@@ -252,6 +254,6 @@ Dans la configuration portable standard, les cartes multijoueurs vont dans `My G
 
 ### Choisir les cartes à partager
 
-Ouvrez **P2P sharing**. **P2P downloads** gère les nouveaux téléchargements BitTorrent. **Share maps** autorise l’envoi. Les deux options sont actives par défaut et **Share: all eligible maps** propose vos cartes personnalisées admissibles et vérifiées. Les valeurs OFF déjà enregistrées sont prioritaires. Les joueurs qui échangent des données avec vous en P2P voient votre adresse IP.
+Ouvrez **P2P sharing**. **P2P downloads** gère les nouveaux téléchargements BitTorrent. **Share maps** autorise l’envoi. L’INI fourni active les deux options et **Share: all eligible maps** propose vos cartes personnalisées admissibles et vérifiées. Les valeurs OFF déjà enregistrées sont prioritaires. Les joueurs qui échangent des données avec vous en P2P voient votre adresse IP.
 
 Pour choisir des fichiers, passez à **Share: selected this session** et cochez **Share this session** pour chaque fichier vérifié dans **Installed maps**. **Upload: menus / campaign** vaut **2 MiB/s** par défaut et **Upload: multiplayer** vaut **1 MiB/s**. Ces plafonds globaux alternent à l’entrée et à la sortie du multijoueur. Les réglages durables s’enregistrent aussitôt dans `[map_p2p]` de `chimera.ini`. Le choix des fichiers vaut pour la session.

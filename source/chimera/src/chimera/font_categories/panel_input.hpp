@@ -26,7 +26,12 @@ namespace Chimera::FontCategories {
         static constexpr int delta_per_notch=120;
         int pending=0;
         void add_delta(int delta) noexcept {
-            pending=std::clamp(pending+delta,-12*delta_per_notch,12*delta_per_notch);
+            constexpr int limit=12*delta_per_notch;
+            pending=std::clamp(pending+std::clamp(delta,-2*limit,2*limit),-limit,limit);
+        }
+        void capture(int &relative_z) noexcept {
+            add_delta(relative_z);
+            relative_z=0;
         }
         int take_rows() noexcept {
             const int notches=pending/delta_per_notch;

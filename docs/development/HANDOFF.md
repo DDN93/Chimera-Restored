@@ -1,8 +1,55 @@
 # Development handoff
 
-## Current candidate — resizable map lists and Verify all
+## Current candidate — cheats in solo hosted LAN
 
-The working manifest identifies PE32 i386 DLL
+PE32 i386 DLL `598c8bccf2f079bc6d9cdb78262694b5b525048cd87f7b45dff16004508845b6`.
+General, Spartan, bounded native spawns, camera, wireframe, manual simulation
+speed and Slow motion are available in campaign or in a private LAN match
+hosted by the sole local player. The LAN check requires agreement between
+the two player counts and the private listen-host flags. Teleport and
+`map_name` remain campaign-only. Spawns and ground shields depend on the
+loaded map's available tags.
+
+When a second player joins or the session ends, the runtime cancels pending
+actions and restores reversible values it owns. Native actions already
+performed, such as spawning an object, remain part of the map state.
+
+MINGW32 compilation, the 931-file source guard, PE32 and the 13 imports
+passed. The automatic tests cover session eligibility, restoration, spawn,
+Spartan, ground shields, Slow motion, settings and the localized panel. See
+`outputs/Closure-20261127/solo-lan/` for the patch, evidence and test plan.
+
+The assisted English Individual test confirmed cheats in a solo hosted LAN
+match. The log recorded Deathless and Super jump activation. The rollback
+matched all 240 file hashes and 84 directories. Revocation when a second
+player enters was exercised by the automated fixtures. The assisted result
+is in `game-qa/RESULT_IT.md` under the same evidence directory.
+
+The 27 November package INIs set the Restored HUD layout with 32 × 24
+margins and enable P2P and sharing for eligible maps, capped at 2 MiB/s down
+and 1 MiB/s up. These are distribution settings. The source manifest records
+the build inputs and DLL that the package uses.
+
+## Native wheel and shared footer checkpoint
+
+PE32 i386 DLL `7755b69e06ba649aae1de22c8eabde7b6477c3e5caf704a789cf67526a3ec965`.
+The assisted test of `1e7482b2` found that wheel scrolling failed in Halo.
+The new candidate reads the relative Z field from the signature-guarded
+Halo CE DirectInput mouse report. The panel consumes the wheel while open
+and applies it to the painted list under the panel cursor. Overflowing
+lists use a draggable scrollbar. Maps also supports Page Up and Page Down.
+Save, Reload and Undo share the bottom row in Fonts and both Visual pages.
+
+The build, synthetic x86 trampoline and UI tests passed. The assisted
+English Individual test confirmed physical wheel scrolling, scrollbar drag
+and the controls in the bottom row. After the test, all 240 file hashes
+and 84 directories in the test client matched the starting inventory. See
+`outputs/Closure-20261127/scroll-footer/` for the patch, audits, logs and
+the assisted result in `game-qa/RESULT_IT.md`.
+
+## Resizable map lists and Verify all checkpoint
+
+The checkpoint identifies PE32 i386 DLL
 `88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f`.
 Map list capacity, hitboxes and page navigation now use the visible panel
 height. Installed maps has Verify all and Stop verification. The worker
@@ -16,14 +63,12 @@ Fonts Compact/Expand, the picker, an INI save and reload, Visual, and the
 signed collections catalog were observed. The user found that resized Maps
 lists still used a fixed row count. The test was rolled back and all 240 file
 hashes matched. The replacement candidate passed the geometry, GDI, live
-worker fixture and downloader regression suites. Visibility of the new rows,
-their hitboxes and Verify all inside Halo remain to be checked. The public
-source publication and nine SFX are pending the release checks.
+worker fixture and downloader regression suites. The assisted Verify all run
+reported 33 entries, zero problems and four skipped resources.
 
-## Current development candidate — F10 layout, 27 November 2026
+## Earlier F10 layout checkpoint — 27 November 2026
 
-The working source manifest now describes the approved Fonts / Cheats / Maps
-layout, built as PE32 i386 with SHA-256
+The approved Fonts / Cheats / Maps layout was built as PE32 i386 with SHA-256
 `7599d8cc0f6b44930e13f0610268f0a2b28bfe68db94e70f13be00b1a23e4c01`.
 This is a development candidate, not an update to the released SFX below.
 The checkpoint was the signed-collections DLL
@@ -50,8 +95,8 @@ production DLL compiler flags and gameplay source were not changed for this.
 
 ## Start here
 
-This snapshot is the authoritative continuation point, not the conversation.
-Production DLL SHA-256: `321adfa0f0cb824c266d5edd2f9f687189ad2115c3b5a74b8726bea6fec7d861`.
+Use this source snapshot and its current manifest to continue development.
+The 25 November release DLL SHA-256 is `321adfa0f0cb824c266d5edd2f9f687189ad2115c3b5a74b8726bea6fec7d861`.
 Previous custom-content source digest: `a913c2d24791c2a35d8d158afa5bc1a7886c4148ff1cce84ca7f73e62c2d28f8` (934 sealed development files;
 the exact compiler source subset has its own current manifest).
 Upstream base: official Chimera r1326, f8859e01e6f4608a5138b20299dea064038a7473.
@@ -88,14 +133,11 @@ catalogs edited by a player still take precedence in their respective views.
 The initial feed contains 20 collections and 41 map entries. It was published
 on 27 November at DDN93/chimera-map-collections and successfully fetched and
 verified inside Halo with candidate 1e655dbc. The file config/collections-feed.url
-contains the production HTTPS endpoint. The current F10 candidate and the nine
-SFX still require final integration/testing. The maintainer's private signing
-key stays outside the workspace. [Publishing and key custody](COLLECTIONS_PUBLICATION_IT.md)
-The current closure checklist is reports/RELEASE_READINESS_20261127_IT.txt.
+contains the production HTTPS endpoint. The maintainer's private signing key
+stays outside the workspace. [Publishing and key custody](COLLECTIONS_PUBLICATION_IT.md)
 
-- The panel scrolls lists with the mouse wheel over the rows. The window-thread
-  message hook is attached while the panel is open. The view and the click
-  targets use the same first visible row and row count.
+- The panel scrolls the overflowing list under its pointer. The view,
+  scrollbar and click targets use the same first visible row and row count.
 - Green buttons save, red buttons cancel or move files to recovery, blue
   buttons start operations, and amber buttons apply presets or restore values.
 - Visual → HUD groups margins, widescreen layout and camera/weapon FOV.

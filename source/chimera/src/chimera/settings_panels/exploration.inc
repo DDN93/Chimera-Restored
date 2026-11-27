@@ -5,11 +5,11 @@ namespace Chimera::SettingsPanels {
 namespace {
     bool flying=false,nav_panel=true,nav_focus=false,wire_owned=false,wire_before=false;
     bool speed_owned=false,hud_owned=false,hud_before=true;
-    float fly_speed=4.0F,speed_before=1.0F,yaw=0,pitch=0;
+    float fly_speed=4.0F,speed_before=1.0F,speed_applied=1.0F,yaw=0,pitch=0;
     CameraData fly_pose{};
     ULONGLONG fly_time=0;
     void camera_render() {
-        if(flying)camera_data()=fly_pose;
+        if(flying && exploration_available())camera_data()=fly_pose;
     }
     bool set_bool(const char *name,bool next) {
         char cmd[80];std::snprintf(cmd,sizeof(cmd),"%s %u",name,next?1:0);execute_script(cmd);
@@ -19,19 +19,25 @@ namespace {
         char cmd[64];std::snprintf(cmd,sizeof(cmd),"game_speed %.8f",static_cast<double>(next));execute_script(cmd);
         return std::fabs(simulation_speed()-next)<.01F;
     }
+    void restore_game_speed() {
+        if(!speed_owned)return;
+        const auto connection=server_type();
+        if((connection!=SERVER_NONE && connection!=SERVER_LOCAL) ||
+            std::fabs(simulation_speed()-speed_applied)>=.001F || set_speed(speed_before))speed_owned=false;
+    }
     void reset_exploration() {
         stop_camera();
         if(wire_owned){set_bool("rasterizer_wireframe",wire_before);wire_owned=false;}
-        if(speed_owned){set_speed(speed_before);speed_owned=false;}
+        restore_game_speed();
         if(hud_owned){execute_script(hud_before?"show_hud true":"show_hud false");hud_owned=false;}
     }
     void exploration_frame() {
-        const bool allowed=exploration_available();
+        const bool allowed=(!flying && !wire_owned) || exploration_available();
         if(!allowed) {
             stop_camera();
-            if(wire_owned){set_bool("rasterizer_wireframe",false);wire_owned=false;}
+            if(wire_owned){set_bool("rasterizer_wireframe",wire_before);wire_owned=false;}
         }
-        if(speed_owned && !campaign_available()){set_speed(speed_before);speed_owned=false;}
+        if(speed_owned && !campaign_session() && !solo_lan_session())restore_game_speed();
         if(!flying)return;
         const auto now=GetTickCount64();
         const float dt=std::min((now-fly_time)/1000.0F,.05F);fly_time=now;
@@ -49,16 +55,7 @@ namespace {
     }
 }
     bool exploration_available() noexcept {
-        if(!world.ready)return false;
-        const auto &m=get_map_header();
-        if(!m.is_valid() || m.game_type==MAP_USER_INTERFACE)return false;
-        auto &t=PlayerTable::get_player_table();
-        bool valid=valid_table(t.first_element!=nullptr,t.element_size,sizeof(Player),t.current_size,t.count,t.max_elements,16);
-        const auto *local=valid?local_player():nullptr;
-        unsigned n=0;
-        if(valid)for(unsigned i=0;i<t.current_size;++i)if(t.first_element[i].player_id!=0xFFFF)++n;
-        valid=valid && n==t.count;
-        return exploration_allowed(true,m.game_type,server_type(),local && !local->object_id.is_null(),n,valid);
+        return gameplay_cheats_available();
     }
     bool free_camera() noexcept {return flying;}
     float camera_speed() noexcept {return fly_speed;}
@@ -108,12 +105,13 @@ namespace {
             status=before?"Wireframe OFF":"Wireframe ON";return;
         }
         if(id>=577 && id<=579) {
-            if(!campaign_available() || !has_console_function("game_speed")){status="Game speed is campaign only";return;}
+            if(!gameplay_cheats_available() || !has_console_function("game_speed")){status="Game speed requires campaign or a solo private LAN host";return;}
             const float actual=simulation_speed();
             const float next=id==579?1.0F:std::clamp(actual*(id==577?.5F:2.0F),.25F,2.0F);
-            if(!speed_owned)speed_before=actual;
-            if(!set_speed(next)){status="Halo rejected game speed";return;}speed_owned=true;
-            status="Game speed changed; restored on map change";return;
+            if(!speed_owned || std::fabs(actual-speed_applied)>=.001F)speed_before=actual;
+            if(!set_speed(next)){status="Halo rejected game speed";return;}
+            speed_applied=simulation_speed();speed_owned=true;
+            status="Game speed changed; restored when this session ends";return;
         }
         if(id==580) {
             int before=hud_visible_state();

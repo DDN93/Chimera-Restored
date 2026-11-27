@@ -124,6 +124,24 @@ namespace Chimera::SettingsPanels {
             value=desired;player=id;pending=false;return changed;
         }
     };
+    struct SpartanSpeedLease {
+        unsigned player=~0U;
+        float original=1.0F,applied=1.0F;
+        bool apply(float &value,float desired,unsigned id) noexcept {
+            if(!std::isfinite(value) || !std::isfinite(desired) || desired<.8F || desired>1.5F)return false;
+            if(player!=id || value!=applied)original=value;
+            player=id;
+            applied=desired;
+            const bool changed=value!=desired;
+            value=desired;
+            return changed;
+        }
+        bool restore(float &value,unsigned id) noexcept {
+            if(player!=id || value!=applied || value==original)return false;
+            value=original;
+            return true;
+        }
+    };
     struct VehicleMeleeCredit {
         std::array<unsigned,32> targets{};unsigned count=0;bool active=false,overflow=false;
         void begin() noexcept {count=0;overflow=false;active=true;}
