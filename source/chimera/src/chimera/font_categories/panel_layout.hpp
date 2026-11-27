@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
+#include <cstdint>
 namespace Chimera::FontCategories::PanelLayout {
     // Only the editor uses these coordinates; game text/highlight bounds stay
     // in Halo's 480-high virtual space. Input applies the inverse transform.
@@ -7,6 +8,29 @@ namespace Chimera::FontCategories::PanelLayout {
     constexpr double to_screen(double value) noexcept {return value*scale;}
     constexpr double from_screen(double value) noexcept {return value/scale;}
     inline constexpr double height=480.0/scale;
+
+    enum class ButtonRole { Control, Save, Cancel, Action, Preset };
+    struct ButtonColors { std::uint32_t background,border,text; };
+    constexpr ButtonColors button_colors(ButtonRole role,bool enabled,bool selected) noexcept {
+        if(!enabled)return {0x16222E,0x354A58,0x8B9FAD};
+        switch(role) {
+            case ButtonRole::Save:return {0x174234,0x6BCCA0,0xF5FFF9};
+            case ButtonRole::Cancel:return {0x462733,0xEA9098,0xFFF4F5};
+            case ButtonRole::Action:return {0x193E59,0x78BAE9,0xF2F9FF};
+            case ButtonRole::Preset:return selected?ButtonColors{0x60471F,0xFFDE9C,0xFFF5DD}:
+                ButtonColors{0x45371F,0xDBAD62,0xFFF5DD};
+            default:return selected?ButtonColors{0x12394D,0x50DCF4,0xC6FAFF}:
+                ButtonColors{0x1A293B,0x537989,0xF2F2F2};
+        }
+    }
+
+    struct VisualLayout {
+        static constexpr double margin_heading=72,hud_presets=92,margin_x=116,margin_y=140;
+        static constexpr double hud_options=164,widescreen_heading=188,widescreen=206;
+        static constexpr double fov_heading=230,fov_number=250,fov_modes=274,weapon_fov=298;
+        static constexpr double fps_options=76,fps_number=102;
+        static constexpr double minimum_height(bool hud) noexcept { return hud?364.0:210.0; }
+    };
 
     // Both font densities expose all seven properties. Compact only changes
     // spacing, never the selection or the controls available to the player.

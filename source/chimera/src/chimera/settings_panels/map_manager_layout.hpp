@@ -111,14 +111,24 @@ namespace Chimera::SettingsPanels::MapManagerUI {
     constexpr bool matches(bool installed,bool downloadable,Filter filter) noexcept {
         return filter==Filter::All || (filter==Filter::Installed?installed:downloadable&&!installed);
     }
-    constexpr std::size_t clamp_page(std::size_t page,std::size_t count,unsigned row_count) noexcept {
-        return !count || !row_count?0:std::min(page,((count-1)/row_count)*row_count);
+    constexpr std::size_t last_page(std::size_t count,std::size_t row_count) noexcept {
+        return row_count && count>row_count?count-row_count:0;
+    }
+    constexpr std::size_t clamp_page(std::size_t page,std::size_t count,std::size_t row_count) noexcept {
+        return std::min(page,last_page(count,row_count));
     }
     constexpr std::size_t previous_page(std::size_t page,unsigned row_count) noexcept {
         return page>row_count?page-row_count:0;
     }
     constexpr std::size_t next_page(std::size_t page,std::size_t count,unsigned row_count) noexcept {
-        return row_count && page<count && count-page>row_count?page+row_count:page;
+        const auto last=last_page(count,row_count);
+        return page<last?page+std::min(last-page,static_cast<std::size_t>(row_count)):page;
+    }
+    constexpr std::size_t scroll_rows(std::size_t first,std::size_t count,std::size_t visible,int step) noexcept {
+        const auto last=last_page(count,visible);
+        first=std::min(first,last);
+        if(step>=0)return first+std::min(last-first,static_cast<std::size_t>(step));
+        return first-std::min(first,static_cast<std::size_t>(-static_cast<std::int64_t>(step)));
     }
     // Remote metadata is always presented as a bounded single line. The backend
     // validates UTF-8; this guard preserves complete code points at the UI limit.

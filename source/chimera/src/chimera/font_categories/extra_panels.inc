@@ -108,18 +108,11 @@
                      PanelLayout::from_screen(left+area-margins.x),PanelLayout::from_screen(480-margins.y)},cyan);
         }
         panel_rect({x,y,x+w,y+h},{.96F,.02F,.035F,.06F});outline({x,y,x+w,y+h},cyan);
-        r.controls.clear();draw_tabs();
+        r.controls.clear();r.wheel_bounds={};draw_tabs();
         double section_offset=0;
         auto button=[&](std::string label,double left,double top,double width,int id,bool enabled=true,bool selected=false) {
             top+=section_offset;
-            Rect bounds{x+left,y+top,x+left+width,y+top+18};
-            panel_rect(bounds,selected?ColorARGB{1,.06F,.22F,.3F}:ColorARGB{.95F,.1F,.16F,.23F});
-            outline(bounds,selected?cyan:ColorARGB{.65F,.3F,.5F,.6F});
-            panel_control(std::move(label),static_cast<std::int16_t>(bounds.left+2),static_cast<std::int16_t>(bounds.top),
-                static_cast<std::int16_t>(width-4),18,enabled?white:muted,true);
-            // Disabled controls still expose their localized help, but actions
-            // recheck runtime eligibility before dispatching anything.
-            r.controls.push_back({bounds,id});
+            draw_panel_button(std::move(label),{x+left,y+top,x+left+width,y+top+18},id,enabled,selected);
         };
         line(is_hud?VisualText::get(VisualText::Title,language):is_content?ManagerText::get(ManagerText::Title,language):"CHEATS & EXPLORATION",x+8,y+3,w-112,cyan);
         r.controls.push_back({{x,y,x+w-105,y+21},Header});
@@ -150,7 +143,7 @@
             button(tr(C::Back),12+quarter,72,quarter,ContentBack,!content_group.empty());
             button(tr(C::Previous),16+quarter*2,72,quarter,ContentPrevious,content_page>0);
             const auto layout=SettingsPanels::content_layout(h);
-            button(tr(C::Next),20+quarter*3,72,quarter,ContentNext,content_page+layout.rows<content_rows.size());
+            button(tr(C::Next),20+quarter*3,72,quarter,ContentNext,ManagerUI::next_page(content_page,content_rows.size(),layout.rows)!=content_page);
             std::string heading;
             if(!SettingsPanels::custom_content_scan().catalog_valid)heading=tr(C::CatalogError);
             else if(content_group.empty())heading=tr(content_kind==CustomContent::Kind::Other?C::Levels:C::GroupHelp);
@@ -181,12 +174,14 @@
             }
         } else if(is_hud) {
             namespace V=VisualText;auto tr=[&](V::Key k){return V::get(k,language);};
+            using Layout=PanelLayout::VisualLayout;
             const bool ready=hud_ready();const auto &config=hud();const auto margins=effective(config);const auto &v=visual();
             const double third=(inner-8)/3;
             button(tr(V::Save),8,24,third,Save,ready);button(tr(V::Undo),12+third,24,third,Cancel,ready);
             button(tr(V::Load),16+third*2,24,third,Reload);
-            button(tr(V::Camera),8,46,(inner-4)/2,660,true,!visual_hud_page);
-            button(tr(V::Hud),12+(inner-4)/2,46,(inner-4)/2,661,true,visual_hud_page);
+            const double half=(inner-4)/2;
+            button(tr(V::Hud),8,46,half,661,true,visual_hud_page);
+            button(tr(V::FrameRate),12+half,46,half,660,true,!visual_hud_page);
             auto numeric=[&](unsigned i,double top,const char *label,int number,int low,int high) {
                 panel_control(label,x+8,y+top,112,18,white,false);
                 const bool automatic_fov=i==2 && (v.fov_mode==0 || v.fov_mode==3);
@@ -201,27 +196,29 @@
                 button(std::string(checked?"[x] ":"[ ] ")+tr(k),left,top,width,id,enabled,checked);
             };
             if(visual_hud_page) {
+                line(tr(V::Margins),x+8,y+Layout::margin_heading,inner,cyan);
                 const double choice=(inner-12)/4;
-                button("Restored",8,72,choice,HudRestored,ready,config.mode==HudMode::Restored);
-                button("OG Xbox",12+choice,72,choice,HudXbox,ready,config.mode==HudMode::Xbox);
-                button("PC",16+2*choice,72,choice,HudPC,ready,config.mode==HudMode::PC);
-                button(tr(V::Manual),20+3*choice,72,choice,HudManual,ready,config.mode==HudMode::Manual);
-                numeric(0,102,tr(V::Horizontal),margins.x,8,48);
-                numeric(1,134,tr(V::Vertical),margins.y,8,36);
-                check(V::Guides,r.hud_guides,8,166,inner,HudGuides);
-                const auto visible=hud_visible_state();check(V::Visible,visible>0,8,190,inner,580,visible>=0);
-            } else {
-                numeric(2,72,v.fov_mode==2?"FOV (V)":"FOV (H)",static_cast<int>(std::lround(v.fov)),30,150);
-                const double half=(inner-4)/2;
-                button(tr(V::Auto),8,96,half,662,ready,v.fov_mode==0);
-                button(tr(V::Original),12+half,96,half,663,ready,v.fov_mode==3);
-                panel_control(tr(V::Widescreen),x+8,y+120,inner,16,cyan,false);
-                const double part=(inner-12)/4;
+                button("Restored",8,Layout::hud_presets,choice,HudRestored,ready,config.mode==HudMode::Restored);
+                button("OG Xbox",12+choice,Layout::hud_presets,choice,HudXbox,ready,config.mode==HudMode::Xbox);
+                button("PC",16+2*choice,Layout::hud_presets,choice,HudPC,ready,config.mode==HudMode::PC);
+                button(tr(V::Manual),20+3*choice,Layout::hud_presets,choice,HudManual,ready,config.mode==HudMode::Manual);
+                numeric(0,Layout::margin_x,tr(V::Horizontal),margins.x,8,48);
+                numeric(1,Layout::margin_y,tr(V::Vertical),margins.y,8,36);
+                check(V::Guides,r.hud_guides,8,Layout::hud_options,half,HudGuides);
+                const auto visible=hud_visible_state();
+                check(V::Visible,visible>0,12+half,Layout::hud_options,half,580,visible>=0);
+                line(tr(V::Widescreen),x+8,y+Layout::widescreen_heading,inner,cyan);
                 const V::Key labels[]={V::Off,V::Normal,V::Center,V::Wide};
-                for(int i=0;i<4;++i)button(tr(labels[i]),8+i*(part+4),138,part,664+i,ready&&(i!=0||visual_widescreen_off_available()),v.widescreen==i);
-                check(V::Weapon,v.weapon_fov,8,164,inner,668,ready);
-                check(V::ShowFPS,v.show_fps,8,190,half,669,ready);check(V::Limit,v.limit_fps,12+half,190,half,670,ready);
-                numeric(3,214,tr(V::Limit),v.fps,30,1000);
+                for(int i=0;i<4;++i)button(tr(labels[i]),8+i*(choice+4),Layout::widescreen,choice,664+i,ready&&(i!=0||visual_widescreen_off_available()),v.widescreen==i);
+                line(tr(V::FieldOfView),x+8,y+Layout::fov_heading,inner,cyan);
+                numeric(2,Layout::fov_number,v.fov_mode==2?"FOV (V)":"FOV (H)",static_cast<int>(std::lround(v.fov)),30,150);
+                button(tr(V::Auto),8,Layout::fov_modes,half,662,ready,v.fov_mode==0);
+                button(tr(V::Original),12+half,Layout::fov_modes,half,663,ready,v.fov_mode==3);
+                check(V::Weapon,v.weapon_fov,8,Layout::weapon_fov,inner,668,ready);
+            } else {
+                check(V::ShowFPS,v.show_fps,8,Layout::fps_options,half,669,ready);
+                check(V::Limit,v.limit_fps,12+half,Layout::fps_options,half,670,ready);
+                numeric(3,Layout::fps_number,"FPS",v.fps,30,1000);
             }
         } else if(spartan_picker) {
             const double y=r.panel_y+CheatsLayout::section_offset;
@@ -309,11 +306,12 @@
             line(CheatsText::get(CheatsText::CameraPanel,language),x+8,y+183,inner,muted);
         } else if(map_picker) {
             const double y=r.panel_y+CheatsLayout::section_offset;
+            const auto &list=campaign_maps();
+            map_page=static_cast<unsigned>(ManagerUI::clamp_page(map_page,list.size(),5));
             button("< Cheats",8,24,90,560);
             button("Previous",102,24,80,561,map_page>0);
             button("Next",186,24,70,562,map_page+5<campaign_maps().size());
             line("Installed campaign maps",x+264,y+24,inner-256,muted);
-            const auto &list=campaign_maps();
             for(unsigned i=0;i<5 && map_page+i<list.size();++i) {
                 const auto &map=list[map_page+i];
                 button(map.code+" | "+map.title,8,54+i*24,inner,600+i,true,map_selected==map_page+i);

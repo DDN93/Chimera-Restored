@@ -48,6 +48,7 @@
 #include "../text_calibration/render.hpp"
 #include "../text_calibration/widget_bridge.hpp"
 #include <windows.h>
+#include <windowsx.h>
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -68,7 +69,7 @@ namespace {
     constexpr double property_top=PanelLayout::FontLayout::property_top;
     constexpr double tab_rail=44;
     enum class PanelTab {Fonts,HUD,Cheats,Content};
-    bool visual_hud_page=false;
+    bool visual_hud_page=true;
     enum class Property : unsigned { Size,Width,Weight,OffsetX,OffsetY,ShadowX,ShadowY,Count };
     constexpr unsigned property_count=static_cast<unsigned>(Property::Count);
     enum Action { Save=1,Cancel,ToggleMode,Reload,ToggleEnabled,PreviousCategory,NextCategory,
@@ -143,6 +144,8 @@ namespace {
         std::array<bool,256> keys{},previous{};
         std::array<DWORD,256> repeat{};
         std::vector<Control> controls;
+        Rect wheel_bounds{};
+        PanelWheel wheel;
         std::string status,number;
         std::wstring family;
         std::vector<std::wstring> font_names;
@@ -176,6 +179,32 @@ namespace {
     }
     double virtual_width() noexcept { return r.height?r.width*480.0/r.height:640; }
     double layout_width() noexcept {return PanelLayout::from_screen(virtual_width());}
+    HHOOK panel_wheel_hook=nullptr;
+    LRESULT CALLBACK panel_wheel_message(int code,WPARAM mode,LPARAM value) noexcept {
+        if(code==HC_ACTION && mode==PM_REMOVE) {
+            auto &message=*reinterpret_cast<MSG *>(value);
+            const auto bounds=r.wheel_bounds;
+            if(message.message==WM_MOUSEWHEEL && r.open && r.input_safe && !r.controls.empty() &&
+                !r.panel_drag && !r.panel_resize && r.slider<0 && bounds.right>bounds.left &&
+                message.hwnd==GetForegroundWindow()) {
+                POINT pointer{GET_X_LPARAM(message.lParam),GET_Y_LPARAM(message.lParam)};
+                RECT client{};
+                if(ScreenToClient(message.hwnd,&pointer) && GetClientRect(message.hwnd,&client) &&
+                    client.right>0 && client.bottom>0 &&
+                    inside(bounds,pointer.x*layout_width()/client.right,pointer.y*PanelLayout::height/client.bottom)) {
+                    r.wheel.add_delta(GET_WHEEL_DELTA_WPARAM(message.wParam));
+                    message.message=WM_NULL;
+                }
+            }
+        }
+        return CallNextHookEx(nullptr,code,mode,value);
+    }
+    void start_panel_wheel(HWND window) noexcept {
+        // Keep the hook on the panel's own window thread.
+        const auto thread=GetWindowThreadProcessId(window,nullptr);
+        if(thread==GetCurrentThreadId() && !panel_wheel_hook)
+            panel_wheel_hook=SetWindowsHookExW(WH_GETMESSAGE,panel_wheel_message,nullptr,thread);
+    }
     bool gameplay_input_owned=false,map_picker=false,map_confirm=false,camera_picker=false,spartan_picker=false,overshield_picker=false,slow_motion_picker=false;
     bool controls_hook_ready=false;
     using ControlsUpdate=std::uint32_t (*)();
@@ -278,7 +307,7 @@ namespace {
         const double height=r.compact?r.compact_h:r.full_height;
         if(r.tab==PanelTab::Fonts)return std::max(height,PanelLayout::fonts(r.compact).minimum_height());
         if(r.family_input)return std::max(height,282.0);
-        if(r.tab==PanelTab::HUD)return std::max(height,290.0);
+        if(r.tab==PanelTab::HUD)return std::max(height,PanelLayout::VisualLayout::minimum_height(visual_hud_page));
         if(r.tab==PanelTab::Content)return std::max(height,ManagerUI::minimum_height(r.compact));
         if(r.tab==PanelTab::Cheats) {
             return std::max(height,CheatsLayout::minimum_height(spartan_picker,camera_picker,slow_motion_picker));
@@ -343,6 +372,8 @@ namespace {
         SettingsPanels::save_spartan_custom(r.status);
         r.highlights.clear();
         r.open=false;r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=r.numeric=-1;r.family_input=false;
+        if(panel_wheel_hook)UnhookWindowsHookEx(std::exchange(panel_wheel_hook,nullptr));
+        r.wheel={};r.wheel_bounds={};
         r.family_select_all=r.focus_capture=false;r.controls.clear();r.drain=2;release_gameplay_input();
     }
     void block_gameplay_tick() {
@@ -565,10 +596,16 @@ namespace {
     std::size_t family_rows() noexcept {
         return static_cast<std::size_t>(std::clamp(std::floor((panel_height()-property_top-72)/22),3.0,10.0));
     }
+    void reveal_family_selection() noexcept {
+        const auto rows=family_rows();
+        if(r.font_selection<r.font_first)r.font_first=r.font_selection;
+        else if(r.font_selection>=r.font_first+rows)r.font_first=r.font_selection-rows+1;
+    }
     void move_family_selection(int step) noexcept {
         if(r.font_matches.empty())return;
         const auto last=static_cast<int>(r.font_matches.size()-1);
         r.font_selection=static_cast<std::size_t>(std::clamp(static_cast<int>(r.font_selection)+step,0,last));
+        reveal_family_selection();
     }
     const std::wstring &selected_family() noexcept {
         return r.font_matches.empty()?r.family:r.font_names[r.font_matches[r.font_selection]];
@@ -594,6 +631,7 @@ namespace {
         if(entry!=r.font_names.end())r.font_selection=static_cast<std::size_t>(entry-r.font_names.begin());
         r.family_select_all=false;r.family_input=true;r.numeric=r.slider=-1;
         clamp_panel();
+        reveal_family_selection();
         r.status="Type to filter. Enter applies the selected font.";
     }
     bool commit_number() {
@@ -636,6 +674,7 @@ namespace {
         return true;
     }
     void action(int id) {
+        r.wheel={};
         if(r.focus_capture && id!=FocusAssign) {
             r.focus_capture=false;
             r.status=focus_text(FocusText::Cancelled);
@@ -646,7 +685,7 @@ namespace {
             if(!commit_number())return;
             r.tab=id==TabFonts?PanelTab::Fonts:id==TabHud?PanelTab::HUD:id==TabContent?PanelTab::Content:PanelTab::Cheats;
                         r.family_input=r.family_select_all=r.panel_drag=r.panel_resize=r.scroll_drag=false;
-            r.numeric=r.slider=-1;r.property=r.tab==PanelTab::HUD?(visual_hud_page?0:2):0;r.controls.clear();r.highlights.clear();
+            r.numeric=r.slider=-1;r.property=r.tab==PanelTab::HUD && !visual_hud_page?3:0;r.controls.clear();r.highlights.clear();
             const auto language=TextCalibration::loaded_ui_language();
             r.status=r.tab==PanelTab::Fonts?PanelHelp::get(PanelHelp::Key::Intro,language):
                 r.tab==PanelTab::HUD?SettingsPanels::VisualText::get(SettingsPanels::VisualText::Preview,language):
@@ -669,8 +708,11 @@ namespace {
             }
             if(id==ContentBack){content_group.clear();content_view();r.controls.clear();return;}
             const auto rows=SettingsPanels::content_layout(panel_height()).rows;
-            if(id==ContentPrevious){content_page=content_page>rows?content_page-rows:0;content_selected=content_page;content_confirm=false;return;}
-            if(id==ContentNext){if(content_page+rows<content_rows.size())content_page+=rows;content_selected=content_page;content_confirm=false;return;}
+            if(id==ContentPrevious || id==ContentNext) {
+                content_page=static_cast<unsigned>(id==ContentPrevious?ManagerUI::previous_page(content_page,rows):
+                    ManagerUI::next_page(content_page,content_rows.size(),rows));
+                content_selected=content_page;content_confirm=false;r.controls.clear();return;
+            }
             if(id>=ContentRowBase&&id<ContentRowBase+static_cast<int>(rows)) {
                 const auto selected=content_page+id-ContentRowBase;if(selected>=content_rows.size())return;
                 const auto row=content_rows[selected];content_confirm=false;
@@ -699,7 +741,11 @@ namespace {
         }
         if(r.tab==PanelTab::HUD) {
             if(id==580){SettingsPanels::exploration_action(id,r.status);return;}
-            if(id==660 || id==661){if(!commit_number())return;visual_hud_page=id==661;r.numeric=r.slider=-1;r.property=visual_hud_page?0:2;r.controls.clear();return;}
+            if(id==660 || id==661) {
+                if(!commit_number())return;
+                visual_hud_page=id==661;r.numeric=r.slider=-1;r.property=visual_hud_page?0:3;
+                r.controls.clear();clamp_panel();return;
+            }
             if(id>=662 && id<=670) {
                 if(!commit_number())return;
                 auto v=SettingsPanels::visual();
@@ -784,8 +830,11 @@ namespace {
             }
             if(id>=572 && id<=579){SettingsPanels::exploration_action(id,r.status);return;}
             if(id==560){camera_picker=spartan_picker=map_picker=slow_motion_picker=false;action(TabContent);return;}
-            if(id==561){if(map_page)map_page-=5;map_confirm=false;return;}
-            if(id==562){if(map_page+5<SettingsPanels::campaign_maps().size())map_page+=5;map_confirm=false;return;}
+            if(id==561 || id==562) {
+                map_page=static_cast<unsigned>(id==561?ManagerUI::previous_page(map_page,5):
+                    ManagerUI::next_page(map_page,SettingsPanels::campaign_maps().size(),5));
+                map_confirm=false;r.controls.clear();return;
+            }
             if(id>=600 && id<605){map_selected=map_page+id-600;map_confirm=false;return;}
             if(id==563){
                 if(map_selected>=SettingsPanels::campaign_maps().size())return;
@@ -973,13 +1022,31 @@ namespace {
     }
     PanelPointer panel_pointer;
 #include "map_manager_search_input.inc"
+    void scroll_panel_list(int step) noexcept {
+        auto scroll=[&](auto &first,std::size_t count,std::size_t visible) {
+            const auto next=ManagerUI::scroll_rows(first,count,visible,step);
+            if(first==next)return false;
+            first=next;r.controls.clear();return true;
+        };
+        if(r.tab==PanelTab::Content) {
+            if(manager_view==ManagerUI::View::Local) {
+                if(scroll(content_page,content_rows.size(),SettingsPanels::content_layout(panel_height()).rows))
+                    content_confirm=false;
+            }
+            else manager_scroll_rows(step);
+        }
+        else if(r.tab==PanelTab::Fonts && r.family_input)scroll(r.font_first,r.font_matches.size(),family_rows());
+        else if(r.tab==PanelTab::Cheats && map_picker) {
+            if(scroll(map_page,SettingsPanels::campaign_maps().size(),5))map_confirm=false;
+        }
+    }
     void mouse_input() {
         // The panel uses the Windows pointer, independently of Halo's legacy
         // relative cursor. All three APIs use this thread's DPI context, so the
         // client-to-viewport ratio also works with Windows display scaling.
         auto window=GetForegroundWindow();DWORD window_pid=0;
         if(!window || !GetWindowThreadProcessId(window,&window_pid) || window_pid!=GetCurrentProcessId()) {
-            r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;return;
+            r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;return;
         }
         POINT pointer{};RECT client{};
         const bool windows_pointer=GetCursorPos(&pointer) && ScreenToClient(window,&pointer) && GetClientRect(window,&client) &&
@@ -988,7 +1055,7 @@ namespace {
             // Never reinterpret a pointer outside the client as a game cursor.
             // No capture, clipping, activation or visibility changes are made.
             if(pointer.x<client.left || pointer.x>=client.right || pointer.y<client.top || pointer.y>=client.bottom) {
-                r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;return;
+                r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;return;
             }
             double native_x=0,native_y=0;
             const bool native=category_editor_safe() && TextCalibration::widget_cursor(native_x,native_y);
@@ -998,13 +1065,14 @@ namespace {
             r.mouse_x=panel_pointer.x;r.mouse_y=panel_pointer.y;
         }
         else if(!TextCalibration::widget_cursor(r.mouse_x,r.mouse_y)) {
-            r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;
+            r.wheel={};r.panel_drag=r.panel_resize=r.scroll_drag=false;r.slider=-1;
             r.status="Engine cursor unavailable; use the keyboard shortcuts";return;
         }
         if(!windows_pointer) {
             r.mouse_x=PanelLayout::from_screen(r.mouse_x);
             r.mouse_y=PanelLayout::from_screen(r.mouse_y);
         }
+        if(const auto rows=r.wheel.take_rows();rows)scroll_panel_list(rows);
         if(pressed(VK_LBUTTON)) {
             for(const auto &control:r.controls)if(inside(control.bounds,r.mouse_x,r.mouse_y)) {
                 if(control.action==Header) { r.panel_drag=true;r.drag_x=r.mouse_x-r.panel_x;r.drag_y=r.mouse_y-r.panel_y; }
@@ -1117,6 +1185,7 @@ namespace {
                     r.mouse_x=std::clamp(r.mouse_x,4.0,layout_width()-4);
                     r.mouse_y=std::clamp(r.mouse_y,4.0,PanelLayout::height-4);
                     r.open=true;r.highlight_armed=true;r.numeric=r.slider=-1;
+                    start_panel_wheel(window);
                     r.family_input=false;
                     const auto lang=TextCalibration::loaded_ui_language();
                     r.status=r.tab==PanelTab::Fonts?PanelHelp::get(PanelHelp::Key::Intro,lang):
@@ -1155,7 +1224,7 @@ namespace {
                 if(ctrl && pressed('H'))action(Compact);
                 if(r.tab==PanelTab::Content && maps_search && ctrl && pressed('F'))action(ManagerSearch);
                 if(r.tab==PanelTab::HUD) {
-                    if(pressed(VK_TAB))r.property=(visual_hud_page?0:2)+(r.property+1)%2;
+                    if(pressed(VK_TAB))r.property=visual_hud_page?(r.property+1)%3:3;
                     if(ctrl && pressed('N'))start_number(r.property);
                     if(ctrl && pressed(VK_LEFT,true))adjust(r.property,-1,shift);
                     if(ctrl && pressed(VK_RIGHT,true))adjust(r.property,1,shift);
@@ -1342,6 +1411,52 @@ namespace {
         panel_text(short_text(std::move(text),256),static_cast<std::int16_t>(x),static_cast<std::int16_t>(y),
                                   static_cast<std::int16_t>(width),17,color,ALIGN_LEFT);
     }
+    PanelLayout::ButtonRole button_role(int id) noexcept {
+        using Role=PanelLayout::ButtonRole;
+        switch(id) {
+            case Save:case ExportPreset:return Role::Save;
+            case Cancel:case CloseFamily:case CheatsOff:case FocusClear:case ManagerCancel:
+            case ManagerRemove:case ManagerStopVerifyBatch:return Role::Cancel;
+            case Reload:case RestoreCategory:case FontPreset:case HudPC:case HudRestored:case HudXbox:
+                return Role::Preset;
+            case ApplyFamily:case ContentRefresh:case ContentLoad:case ManagerRefresh:case ManagerDownload:
+            case ManagerCollectionsDownload:case ManagerPause:case ManagerResume:case ManagerRetry:
+            case ManagerVerify:case ManagerVerifyBatch:case FocusAssign:return Role::Action;
+            default:break;
+        }
+        if(r.tab==PanelTab::HUD && (id==662 || id==663 || id==665))return Role::Preset;
+        if(r.tab==PanelTab::Cheats) {
+            if(id==579 || id==610 || id==611)return Role::Preset;
+            if((id>=571 && id<=573) || id==563 ||
+               (id>CheatActionBase && id<CheatActionBase+5))return Role::Action;
+        }
+        return Role::Control;
+    }
+    void draw_panel_button(std::string label,Rect bounds,int id,bool enabled,bool selected) {
+        const bool fonts=r.tab==PanelTab::Fonts;
+        const bool list_row=(fonts && r.family_input && id>=FamilyRowBase) ||
+            (r.tab==PanelTab::Content && (manager_row_action(id) ||
+                (id>=ContentRowBase && id<ContentRowBase+static_cast<int>(ManagerUI::maximum_rows)))) ||
+            (r.tab==PanelTab::Cheats && map_picker && id>=600 && id<605);
+        const auto colors=PanelLayout::button_colors(list_row?PanelLayout::ButtonRole::Control:button_role(id),enabled,selected);
+        const auto rgb=[](std::uint32_t color) noexcept -> ColorARGB {
+            return {1,((color>>16)&255)/255.0F,((color>>8)&255)/255.0F,(color&255)/255.0F};
+        };
+        panel_rect(bounds,rgb(colors.background));
+        outline(bounds,rgb(colors.border));
+        const int padding=fonts?3:2;
+        const double width=bounds.right-bounds.left;
+        if(fonts)label=short_text(std::move(label));
+        panel_control(std::move(label),static_cast<std::int16_t>(bounds.left+padding),
+            static_cast<std::int16_t>(bounds.top),static_cast<std::int16_t>(width-2*padding),18,
+            rgb(colors.text),!fonts || id!=Family);
+        r.controls.push_back({bounds,id});
+        if(list_row) {
+            if(r.wheel_bounds.right<=r.wheel_bounds.left)
+                r.wheel_bounds={bounds.left,bounds.top,r.panel_x+r.panel_w-8,bounds.bottom};
+            else r.wheel_bounds.bottom=std::max(r.wheel_bounds.bottom,bounds.bottom);
+        }
+    }
 #include "extra_panels.inc"
     void scene(LPDIRECT3DDEVICE9) noexcept {
         if(!foreground())return;
@@ -1365,13 +1480,9 @@ namespace {
                 (r.highlights.truncated?"+":"")+" texts | panel covers "+std::to_string(covered);
             if(r.highlight && r.highlights.count)draw_category_highlight_outlines(r.highlights.boxes.data(),r.highlights.count);
             panel_rect({x,y,x+width,y+height},{.96F,.02F,.035F,.06F});
-            outline({x,y,x+width,y+height},cyan);r.controls.clear();draw_tabs();
+            outline({x,y,x+width,y+height},cyan);r.controls.clear();r.wheel_bounds={};draw_tabs();
             auto button=[&](std::string label,double left,double top,double width,int id,bool enabled=true,bool selected=false) {
-                Rect b{x+left,y+top,x+left+width,y+top+18};
-                panel_rect(b,{.95F,.10F,.16F,.23F});outline(b,selected?cyan:ColorARGB{.65F,.3F,.5F,.6F});
-                panel_control(short_text(std::move(label)),static_cast<std::int16_t>(b.left+3),static_cast<std::int16_t>(b.top),
-                    static_cast<std::int16_t>(width-6),18,enabled?(selected?cyan:white):muted,id!=Family);
-                r.controls.push_back({b,id});
+                draw_panel_button(std::move(label),{x+left,y+top,x+left+width,y+top+18},id,enabled,selected);
             };
             const auto layout=PanelLayout::fonts(r.compact);
             line("FONT SETTINGS",x+8,y+3,width-112,cyan);r.controls.push_back({{x,y,x+width-104,y+21},Header});
@@ -1413,15 +1524,12 @@ namespace {
                   manual()?"Source: chimera.ini | stock INI units":"Source: "+short_text(std::move(source),56),x+8,y+layout.source_top,inner,muted);
             if(r.family_input) {
                 const auto count=r.font_matches.size(),rows=family_rows();
-                if(r.font_selection<r.font_first)r.font_first=r.font_selection;
-                else if(r.font_selection>=r.font_first+rows)r.font_first=r.font_selection-rows+1;
-                r.font_first=std::min(r.font_first,count>rows?count-rows:0);
+                r.font_first=ManagerUI::clamp_page(r.font_first,count,rows);
                 button(r.family.empty()?"Search fonts...":"Search: "+narrow(r.family)+"_",8,layout.family_top,inner-74,Family);
                 button("Close",width-78,layout.family_top,70,CloseFamily);
                 for(std::size_t i=r.font_first;i<std::min(count,r.font_first+rows);++i) {
                     const double top=property_top+(i-r.font_first)*22;
-                    button(narrow(r.font_names[r.font_matches[i]]),8,top,inner-26,FamilyRowBase+static_cast<int>(i));
-                    if(i==r.font_selection)outline({x+8,y+top,x+8+inner-26,y+top+18},cyan);
+                    button(narrow(r.font_names[r.font_matches[i]]),8,top,inner-26,FamilyRowBase+static_cast<int>(i),true,i==r.font_selection);
                 }
                 if(count>rows) {
                     button("^",width-29,property_top,21,FamilyPageUp,r.font_first>0);

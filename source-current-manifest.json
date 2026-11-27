@@ -1,6 +1,6 @@
 {
-  "dll_sha256": "88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f",
-  "kind": "Resizable map lists and background installed map verification",
+  "dll_sha256": "1e7482b2343ca53cad9b65dce01cf98897c21400c91905e32a4897000541d8ad",
+  "kind": "Mouse wheel navigation, button roles, and Visual HUD/FPS sections",
   "schema_version": 1,
   "source_files": [
     {
@@ -1449,7 +1449,7 @@
     },
     {
       "path": "src/chimera/font_categories/editor.cpp",
-      "sha256": "5552bd4453f1de3fbc1632c9aed486ed999abd80826b6c4643123b92cc872535"
+      "sha256": "d413b1e00b49fdcb3683a86887884524819870ca19247a2f1c7e0146c1cf15a1"
     },
     {
       "path": "src/chimera/font_categories/editor.hpp",
@@ -1457,7 +1457,7 @@
     },
     {
       "path": "src/chimera/font_categories/extra_panels.inc",
-      "sha256": "1daecd3fbe8aa1c728fadd5ad55d48c8ea7a922ae19ce57c1643059f91129a5f"
+      "sha256": "e142e73468c0c353a1d0abef3742619ec939043a413224ea39d89923c42ef21e"
     },
     {
       "path": "src/chimera/font_categories/focus_hud.hpp",
@@ -1509,7 +1509,7 @@
     },
     {
       "path": "src/chimera/font_categories/map_manager_panel_state.inc",
-      "sha256": "0d092712cf16d534bc4b47d2d590e7ad84adabb5b89518575283f878b9010152"
+      "sha256": "2312c9a2498a4fcb5489e196ad1873bed811603244c4e3a7bf4ab1cc26467d42"
     },
     {
       "path": "src/chimera/font_categories/map_manager_search_input.inc",
@@ -1525,11 +1525,11 @@
     },
     {
       "path": "src/chimera/font_categories/panel_input.hpp",
-      "sha256": "04367335194abd89e7bb509b3e005dcb8d2365d331a97e2d4d7130a7b0b6a59f"
+      "sha256": "7948547afd18e37919c62fcd650a8dc4e063e25538f89f491955839ddf4d7863"
     },
     {
       "path": "src/chimera/font_categories/panel_layout.hpp",
-      "sha256": "1d573359cfc2034745f7e00c692d38073359ab839a2823a78130ef732988b721"
+      "sha256": "ab838d70e3e38789deb65e5b387a9c9b592e04d4b52fc9b3bdbaab31e8b7525a"
     },
     {
       "path": "src/chimera/font_categories/presets.cpp",
@@ -2981,7 +2981,7 @@
     },
     {
       "path": "src/chimera/settings_panels/map_manager_layout.hpp",
-      "sha256": "945536940d481806189b7f7c5c1af96ee9961925919143661c57b3bc8418c263"
+      "sha256": "a597eee3dea436e4c98f528bebdc6b35692e08c9036c0975602dca68d7cb42fb"
     },
     {
       "path": "src/chimera/settings_panels/map_manager_text.hpp",
@@ -3049,7 +3049,7 @@
     },
     {
       "path": "src/chimera/settings_panels/visual_text.hpp",
-      "sha256": "5e0c611187de50c300c85922ef04e628d44feae829edf980021553e16094df8d"
+      "sha256": "731c7c04b885c791e57f5ca0b54914eecc97930cfadb34f18bafe227f1b58c8d"
     },
     {
       "path": "src/chimera/signature/hac/HAC2_LICENSE",
@@ -3724,5 +3724,5 @@
       "sha256": "3836ec51b142f0068348d2d02d449af2655d3db82257adc9d35890be5f0bc583"
     }
   ],
-  "base_dll_sha256": "7599d8cc0f6b44930e13f0610268f0a2b28bfe68db94e70f13be00b1a23e4c01"
+  "base_dll_sha256": "88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f"
 }

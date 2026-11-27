@@ -66,10 +66,10 @@ Die automatische Initialisierung gilt nur für erkannte Originalkarten und Origi
 
 ### Die Ansicht einstellen
 
-1. Öffne **Strg+F10 → Anzeige → Kamera & FPS**.
+1. Öffne **Strg+F10 → Anzeige → HUD**.
 2. Wähle das automatische Sichtfeld, das Sichtfeld des Spiels oder einen manuellen Wert zwischen **30 und 150 Grad**.
 3. Wähle ein Breitbild-HUD-Layout. Bei aktivem HUD-Schriftensystem ist **Aus** nicht verfügbar. **Waffen-FOV fixieren** hält das Sichtfeld des Waffenmodells bei Änderungen des Kamera-FOV stabil.
-4. Schalte den FPS-Zähler ein und setze bei Bedarf ein Limit zwischen **30 und 1000 FPS**. Treiber und VSync können die Bildrate zusätzlich begrenzen.
+4. Unter **Bildrate (FPS)** kannst du den Zähler einschalten und ein Limit zwischen **30 und 1000 FPS** setzen. Treiber und VSync können die Bildrate zusätzlich begrenzen.
 5. Speichere die Einstellungen in der INI.
 
 ### Das HUD positionieren
@@ -222,7 +222,7 @@ Offizielles Chimera behält seine Standardfunktionen, enthält aber keine Restor
 
 ## 11 · Karten suchen und Sammlungen laden
 
-Ziehe die rechte untere Ecke nach unten, um mehr Zeilen zu sehen. Weitere Treffer erreichst du mit **Prev page** und **Next page**.
+Ziehe die rechte untere Ecke nach unten, um mehr Zeilen zu sehen. Scrolle mit dem Mausrad über der Liste oder nutze **Prev page** und **Next page**.
 
 ### Einzelne Karten
 
@@ -248,7 +248,7 @@ Unter **Installed maps** liest **Rescan files** beide Kartenordner erneut ein. *
 
 **Verify all** prüft installierte spielbare Karten aus beiden Ordnern im Hintergrund, unabhängig vom Suchfilter. Die Übersicht zeigt Fortschritt, Probleme und übersprungene Dateien. **Stop verification** behält bisherige Ergebnisse.
 
-Downloads landen standardmäßig unter `My Games\Halo CE\chimera\maps`. In `chimera.ini` kann `download_map_path` unter `[halo]` ein anderes Ziel festlegen.
+Mehrspielerkarten landen standardmäßig unter `My Games\Halo CE\chimera\maps`. Mit `download_map_path` unter `[halo]` in `chimera.ini` kannst du ein anderes Ziel festlegen. Kampagnen- und Firefight-Karten aus dem Panel landen im Ordner `maps` des Spiels.
 
 ### Freigabe einstellen
 

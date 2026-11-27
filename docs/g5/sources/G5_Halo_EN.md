@@ -66,10 +66,10 @@ Automatic initialization applies only to verified original maps and UI. With an 
 
 ### Adjust the view
 
-1. Open **Ctrl+F10 → Visual → Camera & FPS**.
+1. Open **Ctrl+F10 → Visual → HUD**.
 2. Choose **FOV Auto** to adapt to the aspect ratio, **Game FOV** to let Halo control it, or set a manual value between **30 and 150 degrees**.
 3. Choose a widescreen HUD layout. **Off** is unavailable when the HUD font system is active. **Lock weapon FOV** keeps the weapon model's field of view stable when the camera FOV changes.
-4. Select **Show FPS** and, if needed, enable an **FPS limit** between **30 and 1000**. Driver limits and VSync may still apply.
+4. Open **Frame rate (FPS)** for **Show FPS** and an optional **FPS limit** between **30 and 1000**. Driver limits and VSync may still apply.
 5. Save to the INI.
 
 ### Position the HUD
@@ -222,7 +222,7 @@ Official Chimera retains its standard features, but not the Restored panels, lan
 
 ## 11 · Find maps and download collections
 
-Drag the lower-right corner downward to show more rows. Use **Prev page** and **Next page** for the remaining results.
+Drag the lower-right corner downward to show more rows. Scroll with the wheel over the list, or use **Prev page** and **Next page**.
 
 ### Single maps
 
@@ -248,7 +248,7 @@ Under **Installed maps**, **Rescan files** rereads the two map directories. **Ve
 
 **Verify all** checks installed gameplay maps from both folders in the background, regardless of the current search. The summary shows progress, issues and skipped files. **Stop verification** keeps the results already obtained.
 
-In the standard portable configuration, downloads go to `My Games\Halo CE\chimera\maps`. The `download_map_path` key under `[halo]` in `chimera.ini` can set another location.
+Multiplayer downloads go to `My Games\Halo CE\chimera\maps` in the standard portable configuration. Set another destination with `download_map_path` under `[halo]` in `chimera.ini`. Campaign and Firefight maps downloaded through the panel go directly to the game's `maps` folder.
 
 ### Choose what to share
 

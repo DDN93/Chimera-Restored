@@ -2,7 +2,7 @@
 #pragma once
 #include <string_view>
 namespace Chimera::SettingsPanels::VisualText {
-enum Key {Title,Camera,Hud,Save,Load,Undo,Auto,Original,Normal,Center,Wide,Off,Weapon,ShowFPS,Limit,Horizontal,Vertical,Manual,Guides,Visible,Expand,Compact,Preview,Saved,Loaded,Failed,FovHelp,WideHelp,WeaponHelp,FpsHelp,SaveHelp,GameHelp,NumericHelp,Widescreen,NormalHelp,CenterHelp,Wide169Help,OffHelp,ReloadHelp,UndoHelp,Count};
+enum Key {Title,FrameRate,Hud,Save,Load,Undo,Auto,Original,Normal,Center,Wide,Off,Weapon,ShowFPS,Limit,Horizontal,Vertical,Manual,Guides,Visible,Expand,Compact,Preview,Saved,Loaded,Failed,FovHelp,WideHelp,WeaponHelp,FpsHelp,SaveHelp,GameHelp,NumericHelp,Widescreen,NormalHelp,CenterHelp,Wide169Help,OffHelp,ReloadHelp,UndoHelp,Margins,FieldOfView,Count};
 inline const char *get(Key k,std::string_view l) noexcept {
 constexpr std::string_view codes[]={"en","it","de","es","fr","ja","ko","zh"};
 if(l=="jp")l="ja";
@@ -11,7 +11,7 @@ if(l=="tw")l="zh";
 unsigned c=0;for(unsigned i=0;i<8;++i)if(codes[i]==l)c=i;
 static constexpr const char *texts[Count][8]={
 {"Visual","Visuale","Anzeige","Visual","Affichage","表示","화면","顯示"},
-{"Camera & FPS","Camera e FPS","Kamera & FPS","Cámara y FPS","Caméra et FPS","カメラ・FPS","카메라 및 FPS","鏡頭與 FPS"},
+{"Frame rate (FPS)","Frequenza fotogrammi (FPS)","Bildrate (FPS)","Fotogramas por segundo (FPS)","Fréquence d’images (FPS)","フレームレート（FPS）","프레임 속도(FPS)","影格率（FPS）"},
 {"HUD","HUD","HUD","HUD","HUD","HUD","HUD","HUD"},
 {"Save to INI","Salva in INI","INI speichern","Guardar en INI","Enregistrer INI","INIに保存","INI 저장","儲存至 INI"},
 {"Reload INI","Ricarica INI","INI laden","Recargar INI","Recharger INI","INI再読込","INI 다시 읽기","重新載入 INI"},
@@ -49,7 +49,9 @@ static constexpr const char *texts[Count][8]={
 {"Keep the HUD inside a centered 16:9 area on wider screens.","Sugli schermi più larghi mantiene l’HUD nella zona centrale 16:9.","Auf breiteren Bildschirmen HUD im mittigen 16:9-Bereich halten.","En pantallas más anchas, mantiene el HUD en una zona central 16:9.","Sur écran plus large, garde le HUD dans une zone centrale 16:9.","横長画面でもHUDを中央の16:9領域に配置。","더 넓은 화면에서 HUD를 중앙 16:9 영역에 배치합니다.","在更寬的螢幕上，將 HUD 保持在中央 16:9 區域。"},
 {"Disable the widescreen fix. Unavailable while font overrides are active.","Disattiva il fix widescreen. Non disponibile con i font override attivi.","Breitbildkorrektur aus. Mit aktiven Ersatzschriften nicht verfügbar.","Desactiva la corrección panorámica. No disponible con fuentes sustituidas.","Désactive la correction écran large. Indisponible avec les polices remplacées.","ワイド補正を無効化。代替フォント使用中は選択不可。","와이드 보정 끄기. 글꼴 대체가 활성화되면 사용할 수 없습니다.","關閉寬螢幕修正。啟用替代字型時無法使用。"},
 {"Read Visual and HUD from chimera.ini, discarding unsaved panel edits.","Rilegge Visuale e HUD da chimera.ini e scarta le modifiche non salvate.","Anzeige und HUD aus chimera.ini laden; ungespeicherte Änderungen verwerfen.","Lee Visual y HUD de chimera.ini y descarta cambios sin guardar.","Relit Affichage et HUD depuis chimera.ini, sans garder les modifications non enregistrées.","INIから表示とHUDを再読込。未保存の変更は破棄。","INI에서 화면과 HUD를 다시 읽고 저장하지 않은 변경을 취소합니다.","從 INI 重新載入顯示與 HUD，捨棄未儲存的變更。"},
-{"Restore the last saved or loaded Visual and HUD values.","Ripristina gli ultimi valori Visuale e HUD salvati o caricati.","Zuletzt gespeicherte oder geladene Anzeige- und HUD-Werte wiederherstellen.","Restaura los últimos valores Visual y HUD guardados o cargados.","Rétablit les dernières valeurs Affichage et HUD enregistrées ou chargées.","最後に保存・読込した表示とHUDの値に戻す。","마지막으로 저장하거나 불러온 화면 및 HUD 값으로 복원합니다.","還原上次儲存或載入的顯示與 HUD 值。"}};
+{"Restore the last saved or loaded Visual and HUD values.","Ripristina gli ultimi valori Visuale e HUD salvati o caricati.","Zuletzt gespeicherte oder geladene Anzeige- und HUD-Werte wiederherstellen.","Restaura los últimos valores Visual y HUD guardados o cargados.","Rétablit les dernières valeurs Affichage et HUD enregistrées ou chargées.","最後に保存・読込した表示とHUDの値に戻す。","마지막으로 저장하거나 불러온 화면 및 HUD 값으로 복원합니다.","還原上次儲存或載入的顯示與 HUD 值。"},
+{"HUD margins","Margini dell’HUD","HUD-Ränder","Márgenes del HUD","Marges du HUD","HUD の余白","HUD 여백","HUD 邊距"},
+{"Field of view (FOV)","Campo visivo (FOV)","Sichtfeld (FOV)","Campo de visión (FOV)","Champ de vision (FOV)","視野角（FOV）","시야각(FOV)","視野範圍（FOV）"}};
 return texts[k<Count?k:Title][c];
 }
 }

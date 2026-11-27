@@ -5,6 +5,7 @@
 #include "../source/chimera/src/chimera/font_categories/panel_layout.hpp"
 #include "../source/chimera/src/chimera/settings_panels/map_manager_layout.hpp"
 #include "../source/chimera/src/chimera/settings_panels/map_manager_text.hpp"
+#include "../source/chimera/src/chimera/settings_panels/visual_text.hpp"
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
@@ -13,6 +14,7 @@
 namespace M=Chimera::SettingsPanels::MapManagerText;
 namespace P=Chimera::FontCategories::PanelHelp;
 namespace U=Chimera::SettingsPanels::MapManagerUI;
+namespace V=Chimera::SettingsPanels::VisualText;
 static unsigned checks=0;
 static void require(bool value,const char *why){++checks;if(!value)throw std::runtime_error(why);}
 static std::wstring wide(const std::string &text) {
@@ -64,6 +66,22 @@ int main(int argc,char **argv) {
             SIZE summary_size{};
             require(GetTextExtentPoint32W(dc,summary.c_str(),static_cast<int>(summary.size()),&summary_size) &&
                 summary_size.cx<=464*scale+1,"verification progress fits with the maximum inventory size");
+            struct VisualLabel {V::Key key; double width; bool checkbox;};
+            constexpr VisualLabel visual_labels[]={
+                {V::FrameRate,226,false},{V::Margins,464,false},{V::Widescreen,464,false},
+                {V::FieldOfView,464,false},{V::Visible,226,true},{V::Guides,226,true},
+                {V::Auto,226,false},{V::Original,226,false},{V::Weapon,460,true},
+                {V::ShowFPS,226,true},{V::Limit,226,true},{V::Save,148,false},
+                {V::Load,148,false},{V::Undo,148,false}
+            };
+            for(const auto &label:visual_labels) {
+                const auto text=wide(std::string(label.checkbox?"[x] ":"")+V::get(label.key,language));
+                SIZE size{};
+                require(GetTextExtentPoint32W(dc,text.c_str(),static_cast<int>(text.size()),&size),"measure Visual label");
+                if(size.cx>label.width*scale+1) {
+                    fits=false;std::cout<<"VISUAL OVERFLOW "<<language<<" key="<<label.key<<" height="<<height<<" width="<<size.cx<<"\n";
+                }
+            }
             for(unsigned key=0;key<M::Count;++key) {
                 const auto suffix=key==M::Remove||key==M::ConfirmRemove?" (16)":key==M::CollectionGetMissing?" (32)":"";
                 const auto text=wide(std::string(M::get(static_cast<M::Key>(key),language))+suffix);std::vector<WORD> glyphs(text.size());

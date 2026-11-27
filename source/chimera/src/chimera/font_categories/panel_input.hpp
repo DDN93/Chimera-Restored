@@ -22,6 +22,18 @@ namespace Chimera::FontCategories {
             x=std::clamp(x,0.0,width);y=std::clamp(y,0.0,height);
         }
     };
+    struct PanelWheel {
+        static constexpr int delta_per_notch=120;
+        int pending=0;
+        void add_delta(int delta) noexcept {
+            pending=std::clamp(pending+delta,-12*delta_per_notch,12*delta_per_notch);
+        }
+        int take_rows() noexcept {
+            const int notches=pending/delta_per_notch;
+            pending%=delta_per_notch;
+            return -3*notches;
+        }
+    };
     // A stale lease alone must never keep gameplay blocked after closing.
     inline bool panel_blocks_gameplay(bool owned,bool open,unsigned drain,bool camera,bool focus) noexcept {
         return owned && focus && (open || drain>0 || camera);

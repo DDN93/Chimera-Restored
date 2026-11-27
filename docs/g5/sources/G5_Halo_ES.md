@@ -66,10 +66,10 @@ La inicialización automática solo se aplica a mapas y UI originales reconocido
 
 ### Ajustar la imagen
 
-1. Abre **Ctrl+F10 → Visual → Cámara y FPS**.
+1. Abre **Ctrl+F10 → Visual → HUD**.
 2. Elige el campo de visión automático, el del juego o un valor manual de **30 a 150 grados**.
 3. Elige un formato de HUD panorámico. La opción **Desactivado** no está disponible cuando el sistema de fuentes del HUD está activo. **Fijar FOV del arma** mantiene estable el campo de visión del modelo del arma al cambiar el de la cámara.
-4. Activa el contador de FPS y, si lo necesitas, fija un límite de **30 a 1000 FPS**. También pueden aplicarse el límite del controlador y VSync.
+4. Abre **Fotogramas por segundo (FPS)** para mostrar el contador y fijar un límite de **30 a 1000 FPS**. El controlador y VSync pueden aplicar otros límites.
 5. Guarda en el INI.
 
 ### Colocar el HUD
@@ -222,7 +222,7 @@ Chimera oficial mantiene sus funciones estándar, pero no paneles Restored, ajus
 
 ## 11 · Buscar mapas y descargar colecciones
 
-Arrastra hacia abajo la esquina inferior derecha para mostrar más filas. Usa **Prev page** y **Next page** para recorrer el resto de la lista.
+Arrastra hacia abajo la esquina inferior derecha para mostrar más filas. Desplázate con la rueda sobre la lista o usa **Prev page** y **Next page**.
 
 ### Mapas individuales
 
@@ -248,7 +248,7 @@ En **Installed maps**, **Rescan files** vuelve a leer las dos carpetas de mapas.
 
 **Verify all** comprueba en segundo plano los mapas jugables instalados en ambas carpetas, al margen de la búsqueda. El resumen muestra el progreso, los problemas y los archivos omitidos. **Stop verification** conserva los resultados obtenidos.
 
-En la configuración portátil estándar, los mapas descargados van a `My Games\Halo CE\chimera\maps`. La clave `download_map_path` de `[halo]` en `chimera.ini` permite cambiar el destino.
+Los mapas multijugador descargados van a `My Games\Halo CE\chimera\maps` en la configuración portátil estándar. Usa `download_map_path` de `[halo]` en `chimera.ini` para cambiar su destino. Los mapas de campaña y Firefight descargados desde el panel van a la carpeta `maps` del juego.
 
 ### Elegir qué compartir
 

@@ -66,10 +66,10 @@ L’inizializzazione automatica vale solo per mappe e UI originali riconosciute.
 
 ### Regolare la visuale
 
-1. Apri **Ctrl+F10 → Visuale → Camera e FPS**.
+1. Apri **Ctrl+F10 → Visuale → HUD**.
 2. Scegli **FOV automatico** per adattare il campo visivo al formato dello schermo, **FOV del gioco** per lasciare il controllo a Halo oppure un valore manuale tra **30 e 150 gradi**.
 3. Scegli la disposizione widescreen dell'HUD. **Disattivato** non è disponibile quando il sistema dei font HUD è attivo. **Blocca FOV arma** mantiene stabile il campo visivo del modello dell'arma quando cambia la visuale.
-4. Seleziona **Mostra FPS** e, se serve, abilita **Limite FPS** tra **30 e 1000**. VSync e i limiti impostati dal driver possono ancora intervenire.
+4. Apri **Frequenza fotogrammi (FPS)** per **Mostra FPS** e per impostare il **Limite FPS** tra **30 e 1000**. Il driver e VSync possono applicare altri limiti.
 5. Salva in INI.
 
 ### Posizionare l'HUD
@@ -222,7 +222,7 @@ Chimera ufficiale conserva le sue funzioni standard, ma non pannelli Restored, p
 
 ## 11 · Cercare mappe e scaricare raccolte
 
-Trascina verso il basso l’angolo inferiore destro per mostrare più voci. Usa **Prev page** e **Next page** per continuare nell’elenco.
+Trascina verso il basso l’angolo inferiore destro per mostrare più voci. Scorri con la rotella sopra l’elenco, oppure usa **Prev page** e **Next page**.
 
 ### Mappe singole
 
@@ -248,7 +248,7 @@ In **Installed maps**, **Rescan files** rilegge le due cartelle delle mappe. **V
 
 **Verify all** controlla in background le mappe giocabili installate in entrambe le cartelle, anche quelle fuori dalla ricerca. Il riepilogo indica avanzamento, problemi e file saltati. **Stop verification** conserva i risultati già ottenuti.
 
-I download finiscono in `My Games\Halo CE\chimera\maps` nella configurazione portatile standard. La chiave `download_map_path` nella sezione `[halo]` di `chimera.ini` può indicare una destinazione diversa.
+Le mappe multiplayer scaricate finiscono in `My Games\Halo CE\chimera\maps` nella configurazione portatile standard. Per cambiarne la destinazione usa `download_map_path` nella sezione `[halo]` di `chimera.ini`. Le mappe di campagna e Firefight scaricate dal pannello vanno in `maps`, nella cartella del gioco.
 
 ### Scegli come condividere
 

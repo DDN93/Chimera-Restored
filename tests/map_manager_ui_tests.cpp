@@ -3,6 +3,7 @@
 #include "../source/chimera/src/chimera/settings_panels/map_manager_text.hpp"
 #include "../source/chimera/src/chimera/settings_panels/map_manager_config.hpp"
 #include "../source/chimera/src/chimera/settings_panels/custom_content_layout.hpp"
+#include "../source/chimera/src/chimera/font_categories/panel_input.hpp"
 #include "../source/chimera/src/map_downloader/map_manager.hpp"
 #include <iostream>
 #include <array>
@@ -56,6 +57,16 @@ int main() {
             while(page){const auto old=page;page=previous_page(page,visible);check(page<old,"previous page terminates at zero");}
         }
         check(clamp_page(2,0,0)==0&&next_page(0,8,0)==0,"empty and zero-row bounds safe");
+        Chimera::FontCategories::PanelWheel wheel;
+        wheel.add_delta(-60);check(wheel.take_rows()==0,"partial wheel turn waits");
+        wheel.add_delta(-60);check(wheel.take_rows()==3&&wheel.take_rows()==0,"down scrolls once after a whole wheel notch");
+        wheel.add_delta(250);check(wheel.take_rows()==-6,"multiple wheel notches scroll up together");
+        wheel.add_delta(110);check(wheel.take_rows()==-3,"high resolution wheel retains remaining delta");
+        wheel.add_delta(-32768);check(wheel.take_rows()==36,"wheel bursts are bounded");
+        check(scroll_rows(0,33,5,3)==3 && scroll_rows(3,33,5,-3)==0,"wheel scrolls by rows");
+        check(scroll_rows(27,33,5,3)==28 && scroll_rows(28,33,5,3)==28,"last page fills its reserved rows");
+        check(scroll_rows(28,33,12,-3)==18 && scroll_rows(5,3,12,3)==0,"resize or filter clamps, including short lists");
+        check(next_page(25,33,5)==28 && previous_page(3,5)==0,"page controls accept wheel offsets");
         check(label("line1\nline2\t\r")=="line1 line2  ","remote labels cannot add controls or extra lines");
         check(label("ééé",3)=="é..."&&label("地圖目錄",4)=="地...","UTF-8 truncation preserves complete glyphs");
         check(label("abc",3)=="abc"&&label("abcd",3)=="abc...","labels bounded with explicit truncation");

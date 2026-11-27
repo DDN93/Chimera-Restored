@@ -93,6 +93,15 @@ SFX still require final integration/testing. The maintainer's private signing
 key stays outside the workspace. [Publishing and key custody](COLLECTIONS_PUBLICATION_IT.md)
 The current closure checklist is reports/RELEASE_READINESS_20261127_IT.txt.
 
+- The panel scrolls lists with the mouse wheel over the rows. The window-thread
+  message hook is attached while the panel is open. The view and the click
+  targets use the same first visible row and row count.
+- Green buttons save, red buttons cancel or move files to recovery, blue
+  buttons start operations, and amber buttons apply presets or restore values.
+- Visual → HUD groups margins, widescreen layout and camera/weapon FOV.
+  Visual → Frame rate contains the FPS counter and cap. Both pages use the
+  same Visual and HUD save/reload operation and the original INI keys.
+
 - `source/chimera/src/chimera/font_categories`: presets, panel, font policy.
 - `source/chimera/src/chimera/text_calibration`: geometry/render caching.
 - `source/chimera/src/chimera/main_menu_labels`: generated high-resolution labels.

@@ -36,6 +36,28 @@
         }
         return nullptr;
     }
+    void manager_scroll_rows(int step) noexcept {
+        if(!manager_snapshot)return;
+        auto scroll=[&](std::size_t &first,std::size_t count,bool members=false) {
+            const auto rows=ManagerUI::visible_rows(manager_view,panel_height(),members);
+            const auto next=ManagerUI::scroll_rows(first,count,rows,step);
+            if(first==next)return;
+            first=next;
+            manager_remove_confirmation.clear();
+            r.controls.clear();
+        };
+        using View=ManagerUI::View;
+        switch(manager_view) {
+            case View::Catalog:scroll(manager_catalog_page,manager_entries.size());break;
+            case View::Installed:scroll(manager_installed_page,manager_installed_entries.size());break;
+            case View::Downloads:scroll(manager_download_page,manager_snapshot->jobs.size());break;
+            case View::Collections:
+                if(const auto *group=manager_collection())scroll(manager_members_page,group->members.size(),true);
+                else scroll(manager_collections_page,manager_collection_entries.size());
+                break;
+            default:break;
+        }
+    }
     void manager_clamp_pages() noexcept {
         if(!manager_snapshot)return;
         using View=ManagerUI::View;
@@ -359,7 +381,8 @@
             std::string status;
             const bool stop=id==ManagerStopVerifyBatch;
             const auto accepted=stop?MapManager::cancel_verify_all(status):MapManager::verify_all_installed(status);
-            r.status=accepted?tr(stop?ManagerText::Canceling:ManagerText::Queued):ManagerUI::label(status);
+            if(accepted)r.status.clear();
+            else r.status=ManagerUI::label(status);
             return true;
         }
         if(id==ManagerVerify || id==ManagerRemove || id==ManagerShare) {

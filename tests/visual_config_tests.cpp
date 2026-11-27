@@ -3,10 +3,36 @@
 #include "../source/chimera/src/chimera/settings_panels/visual_text.hpp"
 #include "../source/chimera/src/chimera/settings_panels/model.hpp"
 #include "../source/chimera/src/chimera/fix/hud_bitmap_scale.hpp"
+#include "../source/chimera/src/chimera/font_categories/panel_layout.hpp"
 #include <cassert>
+#include <cmath>
 #include <iostream>
 using namespace Chimera::SettingsPanels;
 int main() {
+    using namespace Chimera::FontCategories::PanelLayout;
+    constexpr double hud_rows[]={VisualLayout::margin_heading,VisualLayout::hud_presets,VisualLayout::margin_x,
+        VisualLayout::margin_y,VisualLayout::hud_options,VisualLayout::widescreen_heading,VisualLayout::widescreen,
+        VisualLayout::fov_heading,VisualLayout::fov_number,VisualLayout::fov_modes,VisualLayout::weapon_fov};
+    for(unsigned row=1;row<std::size(hud_rows);++row)assert(hud_rows[row-1]+18<=hud_rows[row]);
+    assert(hud_rows[0]>46+18 && hud_rows[std::size(hud_rows)-1]+18<=VisualLayout::minimum_height(true)-40);
+    assert(VisualLayout::fps_options+18<=VisualLayout::fps_number &&
+        VisualLayout::fps_number+18<=VisualLayout::minimum_height(false)-40);
+    const auto linear=[](std::uint32_t byte) {
+        const auto channel=byte/255.0;
+        return channel<=.04045?channel/12.92:std::pow((channel+.055)/1.055,2.4);
+    };
+    const auto luminance=[&](std::uint32_t rgb) {
+        return .2126*linear((rgb>>16)&255)+.7152*linear((rgb>>8)&255)+.0722*linear(rgb&255);
+    };
+    constexpr ButtonRole roles[]={ButtonRole::Control,ButtonRole::Save,ButtonRole::Cancel,ButtonRole::Action,ButtonRole::Preset};
+    for(unsigned i=0;i<std::size(roles);++i) {
+        for(unsigned j=i+1;j<std::size(roles);++j)
+            assert(button_colors(roles[i],true,false).background!=button_colors(roles[j],true,false).background);
+        for(bool enabled:{true,false})for(bool selected:{true,false}) {
+            const auto colors=button_colors(roles[i],enabled,selected);
+            assert((luminance(colors.text)+.05)/(luminance(colors.background)+.05)>=4.5);
+        }
+    }
     using Chimera::legacy_hud_offset;
     static_assert(legacy_hud_offset(60,40,false,48,36).x==40);
     static_assert(legacy_hud_offset(60,40,false,48,36).y==28);
@@ -55,5 +81,5 @@ int main() {
     auto with_comment=out;auto at=with_comment.find("fps=144\r");assert(at!=out.npos);with_comment.insert(at+7," ; keep comment");
     c={};c.fps=165;assert(patch_visual(with_comment,c,out,error));assert(out.find("fps=165 ; keep comment")!=out.npos);
     for(auto lang:{"en","it","de","es","fr","ja","ko","zh"})for(int k=0;k<VisualText::Count;++k)assert(*VisualText::get(static_cast<VisualText::Key>(k),lang));
-    std::cout<<"PASS Visual config: "<<cases<<" roundtrip/range scenarios, comments, BOM, HUD/font isolation, eight languages\n";
+    std::cout<<"PASS Visual config: "<<cases<<" roundtrip/range scenarios, HUD/FOV and FPS layouts, button contrast, eight languages\n";
 }
