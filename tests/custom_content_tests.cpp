@@ -117,11 +117,13 @@ int main(int argc,char **argv) {
     for(auto language:{"en","it","de","es","fr","jp","kr","tw"})for(auto key:{Refresh,Back,Previous,Next,Load,Confirm})
         check(std::string(get(key,language))==get(key,"en"),"principal commands remain in English across eight languages");
     for(bool compact:{false,true}) {
-        const auto layout=Chimera::SettingsPanels::content_layout(compact);
-        check(92+(layout.rows-1)*24+18<layout.load_top,"rows never cover the load button");
+        namespace UI=Chimera::SettingsPanels::MapManagerUI;
+        const auto height=UI::minimum_height(compact);
+        const auto layout=Chimera::SettingsPanels::content_layout(height);
+        check(layout.list_top+(layout.rows-1)*UI::row_pitch+UI::row_height<layout.load_top,"rows never cover the load button");
         check(layout.load_top+18<=layout.code_top&&layout.code_top+16<=layout.font_top,"content rows do not overlap");
-        check(layout.font_top+18<=layout.minimum_height-40,"compact/full controls do not cover footer");
-        check(layout.rows<=5&&layout.rows>=1,"row action IDs fit reserved range");
+        check(layout.font_top+18+UI::content_offset(UI::View::Local)<=height-40,"compact/full controls do not cover footer");
+        check(layout.rows<=UI::maximum_rows&&layout.rows>=1,"row action IDs fit reserved range");
     }
     std::cout<<"PASS "<<checks<<" checks: headers/catalog/discovery/load revalidation/eight-language labels\n";
     return 0;

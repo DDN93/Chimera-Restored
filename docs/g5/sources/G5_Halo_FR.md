@@ -222,6 +222,8 @@ Chimera officiel garde ses fonctions standard, mais pas les panneaux Restored, p
 
 ## 11 · Rechercher et télécharger des cartes
 
+Faites glisser le coin inférieur droit vers le bas pour afficher plus de lignes. Utilisez **Prev page** et **Next page** pour parcourir le reste de la liste.
+
 ### Cartes individuelles
 
 1. Ouvrez **Ctrl+F10 → Maps → Download maps → Single maps**.
@@ -243,6 +245,8 @@ Lancez les missions installées dans **Play maps** et les parties multijoueur da
 ### Vérifier la bibliothèque
 
 Dans **Installed maps**, **Rescan files** relit les deux dossiers de cartes. **Verify selected file** vérifie le fichier choisi. Après confirmation, **Move to recovery** déplace les fichiers admissibles dans le sous-dossier `.chimera-map-quarantine` de leur dossier d’origine. Pour récupérer un fichier, fermez Halo et replacez-le dans son dossier si le nom est libre.
+
+**Verify all** vérifie en arrière-plan les cartes jouables installées dans les deux dossiers, quel que soit le filtre de recherche. Le bilan montre la progression, les problèmes et les fichiers ignorés. **Stop verification** conserve les résultats obtenus.
 
 Dans la configuration portable standard, les téléchargements vont dans `My Games\Halo CE\chimera\maps`. La clé `download_map_path` de `[halo]` dans `chimera.ini` permet de choisir un autre dossier.
 

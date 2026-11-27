@@ -420,10 +420,11 @@ Verification verify(const Record &record, const Policy &policy,
         if (catalog) {
             std::string match_error;
             const auto *entry = catalog->find(current.name, current.version, match_error);
-            if (entry && entry->family == ChimeraP2P::Family::custom_edition &&
-                entry->byte_size == current.physical_size && entry->blake2b == out.blake2b)
-                out.signed_identity = true;
-            else out.error = entry ? "Signed catalog size/content identity mismatch" : match_error;
+            if (entry && entry->family == ChimeraP2P::Family::custom_edition) {
+                out.signed_identity = entry->byte_size == current.physical_size && entry->blake2b == out.blake2b;
+                out.signed_mismatch = !out.signed_identity;
+                if (out.signed_mismatch) out.error = "Signed catalog size/content identity mismatch";
+            } else out.error = match_error;
         }
         out.eligible_for_sharing = out.structural && out.signed_identity && !current.protected_file && !current.compressed;
     }

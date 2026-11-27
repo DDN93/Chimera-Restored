@@ -33,6 +33,7 @@ namespace Chimera::Maps {
         bool sharing_active = false, can_remove = false;
         std::optional<std::uint32_t> checksum;
         bool duplicate = false;
+        bool verification_failed = false;
     };
 
     enum class CollectionKind { campaign, firefight, multiplayer };
@@ -50,6 +51,15 @@ namespace Chimera::Maps {
         std::vector<CollectionMember> members;
     };
 
+    enum class VerificationStage { idle, scanning, checking, complete, canceled };
+    struct VerificationProgress {
+        VerificationStage stage = VerificationStage::idle;
+        std::size_t total = 0, processed = 0, failed = 0, skipped = 0;
+        bool active() const noexcept {
+            return stage == VerificationStage::scanning || stage == VerificationStage::checking;
+        }
+    };
+
     struct Snapshot {
         std::uint64_t generation = 0;
         std::uint64_t catalog_revision = 0;
@@ -57,6 +67,7 @@ namespace Chimera::Maps {
         std::uint64_t installed_total_bytes = 0;
         std::shared_ptr<const std::vector<Entry>> catalog_rows;
         std::shared_ptr<const std::vector<InstalledEntry>> installed_rows;
+        VerificationProgress verification;
         std::uint64_t collection_revision = 0;
         std::shared_ptr<const std::vector<Collection>> collection_rows;
         std::shared_ptr<const std::string> signed_local_catalog;
@@ -109,6 +120,8 @@ namespace Chimera::Maps {
     bool set_sharing_policy(SharingPolicy policy, std::string &status) noexcept;
     bool scan_installed(std::string &status) noexcept;
     bool verify_installed(std::string_view id, std::string &status) noexcept;
+    bool verify_all_installed(std::string &status) noexcept;
+    bool cancel_verify_all(std::string &status) noexcept;
     bool remove_installed(const std::vector<std::string> &ids, std::uint64_t revision,
                           std::string &status) noexcept;
     bool set_map_sharing(std::string_view id, bool enabled, std::string &status) noexcept;

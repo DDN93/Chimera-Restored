@@ -35,10 +35,11 @@ static double budget(M::Key key) {
         key==M::RefreshCatalog||key==M::CollectionRefresh)return (464.0-12)/4-4;
     if(key==M::CollectionMissing||key==M::CollectionConflict||key==M::CollectionUnavailable||key==M::Verified||key==M::Queued||
         key==M::Verifying||key==M::CorrectVersion)return 464*.34;
-    if(key==M::Pause||key==M::Resume||key==M::PriorityLow||key==M::PriorityNormal||key==M::PriorityHigh)return (464.0-8)/3-4;
+    if(key==M::Pause||key==M::Resume||key==M::PriorityLow||key==M::PriorityNormal||key==M::PriorityHigh||
+        key==M::Verify||key==M::VerifyAll||key==M::StopVerify||key==M::ConsentOn||key==M::ConsentOff)return (464.0-8)/3-4;
     if(key==M::UploadIdle||key==M::UploadMulti)return 464-152-4;
     if(key==M::P2POn||key==M::P2POff||key==M::SharingOn||key==M::SharingOff||key==M::SharingPaused||
-        key==M::Verify||key==M::ConsentOn||key==M::ConsentOff||key==M::Cancel||key==M::Retry||
+        key==M::Cancel||key==M::Retry||
         key==M::Remove||key==M::ConfirmRemove)return (464.0-4)/2-4;
     return 450;
 }
@@ -58,6 +59,11 @@ int main(int argc,char **argv) {
                 require(GetTextExtentPoint32W(dc,speed.c_str(),static_cast<int>(speed.size()),&size) && size.cx<=80*scale+1,
                     "upload rate and unit fit before the adjustment buttons");
             }
+            const auto summary=wide(std::string(M::get(M::Verifying,language))+" 20000/20000 | "+
+                M::get(M::VerifyIssues,language)+" 20000 | "+M::get(M::VerifySkipped,language)+" 20000");
+            SIZE summary_size{};
+            require(GetTextExtentPoint32W(dc,summary.c_str(),static_cast<int>(summary.size()),&summary_size) &&
+                summary_size.cx<=464*scale+1,"verification progress fits with the maximum inventory size");
             for(unsigned key=0;key<M::Count;++key) {
                 const auto suffix=key==M::Remove||key==M::ConfirmRemove?" (16)":key==M::CollectionGetMissing?" (32)":"";
                 const auto text=wide(std::string(M::get(static_cast<M::Key>(key),language))+suffix);std::vector<WORD> glyphs(text.size());

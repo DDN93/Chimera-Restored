@@ -57,6 +57,7 @@ struct Inventory {
 };
 struct Verification {
     bool structural = false, signed_identity = false, eligible_for_sharing = false;
+    bool signed_mismatch = false;
     std::string blake2b, error;
     FileIdentity identity;
 };

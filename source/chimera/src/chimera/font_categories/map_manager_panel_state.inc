@@ -25,6 +25,9 @@
     ManagerUI::RemoveConfirmation manager_remove_confirmation;
     constexpr std::array collection_kinds{MapManager::CollectionKind::campaign,MapManager::CollectionKind::firefight,
         MapManager::CollectionKind::multiplayer};
+    constexpr bool manager_row_action(int id) noexcept {
+        return id>=ManagerRowBase && id<ManagerRowBase+static_cast<int>(ManagerUI::maximum_rows);
+    }
     const MapManager::Collection *manager_collection() noexcept {
         if(manager_snapshot && !manager_collection_id.empty()) {
             const auto &collections=manager_snapshot->collections();
@@ -33,15 +36,24 @@
         }
         return nullptr;
     }
+    void manager_clamp_pages() noexcept {
+        if(!manager_snapshot)return;
+        using View=ManagerUI::View;
+        const auto height=panel_height();
+        manager_catalog_page=ManagerUI::clamp_page(manager_catalog_page,manager_entries.size(),ManagerUI::visible_rows(View::Catalog,height));
+        manager_download_page=ManagerUI::clamp_page(manager_download_page,manager_snapshot->jobs.size(),ManagerUI::visible_rows(View::Downloads,height));
+        manager_installed_page=ManagerUI::clamp_page(manager_installed_page,manager_installed_entries.size(),ManagerUI::visible_rows(View::Installed,height));
+        manager_collections_page=ManagerUI::clamp_page(manager_collections_page,manager_collection_entries.size(),ManagerUI::visible_rows(View::Collections,height));
+        if(const auto *group=manager_collection())
+            manager_members_page=ManagerUI::clamp_page(manager_members_page,group->members.size(),ManagerUI::visible_rows(View::Collections,height,true));
+    }
     void manager_sync_collections() {
         const auto &collections=manager_snapshot->collections();
         manager_collection_entries.clear();
         for(std::size_t i=0;i<collections.size();++i)
             if(!manager_collection_filter || collections[i].kind==collection_kinds[manager_collection_filter-1])
                 manager_collection_entries.push_back(i);
-        manager_collections_page=ManagerUI::clamp_page(manager_collections_page,manager_collection_entries.size(),ManagerUI::rows(r.compact));
         if(const auto *group=manager_collection()) {
-            manager_members_page=ManagerUI::clamp_page(manager_members_page,group->members.size(),ManagerUI::rows(r.compact));
             if(manager_collection_member && *manager_collection_member>=group->members.size())manager_collection_member.reset();
         }else {
             manager_collection_id.clear();
@@ -101,10 +113,7 @@
         });
         if(installed==manager_installed_entries.end())manager_installed_id=manager_installed_entries.empty()?"":
             manager_snapshot->installed()[manager_installed_entries.front()].id;
-        const auto rows=ManagerUI::rows(r.compact);
-        manager_catalog_page=ManagerUI::clamp_page(manager_catalog_page,manager_entries.size(),rows);
-        manager_download_page=ManagerUI::clamp_page(manager_download_page,manager_snapshot->jobs.size(),rows);
-        manager_installed_page=ManagerUI::clamp_page(manager_installed_page,manager_installed_entries.size(),rows);
+        manager_clamp_pages();
     }
     const ::Chimera::Maps::Entry *manager_entry() noexcept {
         if(manager_snapshot)for(const auto index:manager_entries)if(manager_snapshot->catalog()[index].id==manager_entry_id)return &manager_snapshot->catalog()[index];
@@ -146,11 +155,12 @@
         if(id>=ManagerIdleDown && id<=ManagerMultiUp)return get(UploadHelp,language);
         if(id==ManagerShare)return get(ShareMapHelp,language);
         if(id==ManagerVerify)return get(VerifyHelp,language);
+        if(id==ManagerVerifyBatch || id==ManagerStopVerifyBatch)return get(id==ManagerStopVerifyBatch?StopVerifyHelp:VerifyAllHelp,language);
         if(id==ManagerRemove)return get(RemoveHelp,language);
         if(id==ManagerPause || id==ManagerResume)return get(PauseHelp,language);
         if(id==ManagerPriority)return get(PriorityHelp,language);
         if(id==ManagerSearch)return get(SearchHelp,language);
-        if(id>=ManagerRowBase && id<ManagerRowBase+5 && manager_view==ManagerUI::View::Catalog)return get(SelectionLimit,language);
+        if(manager_row_action(id) && manager_view==ManagerUI::View::Catalog)return get(SelectionLimit,language);
         return get(manager_view==ManagerUI::View::Catalog?CatalogHelp:manager_view==ManagerUI::View::Downloads?DownloadsHelp:
             manager_view==ManagerUI::View::Settings?SettingsHelp:manager_view==ManagerUI::View::Installed?InstalledHelp:LocalHelp,language);
     }
@@ -179,14 +189,15 @@
         const auto *group=manager_collection();
         auto &page=group?manager_members_page:manager_collections_page;
         const auto count=group?group->members.size():manager_collection_entries.size();
-        const auto rows=ManagerUI::rows(r.compact);
+        const auto rows=ManagerUI::visible_rows(ManagerUI::View::Collections,panel_height(),group!=nullptr);
         if(id==ManagerPrevious || id==ManagerNext) {
             page=id==ManagerPrevious?ManagerUI::previous_page(page,rows):ManagerUI::next_page(page,count,rows);
             manager_collection_member.reset();
             r.controls.clear();
             return true;
         }
-        if(id>=ManagerRowBase && id<ManagerRowBase+static_cast<int>(rows)) {
+        if(manager_row_action(id)) {
+            if(static_cast<unsigned>(id-ManagerRowBase)>=rows)return true;
             const auto index=page+static_cast<std::size_t>(id-ManagerRowBase);
             if(index>=count)return true;
             if(group)manager_collection_member=index;
@@ -212,7 +223,7 @@
     }
     bool manager_action(int id,std::string_view language) {
         auto tr=[&](ManagerText::Key key){return ManagerText::get(key,language);};
-        if(id>=ManagerLocal && id<=ManagerPriority && id!=ManagerSearch)manager_search_active=false;
+        if((id>=ManagerLocal && id<=ManagerStopVerifyBatch && id!=ManagerSearch) || manager_row_action(id))manager_search_active=false;
         if(id!=ManagerRemove)manager_remove_confirmation.clear();
         if((id>=ManagerLocal && id<=ManagerSettings) || id==ManagerInstalled || id==ManagerCollections) {
             manager_search_active=false;
@@ -234,9 +245,8 @@
         }
         if(manager_view==ManagerUI::View::Local)return false;
         if(id==Compact) {
-            r.compact=!r.compact;manager_catalog_page=manager_download_page=manager_installed_page=0;
-            manager_collections_page=manager_members_page=0;manager_collection_member.reset();
-            r.controls.clear();manager_sync(true);clamp_panel();return true;
+            r.compact=!r.compact;
+            r.controls.clear();clamp_panel();return true;
         }
         if(manager_view==ManagerUI::View::Collections)return manager_collections_action(id,language);
         if(id==Save || id==Cancel){r.status=tr(ManagerText::SettingsHelp);return true;}
@@ -268,18 +278,18 @@
             auto &page=manager_view==ManagerUI::View::Catalog?manager_catalog_page:manager_view==ManagerUI::View::Installed?manager_installed_page:manager_download_page;
             const auto count=manager_view==ManagerUI::View::Catalog?manager_entries.size():!manager_snapshot?0:
                 manager_view==ManagerUI::View::Installed?manager_installed_entries.size():manager_snapshot->jobs.size();
-            const auto rows=ManagerUI::rows(r.compact);
+            const auto rows=ManagerUI::visible_rows(manager_view,panel_height());
             page=id==ManagerPrevious?ManagerUI::previous_page(page,rows):ManagerUI::next_page(page,count,rows);
             if(manager_snapshot && page<count) {
                 if(manager_view==ManagerUI::View::Catalog)manager_entry_id=manager_snapshot->catalog()[manager_entries[page]].id;
                 else if(manager_view==ManagerUI::View::Installed)manager_installed_id=manager_snapshot->installed()[manager_installed_entries[page]].id;
                 else manager_job_id=manager_snapshot->jobs[page].id;
             }
-            return true;
+            r.controls.clear();return true;
         }
-        if(id>=ManagerRowBase && id<ManagerRowBase+5) {
+        if(manager_row_action(id)) {
             const auto row=static_cast<std::size_t>(id-ManagerRowBase);
-            if(!manager_snapshot || row>=ManagerUI::rows(r.compact))return true;
+            if(!manager_snapshot || row>=ManagerUI::visible_rows(manager_view,panel_height()))return true;
             if(manager_view==ManagerUI::View::Catalog && manager_catalog_page+row<manager_entries.size()) {
                 const auto &entry=manager_snapshot->catalog()[manager_entries[manager_catalog_page+row]];manager_entry_id=entry.id;
                 if(entry.downloadable && !entry.installed && !ManagerUI::toggle_selection(manager_selected_entries,entry.id,true))r.status=tr(ManagerText::SelectionLimit);
@@ -344,10 +354,18 @@
             else r.status=ManagerUI::label(status);
             return true;
         }
+        if((id==ManagerVerifyBatch || id==ManagerStopVerifyBatch) && manager_view==ManagerUI::View::Installed) {
+            if(!manager_snapshot)return true;
+            std::string status;
+            const bool stop=id==ManagerStopVerifyBatch;
+            const auto accepted=stop?MapManager::cancel_verify_all(status):MapManager::verify_all_installed(status);
+            r.status=accepted?tr(stop?ManagerText::Canceling:ManagerText::Queued):ManagerUI::label(status);
+            return true;
+        }
         if(id==ManagerVerify || id==ManagerRemove || id==ManagerShare) {
             const auto *entry=manager_installed();if(!entry || !manager_snapshot)return true;
             std::string status;bool accepted=false;
-            if(id==ManagerVerify && !entry->verifying) {
+            if(id==ManagerVerify && !entry->verifying && !manager_snapshot->verification.active()) {
                 accepted=::Chimera::Maps::verify_installed(entry->id,status);
                 r.status=accepted?tr(ManagerText::Verifying):ManagerUI::label(status);
             } else if(id==ManagerRemove && (!manager_selected_removals.empty() || (entry && ManagerUI::remove_control_enabled(entry->can_remove,entry->verifying)))) {

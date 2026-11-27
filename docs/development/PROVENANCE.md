@@ -11,18 +11,18 @@ production source bytes. The local archive retains the earlier commit history.
 
 The [source manifest](../../source-current-manifest.json) records the inputs
 for the x86 candidate with SHA-256
-`7599d8cc0f6b44930e13f0610268f0a2b28bfe68db94e70f13be00b1a23e4c01`.
+`88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f`.
 The [local input manifest](../../local-build-inputs.json) identifies the files
 needed from the matching local build snapshot. See [BUILD.md](../../BUILD.md).
 
-Native compilation, import verification, synthetic layout and configuration
-suites, and GDI font measurements passed for the final F10 build. The prior
-signed collections candidate fetched and verified serial 1 in the real Halo
-process. SAPP and FractumSeraph transport tests recorded earlier builds and
-their own test conditions. Verification of one build or transport mode applies
-to that artifact and configuration. This snapshot records the code used for
-the final candidate and is suitable for the standalone checks documented in
-the build guide.
+Native compilation, import verification, layout and configuration checks,
+GDI font measurements, and the installed map verification worker tests passed.
+The preceding F10 candidate was tested with Halo's main menu, Fonts, Visual,
+and the real signed collections feed. The fixed row count observed by the
+tester led to the current adaptive lists. Final gameplay checks of the new
+layout and Verify all are pending. SAPP and FractumSeraph transport tests
+refer to earlier builds and their own test conditions. See the build guide
+for standalone checks that can be run with this snapshot.
 
 The restoration overlays under `main_menu_labels` contain project-created
 vector-derived lettering and scalar compatibility references. The

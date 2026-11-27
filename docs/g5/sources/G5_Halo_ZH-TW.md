@@ -222,6 +222,8 @@ chimera_devmode 0
 
 ## 11 · 尋找地圖與下載合集
 
+向下拖曳右下角可顯示更多項目。使用 **Prev page** 與 **Next page** 查看其餘結果。
+
 ### 單張地圖
 
 1. 開啟 **Ctrl+F10 → Maps → Download maps → Single maps**。
@@ -243,6 +245,8 @@ chimera_devmode 0
 ### 檢查地圖庫
 
 在 **Installed maps** 選擇 **Rescan files** 可重新掃描兩個地圖資料夾。**Verify selected file** 驗證選取的檔案。確認 **Move to recovery** 後，符合條件的檔案會移到原資料夾底下的 `.chimera-map-quarantine`。如需還原，關閉 Halo，在原位置沒有同名檔案時把地圖移回去。
+
+**Verify all** 會在背景檢查兩個資料夾中的已安裝可玩地圖，不受搜尋篩選限制。摘要顯示進度、問題與略過的檔案數。**Stop verification** 會保留已完成的結果。
 
 標準免安裝版將下載存到 `My Games\Halo CE\chimera\maps`。`chimera.ini` 中 `[halo]` 的 `download_map_path` 可指定其他位置。
 

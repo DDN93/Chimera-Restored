@@ -1,5 +1,25 @@
 # Development handoff
 
+## Current candidate — resizable map lists and Verify all
+
+The working manifest identifies PE32 i386 DLL
+`88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f`.
+Map list capacity, hitboxes and page navigation now use the visible panel
+height. Installed maps has Verify all and Stop verification. The worker
+checks both roots in the background with the existing validation rules. It
+reports skipped records separately from verification failures, including
+signed catalog mismatches. The G5 sources describe these options in all
+eight languages.
+
+The preceding F10 candidate was tested in Halo with a physical Ctrl+F10.
+Fonts Compact/Expand, the picker, an INI save and reload, Visual, and the
+signed collections catalog were observed. The user found that resized Maps
+lists still used a fixed row count. The test was rolled back and all 240 file
+hashes matched. The replacement candidate passed the geometry, GDI, live
+worker fixture and downloader regression suites. Visibility of the new rows,
+their hitboxes and Verify all inside Halo remain to be checked. The public
+source publication and nine SFX are pending the release checks.
+
 ## Current development candidate — F10 layout, 27 November 2026
 
 The working source manifest now describes the approved Fonts / Cheats / Maps
@@ -18,10 +38,8 @@ Korean and Traditional Chinese. Existing font calibrations and gameplay,
 rendering and download backend sources were preserved.
 
 Build, source guard, PE/import checks, model/INI regression tests and actual
-GDI text metrics passed. This candidate has NOT been installed or observed in
-Halo. Next step requires authorization for this exact DLL and a verified test
-backup/rollback, followed by input, resizing, Compact/Expand, family picker,
-save/reload, all Cheats pages, and Maps navigation checks in-game.
+GDI text metrics passed. The assisted test described above observed this
+candidate and identified the fixed row count before release integration.
 
 Workspace evidence: `outputs/F10-approved-20261127/` under the workspace root.
 The delivery has the DLL, source and test patches against the checkpoint,

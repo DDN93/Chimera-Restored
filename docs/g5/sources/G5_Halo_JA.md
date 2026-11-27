@@ -222,6 +222,8 @@ English Individual版だけに、未適用の**Universal UI 1.1**が`Optional Ad
 
 ## 11 · マップを探してコレクションを取得する
 
+右下の角を下にドラッグすると表示行数が増えます。残りの項目は **Prev page** と **Next page** で確認できます。
+
 ### 個別マップ
 
 1. **Ctrl+F10 → Maps → Download maps → Single maps** を開きます。
@@ -243,6 +245,8 @@ English Individual版だけに、未適用の**Universal UI 1.1**が`Optional Ad
 ### ライブラリを確認する
 
 **Installed maps** の **Rescan files** で2つのマップフォルダーを再検索します。**Verify selected file** で選択中のファイルを検証します。**Move to recovery** は確認後、対象ファイルを元のフォルダー内の `.chimera-map-quarantine` に移します。復元するときは Halo を終了し、同名ファイルがないことを確認して元の場所に戻してください。
+
+**Verify all** は検索条件に関係なく、両方のフォルダーにあるプレイ用マップをバックグラウンドで検証します。進捗、問題、対象外の件数を確認できます。**Stop verification** で停止しても完了した結果は保持されます。
 
 標準のポータブル構成では `My Games\Halo CE\chimera\maps` にダウンロードされます。`chimera.ini` の `[halo]` にある `download_map_path` で保存先を変更できます。
 

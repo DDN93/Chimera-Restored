@@ -22,32 +22,52 @@ namespace Chimera::SettingsPanels::MapManagerUI {
         const auto next=std::lower_bound(upload_rates.begin(),upload_rates.end(),current);
         return next==upload_rates.begin()?upload_rates.front():*(next-1);
     }
-    struct CatalogLayout {unsigned rows;double list_top,action_top,detail_top,summary_top,minimum_height;};
-    constexpr CatalogLayout catalog_layout(bool compact) noexcept {
-        return compact?CatalogLayout{3,140,216,238,260,326}:CatalogLayout{5,140,264,286,308,374};
-    }
-    struct OperationsLayout {unsigned rows;double list_top,primary_top,secondary_top,detail_top,counters_top,error_top,minimum_height;};
-    constexpr OperationsLayout operations_layout(bool compact) noexcept {
-        return compact?OperationsLayout{3,92,168,192,216,236,256,326}:OperationsLayout{5,92,216,240,264,284,304,374};
-    }
-    constexpr OperationsLayout installed_layout(bool compact) noexcept {
-        const auto base=operations_layout(compact);
-        return {base.rows,base.list_top+24,base.primary_top+24,base.secondary_top+24,
-            base.detail_top+24,base.counters_top+24,base.error_top+24,base.minimum_height+24};
-    }
-    struct CollectionsLayout {
-        unsigned rows;
-        double list_top, action_top, detail_top, minimum_height;
-    };
-    constexpr CollectionsLayout collections_layout(bool compact) noexcept {
-        return compact?CollectionsLayout{3,116,192,218,292}:CollectionsLayout{5,116,240,266,340};
-    }
     // Five readable sections, with Single maps/Collections nested under Download maps.
     // Keep the backend View values unchanged; the two download views share one section.
     inline constexpr unsigned map_nav_tabs=5,map_nav_columns=3;
     constexpr bool download_view(View view) noexcept {return view==View::Catalog || view==View::Collections;}
     constexpr double content_offset(View view) noexcept {return download_view(view)?48.0:24.0;}
     constexpr double minimum_height(bool compact) noexcept {return compact?374.0:422.0;}
+    inline constexpr double row_height=18.0,row_pitch=24.0,row_gap=4.0;
+    // Both drawing and input reserve this many contiguous row action IDs.
+    inline constexpr unsigned maximum_rows=20;
+
+    constexpr unsigned fitted_rows(double top,double next_control) noexcept {
+        const auto remaining=next_control-row_gap-top-row_height;
+        return remaining<0.0?0:1+static_cast<unsigned>(std::min(remaining/row_pitch, double(maximum_rows-1)));
+    }
+
+    struct CatalogLayout {unsigned rows;double list_top,action_top,detail_top,summary_top;};
+    constexpr CatalogLayout catalog_layout(double height) noexcept {
+        constexpr double top=140.0;
+        const double action=height-content_offset(View::Catalog)-110.0;
+        return {fitted_rows(top,action),top,action,action+22,action+44};
+    }
+
+    struct OperationsLayout {unsigned rows;double list_top,primary_top,secondary_top,detail_top,counters_top,error_top;};
+    constexpr OperationsLayout operations_layout(double height,bool installed) noexcept {
+        const double top=installed?116.0:92.0;
+        const double primary=height-content_offset(View::Installed)-158.0;
+        return {fitted_rows(top,primary),top,primary,primary+24,primary+48,primary+68,primary+88};
+    }
+
+    struct CollectionsLayout {unsigned rows;double list_top,action_top,detail_top;};
+    constexpr CollectionsLayout collections_layout(double height,bool member_list) noexcept {
+        constexpr double top=116.0;
+        const double detail=height-content_offset(View::Collections)-63.0;
+        const double action=detail-26.0;
+        return {fitted_rows(top,member_list?action:detail),top,action,detail};
+    }
+
+    constexpr unsigned visible_rows(View view,double height,bool member_list=false) noexcept {
+        switch(view) {
+            case View::Catalog:return catalog_layout(height).rows;
+            case View::Collections:return collections_layout(height,member_list).rows;
+            case View::Downloads:return operations_layout(height,false).rows;
+            case View::Installed:return operations_layout(height,true).rows;
+            default:return 0;
+        }
+    }
     constexpr double map_tab_width(double inner) noexcept {
         return (inner-4*(map_nav_columns-1))/map_nav_columns;
     }
@@ -91,7 +111,6 @@ namespace Chimera::SettingsPanels::MapManagerUI {
     constexpr bool matches(bool installed,bool downloadable,Filter filter) noexcept {
         return filter==Filter::All || (filter==Filter::Installed?installed:downloadable&&!installed);
     }
-    constexpr unsigned rows(bool compact) noexcept {return compact?3:5;}
     constexpr std::size_t clamp_page(std::size_t page,std::size_t count,unsigned row_count) noexcept {
         return !count || !row_count?0:std::min(page,((count-1)/row_count)*row_count);
     }

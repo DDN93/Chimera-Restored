@@ -14,7 +14,8 @@ namespace Chimera::SettingsPanels::MapManagerText {
         CollectionGetMissing,CollectionHelp,CollectionSelect,CollectionSize,
         ShareAll,ShareSelected,UploadIdle,UploadMulti,UploadHelp,SharingPaused,P2PMasterHelp,
         DownloadMaps,ScanInstalled,RefreshCatalog,CollectionRefresh,CorrectVersion,LocalHelp,ScanHelp,
-        CollectionRefreshHelp,SharingToggleHelp,ShareMapHelp,VerifyHelp,Count};
+        CollectionRefreshHelp,SharingToggleHelp,ShareMapHelp,VerifyHelp,
+        VerifyAll,StopVerify,VerifyAllHelp,StopVerifyHelp,VerifyScan,VerifyIssues,VerifySkipped,Count};
     inline const char *get(Key key,std::string_view language) noexcept {
         // Shared command names stay in English, as in Fonts and Cheats.
         // Descriptions, diagnostics and transfer/file states remain localized.
@@ -41,6 +42,8 @@ namespace Chimera::SettingsPanels::MapManagerText {
             case RefreshCatalog:return "Refresh catalog";
             case CollectionRefresh:return "Check updates";
             case Verify:return "Verify selected file";
+            case VerifyAll:return "Verify all";
+            case StopVerify:return "Stop verification";
             case Remove:return "Move to recovery";
             case ConfirmRemove:return "Confirm move to recovery";
             case All:return "All";
@@ -175,7 +178,14 @@ namespace Chimera::SettingsPanels::MapManagerText {
             {"Check signed collections now; lists also update automatically.","Controlla le raccolte firmate; gli elenchi si aggiornano anche da soli.","Signierte Sammlungen prüfen; Listen werden auch automatisch erneuert.","Comprueba las colecciones firmadas; también se actualizan solas.","Vérifie les collections signées ; les listes se mettent aussi à jour seules.","署名付きコレクションを今すぐ確認。一覧は自動更新もされます。","서명된 컬렉션을 확인합니다. 목록은 자동으로도 갱신됩니다.","立即檢查已簽章合集；清單也會自動更新。"},
             {"Share verified map files with other players. Requires P2P ON.","Invia mappe verificate ad altri giocatori. Richiede P2P ON.","Geprüfte Karten mit anderen Spielern teilen. Benötigt P2P AN.","Comparte mapas verificados con otros jugadores. Requiere P2P SÍ.","Partage les cartes vérifiées avec les autres joueurs. Nécessite P2P OUI.","検証済みマップを他のプレイヤーに共有。P2Pオンが必要です。","검증된 맵을 다른 플레이어와 공유합니다. P2P가 켜져 있어야 합니다.","與其他玩家分享已驗證地圖；須開啟 P2P。"},
             {"Allow this verified map to be shared for this session only.","Consenti l'invio di questa mappa verificata solo per questa sessione.","Diese geprüfte Karte nur für diese Sitzung zum Teilen erlauben.","Permite compartir este mapa verificado solo durante esta sesión.","Autorise le partage de cette carte vérifiée pour cette session seule.","この検証済みマップの共有を現在のセッションのみ許可します。","이번 세션에 한해 이 검증된 맵의 공유를 허용합니다.","僅在本次遊戲允許分享這張已驗證地圖。"},
-            {"Verify the highlighted file before allowing it to be shared.","Verifica il file evidenziato prima di consentirne la condivisione.","Markierte Datei prüfen, bevor ihre Freigabe erlaubt wird.","Verifica el archivo resaltado antes de permitir compartirlo.","Vérifiez le fichier surligné avant d'autoriser son partage.","共有を許可する前に、強調表示されたファイルを検証します。","공유를 허용하기 전에 강조 표시된 파일을 검증하세요.","允許分享前，請先驗證反白的檔案。"}
+            {"Verify the highlighted file before allowing it to be shared.","Verifica il file evidenziato prima di consentirne la condivisione.","Markierte Datei prüfen, bevor ihre Freigabe erlaubt wird.","Verifica el archivo resaltado antes de permitir compartirlo.","Vérifiez le fichier surligné avant d'autoriser son partage.","共有を許可する前に、強調表示されたファイルを検証します。","공유를 허용하기 전에 강조 표시된 파일을 검증하세요.","允許分享前，請先驗證反白的檔案。"},
+            {"Verify all","Verify all","Verify all","Verify all","Verify all","Verify all","Verify all","Verify all"},
+            {"Stop verification","Stop verification","Stop verification","Stop verification","Stop verification","Stop verification","Stop verification","Stop verification"},
+            {"Check all installed gameplay maps, ignoring the search filter.","Verifica tutte le mappe giocabili installate, anche quelle filtrate.","Alle installierten spielbaren Karten ohne Suchfilter prüfen.","Verifica todos los mapas jugables instalados, sin filtrar.","Vérifie toutes les cartes jouables installées, sans filtre.","検索条件に関係なく、インストール済みのプレイ用マップを検証。","검색 필터와 관계없이 설치된 플레이용 맵을 모두 검증합니다.","檢查所有已安裝的可玩地圖，不受搜尋篩選限制。"},
+            {"Stop the check and keep the results already obtained.","Ferma la verifica e conserva i risultati già ottenuti.","Prüfung stoppen und bisherige Ergebnisse behalten.","Detén la verificación y conserva los resultados obtenidos.","Arrête la vérification et garde les résultats obtenus.","検証を止め、完了した結果は保持します。","검증을 중단하고 완료된 결과는 유지합니다.","停止檢查並保留已完成的結果。"},
+            {"Scanning installed files…","Lettura dei file installati…","Installierte Dateien werden erfasst…","Leyendo los archivos instalados…","Lecture des fichiers installés…","インストール済みファイルを検索中…","설치된 파일을 검색하는 중…","正在掃描已安裝的檔案…"},
+            {"Issues","Problemi","Probleme","Problemas","Problèmes","問題","문제","問題"},
+            {"Skipped","Saltati","Übersprungen","Omitidos","Ignorés","対象外","건너뜀","略過"}
         };
         return key<Count?text[key][i]:"";
     }

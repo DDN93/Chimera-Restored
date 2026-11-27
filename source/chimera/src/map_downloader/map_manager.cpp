@@ -106,6 +106,12 @@ namespace Chimera::Maps {
             std::map<std::string, LocalMap, std::less<>> local_maps;
             std::deque<LocalAction> local_actions;
             std::shared_ptr<const std::vector<InstalledEntry>> local_view;
+            VerificationProgress verification;
+            std::vector<LocalAction> verification_files;
+            std::shared_ptr<const ChimeraP2P::Catalog> verification_catalog;
+            std::atomic_bool verification_cancel{false};
+            bool verification_adds_seeds = false;
+            std::chrono::steady_clock::time_point next_verification_update;
             ChimeraCollections::Catalog collection_index;
             CollectionChecks collection_checks;
             CollectionChecks seed_checks; // Used only by the inventory worker.
@@ -160,6 +166,20 @@ namespace Chimera::Maps {
             return (m.policy.share_all || map.consent) && !map.examining && shareable(m, map);
         }
 
+        bool verification_passed(const LocalMap &map) noexcept {
+            return map.verified.structural && map.verified.identity == map.record.identity && !map.verified.signed_mismatch;
+        }
+
+        void apply_verification(LocalMap &map, ChimeraInstalled::Verification verified) {
+            map.verified = std::move(verified);
+            if (verification_passed(map)) {
+                map.result = map.verified.signed_identity ? "Verified against signed catalog" : "Structure verified; no signed map identity";
+            } else {
+                map.result = map.verified.error.empty() ? "Map verification failed" : map.verified.error;
+            }
+            if (!map.verified.eligible_for_sharing) map.consent = false;
+        }
+
         void start_sharing(Manager &m) {
             if (m.p2p.load() && m.sharing.load()) {
                 if (!m.catalog && !m.refreshing) m.refresh = true;
@@ -212,6 +232,7 @@ namespace Chimera::Maps {
             next->installed_revision = m.installed_revision;
             next->installed_total_bytes = m.installed_total_bytes;
             next->installed_rows = m.local_view;
+            next->verification = m.verification;
             next->collection_revision = m.collection_revision;
             next->collection_rows = m.collection_view;
             next->collections_refreshing = m.collections_refreshing;
@@ -377,11 +398,12 @@ namespace Chimera::Maps {
                 std::string status = map.result.empty() ? record.reason : map.result;
                 if (!record.duplicate_paths.empty()) status = "A map with this name exists in another folder";
                 if (status.empty()) status = "Not verified";
+                const bool passed = verification_passed(map);
                 next->push_back({id, record.name, record.internal_name, map_kind(record.kind), std::move(status),
-                                 record.physical_size, map.verified.structural, map.examining,
+                                 record.physical_size, passed, map.examining,
                                  shareable(m, map), selected(m, map), map.seeding, removable(m, map),
                                  record.version ? std::optional{record.version} : std::nullopt,
-                                 !record.duplicate_paths.empty()});
+                                 !record.duplicate_paths.empty(), !passed && !map.verified.error.empty()});
             }
             m.local_view = std::move(next);
             ++m.installed_revision;
@@ -447,8 +469,7 @@ namespace Chimera::Maps {
                 if (auto_verify) {
                     auto checked = seed_checks.find(map.record.path);
                     if (checked != seed_checks.end()) {
-                        map.verified = checked->second;
-                        map.result = map.verified.signed_identity ? "Verified against signed catalog" : map.verified.error;
+                        apply_verification(map, checked->second);
                     } else {
                         map.verified.eligible_for_sharing = false;
                     }
@@ -516,12 +537,10 @@ namespace Chimera::Maps {
                         try { catalog = ChimeraP2P::refresh_catalog(m.stopping); } catch (const std::exception &) {}
                     }
                     verified = ChimeraInstalled::verify(record, policy, catalog.get(), [&] { return m.stopping.load(); });
-                    if (verified.signed_identity) status = "Verified against signed catalog";
-                    else if (verified.structural) status = "Structure verified; no signed map identity";
-                    else status = verified.error;
                 }
             } catch (const std::exception &error) {
                 status = error.what();
+                if (!request.remove) verified.error = status;
             }
             lock.lock();
             if (removed) {
@@ -537,14 +556,86 @@ namespace Chimera::Maps {
                 auto &map = found->second;
                 map.examining = false;
                 if (!request.remove) {
-                    map.verified = std::move(verified);
-                    if (!map.verified.eligible_for_sharing) map.consent = false;
+                    apply_verification(map, std::move(verified));
+                    status = map.result;
                     if (m.policy.share_all) restart_seeding(m);
+                } else {
+                    map.result = status;
                 }
-                map.result = status;
             }
             m.message = std::move(status);
             publish_installed(m);
+        }
+
+        void finish_verification(Manager &m, VerificationStage stage) {
+            m.verification.stage = stage;
+            m.verification_files.clear();
+            m.verification_catalog.reset();
+            if (m.verification_adds_seeds && m.p2p.load() && m.sharing.load()) restart_seeding(m);
+            m.verification_adds_seeds = false;
+            m.installed_dirty = true;
+        }
+
+        void run_verification(Manager &m, std::unique_lock<std::mutex> &lock) {
+            if (m.verification_cancel.load()) {
+                finish_verification(m, VerificationStage::canceled);
+                return;
+            }
+            auto &progress = m.verification;
+            if (progress.stage == VerificationStage::scanning) {
+                // Capture a bounded inventory and the catalog used for the entire pass.
+                m.verification_files.reserve(m.local_maps.size());
+                for (const auto &[id, map] : m.local_maps)
+                    m.verification_files.push_back({id, false, map.record.identity});
+                m.verification_catalog = m.catalog;
+                progress.total = m.verification_files.size();
+                progress.stage = VerificationStage::checking;
+                m.next_verification_update = std::chrono::steady_clock::now();
+                publish(m);
+            }
+            if (progress.processed == progress.total) {
+                finish_verification(m, VerificationStage::complete);
+                return;
+            }
+
+            const auto &request = m.verification_files[progress.processed];
+            const auto found = m.local_maps.find(request.id);
+            using Kind = ChimeraInstalled::Kind;
+            if (found == m.local_maps.end() || !(found->second.record.identity == request.identity) ||
+                found->second.record.reparse || found->second.record.kind == Kind::resource ||
+                found->second.record.kind == Kind::user_interface || found->second.examining) {
+                ++progress.skipped;
+            } else {
+                auto &map = found->second;
+                if (map.seeding || (m.p2p.load() && m.sharing.load() && selected(m, map))) {
+                    // A seeder already proved this exact on-disk identity. Do not interrupt upload.
+                    if (!verification_passed(map) || !map.verified.signed_identity) ++progress.skipped;
+                } else {
+                    const auto record = map.record;
+                    const auto policy = local_policy(m);
+                    map.examining = true;
+                    lock.unlock();
+                    auto verified = ChimeraInstalled::verify(record, policy, m.verification_catalog.get(),
+                        [&] { return m.stopping.load() || m.verification_cancel.load(); });
+                    lock.lock();
+                    map.examining = false;
+                    if (m.stopping.load() || m.verification_cancel.load()) {
+                        finish_verification(m, VerificationStage::canceled);
+                        return;
+                    }
+                    apply_verification(map, std::move(verified));
+                    if (!verification_passed(map)) ++progress.failed;
+                    if (selected(m, map)) m.verification_adds_seeds = true;
+                }
+            }
+            ++progress.processed;
+            if (progress.processed == progress.total) {
+                finish_verification(m, VerificationStage::complete);
+            } else if (std::chrono::steady_clock::now() >= m.next_verification_update) {
+                // Publish periodically instead of copying the installed inventory for every file.
+                m.next_verification_update = std::chrono::steady_clock::now() + 250ms;
+                m.installed_dirty = true;
+            }
         }
 
         void seed_worker(Manager &m) noexcept {
@@ -897,7 +988,8 @@ namespace Chimera::Maps {
                 while (!m.stopping.load()) {
                     auto has_work = [&] {
                         return m.stopping.load() || m.refresh || m.dirty ||
-                            m.installed_dirty || m.scan_pending || m.collections_reload || !m.local_actions.empty();
+                            m.installed_dirty || m.scan_pending || m.collections_reload || !m.local_actions.empty() ||
+                            m.verification.active();
                     };
                     if (m.p2p.load() && m.sharing.load() && m.policy.share_all) {
                         if (!m.wake.wait_until(lock, std::min(next_scan, next_catalog), has_work)) {
@@ -968,6 +1060,7 @@ namespace Chimera::Maps {
                         next_scan = std::chrono::steady_clock::now() + 2min;
                     }
                     if (!m.stopping.load() && !m.local_actions.empty()) run_local_action(m, lock);
+                    if (!m.stopping.load() && m.verification.active()) run_verification(m, lock);
                     if (m.installed_dirty) publish_installed(m);
                 }
             } catch (...) {
@@ -1381,6 +1474,37 @@ namespace Chimera::Maps {
         m.wake.notify_all();
         status = "Map verification queued";
         return true;
+        } catch (...) { return false; }
+    }
+
+    bool verify_all_installed(std::string &status) noexcept {
+        try {
+            auto &m = manager();
+            std::lock_guard lock(m.mutex);
+            if (!ready(m, status)) return false;
+            if (m.verification.active()) {
+                status = "Installed map verification is already running";
+                return false;
+            }
+            m.verification = {VerificationStage::scanning};
+            m.verification_cancel.store(false);
+            m.scan_pending = true;
+            m.dirty = true;
+            m.wake.notify_all();
+            status = "Installed map verification queued";
+            return true;
+        } catch (...) { return false; }
+    }
+
+    bool cancel_verify_all(std::string &status) noexcept {
+        try {
+            auto &m = manager();
+            std::lock_guard lock(m.mutex);
+            if (!ready(m, status) || !m.verification.active()) return false;
+            m.verification_cancel.store(true);
+            m.wake.notify_all();
+            status = "Stopping installed map verification";
+            return true;
         } catch (...) { return false; }
     }
 

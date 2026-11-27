@@ -44,8 +44,8 @@ int main() {
         check(sharing_control_enabled(true,false,false,true),"existing consent can always be revoked even during revalidation");
         check(!remove_control_enabled(false,false)&&!remove_control_enabled(true,true)&&remove_control_enabled(true,false),"recovery action requires backend eligibility and no ongoing verification");
         check(next_priority(0)==1&&next_priority(1)==2&&next_priority(2)==0&&next_priority(-8)==1&&next_priority(9)==0,"priority cycles within supported queue bounds");
-        for(unsigned count=0;count<320;++count)for(bool compact:{false,true}) {
-            const auto visible=rows(compact);std::set<unsigned> seen;std::size_t page=0;
+        for(unsigned count=0;count<320;++count)for(const auto visible:{3u,5u,10u,maximum_rows}) {
+            std::set<unsigned> seen;std::size_t page=0;
             for(unsigned attempts=0;attempts<=count;++attempts) {
                 for(unsigned row=0;row<visible&&page+row<count;++row)seen.insert(static_cast<unsigned>(page+row));
                 const auto next=next_page(page,count,visible);if(next==page)break;
@@ -66,24 +66,43 @@ int main() {
         check(std::string(MapManagerText::get(MapManagerText::IPNotice,"jp"))==MapManagerText::get(MapManagerText::IPNotice,"ja"),"Japanese alias");
         check(std::string(MapManagerText::get(MapManagerText::IPNotice,"kr"))==MapManagerText::get(MapManagerText::IPNotice,"ko"),"Korean alias");
         check(std::string(MapManagerText::get(MapManagerText::IPNotice,"tw"))==MapManagerText::get(MapManagerText::IPNotice,"zh"),"Traditional Chinese alias");
-        for(bool compact:{false,true}) {
-            const auto layout=content_layout(compact);
-            const auto catalog=catalog_layout(compact);
-            const auto operations=operations_layout(compact);
-            const auto collections=collections_layout(compact);
-            check(116+(layout.rows-1)*24+18<layout.load_top+24,"new navigation does not cover local SP map rows/load");
-            check(layout.font_top+24+18<=layout.minimum_height+24-40,"local custom-font protection remains above footer");
-            check(92+(rows(compact)-1)*24+18<layout.load_top,"catalog/download rows do not cover action buttons");
-            check(layout.font_top+17<=layout.minimum_height-40,"remote details remain above status/footer");
-            check(114<catalog.list_top&&catalog.list_top+(catalog.rows-1)*24+18<catalog.action_top,"search and catalog rows/action controls do not overlap");
-            check(catalog.summary_top+17<=catalog.minimum_height-40,"catalog selected details remain above footer");
-            check(operations.list_top+(operations.rows-1)*24+18<operations.primary_top,"inventory/transfer rows remain above actions");
-            check(operations.primary_top+18<operations.secondary_top&&operations.secondary_top+18<operations.detail_top,"verify/share/recovery and pause/resume/priority controls never overlap");
-            check(operations.error_top+17<=operations.minimum_height-40,"transfer counters and recovery warning remain above footer");
-            check(collections.rows==rows(compact) && 94+17<collections.list_top,"collection counters remain above ordered map rows");
-            check(collections.list_top+(collections.rows-1)*24+18<collections.action_top,"ordered map rows remain above download action");
-            check(collections.action_top+18<collections.detail_top && collections.detail_top+17<=collections.minimum_height-40,
-                "collection actions and diagnostics remain above footer");
+        const auto check_list=[&](unsigned visible,double first,double controls) {
+            check(visible>0&&visible<=maximum_rows,"all actionable rows fit their reserved IDs");
+            check(first+(visible-1)*row_pitch+row_height+row_gap<=controls,"last visible row stays clear of actions");
+            check(visible==maximum_rows||first+visible*row_pitch+row_height+row_gap>controls,"no extra row fits above actions");
+        };
+        for(bool compact:{false,true})for(double height=minimum_height(compact);height<=600;++height) {
+            const auto local=content_layout(height);
+            const auto catalog=catalog_layout(height);
+            check_list(local.rows,local.list_top,local.load_top);
+            check(local.font_top+18+content_offset(View::Local)<=height-40,"local custom-font control clears the footer");
+            check_list(catalog.rows,catalog.list_top,catalog.action_top);
+            check(catalog.rows==visible_rows(View::Catalog,height) && catalog.summary_top+17+content_offset(View::Catalog)<=height-40,
+                "catalog hitboxes match the renderer and details clear the footer");
+            for(bool installed:{false,true}) {
+                const auto ops=operations_layout(height,installed);
+                const auto view=installed?View::Installed:View::Downloads;
+                check_list(ops.rows,ops.list_top,ops.primary_top);
+                check(ops.rows==visible_rows(view,height) && ops.primary_top+18<ops.secondary_top &&
+                    ops.secondary_top+18<ops.detail_top && ops.error_top+17+content_offset(view)<=height-40,
+                    "inventory and transfer actions and status do not overlap or leave the panel");
+            }
+            for(bool members:{false,true}) {
+                const auto collections=collections_layout(height,members);
+                check_list(collections.rows,collections.list_top,members?collections.action_top:collections.detail_top);
+                check(collections.rows==visible_rows(View::Collections,height,members) &&
+                    collections.action_top+18<collections.detail_top && collections.detail_top+17+content_offset(View::Collections)<=height-40,
+                    "collection actions and diagnostics clear the footer");
+            }
+        }
+        for(auto view:{View::Catalog,View::Installed,View::Downloads,View::Collections})for(bool members:{false,true}) {
+            const auto small=visible_rows(view,minimum_height(false),members);
+            const auto large=visible_rows(view,600,members);
+            check(large>small,"stretching the panel adds selectable rows");
+            const auto resized=clamp_page(99,13,large);
+            check(resized<13&&resized+large>=13,"last page remains reachable after resize");
+            const auto smaller=clamp_page(resized,13,small);
+            check(smaller<=resized && next_page(smaller,13,small)<13,"page remains valid when shrinking again");
         }
         check(map_nav_tabs==5&&map_nav_columns==3,"five main sections use readable three-column navigation");
         for(double inner:{464.0,544.0,624.0}) {
@@ -101,14 +120,6 @@ int main() {
         for(auto view:{View::Local,View::Catalog,View::Collections,View::Installed,View::Downloads,View::Settings}) {
             check(download_view(view)==(view==View::Catalog||view==View::Collections),"only catalog and collections belong to Download maps");
             check(48+content_offset(view)>=(download_view(view)?96:72),"page controls clear all visible navigation rows");
-            for(bool compact:{false,true}) {
-                const auto own_height=view==View::Catalog?catalog_layout(compact).minimum_height:
-                    view==View::Collections?collections_layout(compact).minimum_height:
-                    view==View::Installed?installed_layout(compact).minimum_height:
-                    view==View::Downloads?operations_layout(compact).minimum_height:
-                    content_layout(compact).minimum_height+(view==View::Local?24.0:0.0);
-                check(own_height+content_offset(view)<=minimum_height(compact),"stable Maps height contains every view and localized footer");
-            }
         }
         for(auto language:{"en","it","de","es","fr","jp","kr","tw"}) {
             check(std::string(MapManagerText::get(MapManagerText::LocalTab,language))=="Play maps"&&

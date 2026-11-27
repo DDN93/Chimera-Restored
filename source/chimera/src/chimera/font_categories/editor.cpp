@@ -83,12 +83,15 @@ namespace {
                   TabContent=690,ContentCampaigns=700,ContentFirefight,ContentLevels,ContentRefresh,ContentBack,
                   ContentPrevious,ContentNext,ContentLoad,ContentFonts,ContentRowBase=720,
                   ManagerLocal=800,ManagerCatalog,ManagerDownloads,ManagerSettings,ManagerFilter,ManagerRefresh,
-                  ManagerPrevious,ManagerNext,ManagerDownload,ManagerCancel,ManagerRetry,ManagerP2P,ManagerRowBase=820 };
+                  ManagerPrevious,ManagerNext,ManagerDownload,ManagerCancel,ManagerRetry,ManagerP2P,ManagerRowBase=860 };
     constexpr int ManagerSearch=830,ManagerSort=831,ManagerClearSelection=832;
     constexpr int ManagerInstalled=833,ManagerVerify=834,ManagerRemove=835,ManagerShare=836,ManagerSharing=837,
         ManagerPause=838,ManagerResume=839,ManagerPriority=840;
     constexpr int ManagerCollections=841,ManagerCollectionsBack=842,ManagerCollectionsDownload=843,ManagerCollectionFilterBase=844;
     constexpr int ManagerShareScope=848, ManagerIdleDown=849, ManagerIdleUp=850, ManagerMultiDown=851, ManagerMultiUp=852;
+    constexpr int ManagerVerifyBatch=853,ManagerStopVerifyBatch=854;
+    static_assert(ContentRowBase+SettingsPanels::MapManagerUI::maximum_rows<=ManagerLocal);
+    static_assert(ManagerStopVerifyBatch<ManagerRowBase);
     struct Control { Rect bounds;int action; };
     const char *action_hint(int id,std::string_view language) noexcept {
         using PanelHelp::Key;
@@ -255,6 +258,7 @@ namespace {
         }
     }
     void clamp_panel() noexcept;
+    double panel_height() noexcept;
 #include "map_manager_panel_state.inc"
     void release_gameplay_input() noexcept {
         if(!SettingsPanels::free_camera())gameplay_input_owned=false;
@@ -292,6 +296,12 @@ namespace {
         r.panel_x=std::clamp(r.panel_x,tab_rail,std::max(tab_rail,width-r.panel_w));
         r.panel_y=std::clamp(r.panel_y,0.0,PanelLayout::height-panel_height());
         r.scroll_row=std::min(r.scroll_row,property_count-visible_rows());
+        if(r.tab==PanelTab::Content) {
+            manager_clamp_pages();
+            const auto page=ManagerUI::clamp_page(content_page,content_rows.size(),SettingsPanels::content_layout(panel_height()).rows);
+            if(page!=content_page)content_confirm=false;
+            content_page=static_cast<unsigned>(page);
+        }
     }
     void reveal_property() noexcept {
         const auto rows=visible_rows();
@@ -658,10 +668,10 @@ namespace {
                 r.status=C::get(SettingsPanels::custom_content_scan().catalog_valid?C::Ready:C::CatalogError,language);return;
             }
             if(id==ContentBack){content_group.clear();content_view();r.controls.clear();return;}
-            const auto rows=SettingsPanels::content_layout(r.compact).rows;
+            const auto rows=SettingsPanels::content_layout(panel_height()).rows;
             if(id==ContentPrevious){content_page=content_page>rows?content_page-rows:0;content_selected=content_page;content_confirm=false;return;}
             if(id==ContentNext){if(content_page+rows<content_rows.size())content_page+=rows;content_selected=content_page;content_confirm=false;return;}
-            if(id>=ContentRowBase&&id<ContentRowBase+5) {
+            if(id>=ContentRowBase&&id<ContentRowBase+static_cast<int>(rows)) {
                 const auto selected=content_page+id-ContentRowBase;if(selected>=content_rows.size())return;
                 const auto row=content_rows[selected];content_confirm=false;
                 if(row.group){content_group=row.id;content_view();r.controls.clear();}
@@ -683,7 +693,7 @@ namespace {
                 SettingsPanels::stop_camera();release_gameplay_input();hide_panel();content_confirm=false;
                 SettingsPanels::load_campaign_map(index,r.status);return;
             }
-            if(id==Compact){r.compact=!r.compact;content_page=content_selected=0;content_confirm=false;r.controls.clear();clamp_panel();return;}
+            if(id==Compact){r.compact=!r.compact;content_confirm=false;r.controls.clear();clamp_panel();return;}
             if(id==Save||id==Cancel){r.status=C::get(C::NoSave,language);return;}
             return;
         }

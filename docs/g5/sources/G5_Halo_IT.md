@@ -222,6 +222,8 @@ Chimera ufficiale conserva le sue funzioni standard, ma non pannelli Restored, p
 
 ## 11 · Cercare mappe e scaricare raccolte
 
+Trascina verso il basso l’angolo inferiore destro per mostrare più voci. Usa **Prev page** e **Next page** per continuare nell’elenco.
+
 ### Mappe singole
 
 1. Apri **Ctrl+F10 → Maps → Download maps → Single maps**.
@@ -243,6 +245,8 @@ Per avviare una missione installata usa **Play maps**. Per giocare su una mappa 
 ### Controlla la libreria
 
 In **Installed maps**, **Rescan files** rilegge le due cartelle delle mappe. **Verify selected file** controlla il file selezionato. **Move to recovery** sposta i file idonei nella sottocartella `.chimera-map-quarantine` della cartella da cui provengono, dopo una conferma. Per recuperare un file, chiudi Halo e rimettilo nella cartella originale se il nome è libero.
+
+**Verify all** controlla in background le mappe giocabili installate in entrambe le cartelle, anche quelle fuori dalla ricerca. Il riepilogo indica avanzamento, problemi e file saltati. **Stop verification** conserva i risultati già ottenuti.
 
 I download finiscono in `My Games\Halo CE\chimera\maps` nella configurazione portatile standard. La chiave `download_map_path` nella sezione `[halo]` di `chimera.ini` può indicare una destinazione diversa.
 

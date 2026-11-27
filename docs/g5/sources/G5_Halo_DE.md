@@ -222,6 +222,8 @@ Offizielles Chimera behält seine Standardfunktionen, enthält aber keine Restor
 
 ## 11 · Karten suchen und Sammlungen laden
 
+Ziehe die rechte untere Ecke nach unten, um mehr Zeilen zu sehen. Weitere Treffer erreichst du mit **Prev page** und **Next page**.
+
 ### Einzelne Karten
 
 1. Öffne **Strg+F10 → Maps → Download maps → Single maps**.
@@ -243,6 +245,8 @@ Starte installierte Missionen unter **Play maps** und Mehrspielerkarten über Ha
 ### Kartenbestand prüfen
 
 Unter **Installed maps** liest **Rescan files** beide Kartenordner erneut ein. **Verify selected file** prüft die gewählte Datei. **Move to recovery** verschiebt geeignete Dateien nach Bestätigung in den Unterordner `.chimera-map-quarantine` ihres ursprünglichen Ordners. Schließe Halo zur Wiederherstellung und verschiebe die Datei zurück, sofern der Name frei ist.
+
+**Verify all** prüft installierte spielbare Karten aus beiden Ordnern im Hintergrund, unabhängig vom Suchfilter. Die Übersicht zeigt Fortschritt, Probleme und übersprungene Dateien. **Stop verification** behält bisherige Ergebnisse.
 
 Downloads landen standardmäßig unter `My Games\Halo CE\chimera\maps`. In `chimera.ini` kann `download_map_path` unter `[halo]` ein anderes Ziel festlegen.
 

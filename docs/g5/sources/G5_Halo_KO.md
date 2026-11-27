@@ -222,6 +222,8 @@ English Individual에만 비활성 **Universal UI 1.1**이 `Optional Add-ons`에
 
 ## 11 · 맵 검색 및 컬렉션 다운로드
 
+오른쪽 아래 모서리를 아래로 끌면 더 많은 항목을 볼 수 있습니다. 나머지 항목은 **Prev page**와 **Next page**로 확인하세요.
+
 ### 개별 맵
 
 1. **Ctrl+F10 → Maps → Download maps → Single maps**를 엽니다.
@@ -243,6 +245,8 @@ English Individual에만 비활성 **Universal UI 1.1**이 `Optional Add-ons`에
 ### 설치된 맵 확인
 
 **Installed maps**의 **Rescan files**로 두 맵 폴더를 다시 읽습니다. **Verify selected file**은 선택한 파일을 검증합니다. **Move to recovery**를 누르고 확인하면 대상 파일이 원래 폴더 아래 `.chimera-map-quarantine`으로 이동합니다. 복원하려면 Halo를 종료하고 같은 이름의 파일이 없는 상태에서 원래 폴더로 되돌리세요.
+
+**Verify all**은 검색 필터와 관계없이 두 폴더의 플레이용 맵을 백그라운드에서 검증합니다. 요약에 진행 상황, 문제 및 건너뛴 파일 수가 표시됩니다. **Stop verification**을 눌러도 완료된 결과는 유지됩니다.
 
 기본 휴대용 구성의 다운로드 경로는 `My Games\Halo CE\chimera\maps`입니다. `chimera.ini`의 `[halo]` 아래 `download_map_path`로 다른 위치를 정할 수 있습니다.
 

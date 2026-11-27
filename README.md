@@ -11,8 +11,9 @@ and adds localized controls, campaign options and a map manager.
 - **Cheats** organizes the general campaign options, Spartan profiles, camera
   controls and remappable slow motion into separate pages.
 - **Maps** groups map playback, downloads, installed files, the queue and P2P
-  sharing. Collections provide ordered campaign and Firefight map lists and
-  check the exact version of each map before download.
+  sharing. Lists fit the current panel height. Collections provide ordered
+  campaign and Firefight map lists and check the exact version before download.
+  Verify all checks the installed gameplay maps in both folders in the background.
 - The [signed collections catalog](https://github.com/DDN93/chimera-map-collections)
   refreshes over HTTPS and retains a verified copy for offline use. The map
   author supplies the scripts that govern campaign progression.

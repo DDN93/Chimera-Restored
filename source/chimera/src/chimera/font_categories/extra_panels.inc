@@ -36,13 +36,13 @@
         if(id==CheatsLayout::camera_action)return ExploreHelp::get(ExploreHelp::Explore,language);
         if(id==CheatsLayout::slow_motion_action)return CheatsText::get(CheatsText::SlowMotionHelp,language);
         if(r.tab==PanelTab::Content) {
-            if(manager_view!=ManagerUI::View::Local || (id>=ManagerLocal && id<ManagerRowBase+5) || id==ManagerCollections)
+            if(manager_view!=ManagerUI::View::Local || id>=ManagerLocal)
                 return manager_hint(id,language);
             namespace C=ContentText;
             if(id==ContentLoad)return C::get(C::LoadHelp,language);
             if(id==ContentRefresh||id==Reload)return C::get(C::RefreshHelp,language);
             if(id==ContentFonts)return C::get(C::FontsHelp,language);
-            if(id>=ContentRowBase&&id<ContentRowBase+5)return C::get(C::GroupHelp,language);
+            if(id>=ContentRowBase&&id<ContentRowBase+static_cast<int>(ManagerUI::maximum_rows))return C::get(C::GroupHelp,language);
             return C::get(C::Help,language);
         }
         if(r.tab==PanelTab::HUD) {
@@ -149,7 +149,7 @@
             button(tr(C::Refresh),8,72,quarter,ContentRefresh);
             button(tr(C::Back),12+quarter,72,quarter,ContentBack,!content_group.empty());
             button(tr(C::Previous),16+quarter*2,72,quarter,ContentPrevious,content_page>0);
-            const auto layout=SettingsPanels::content_layout(r.compact);
+            const auto layout=SettingsPanels::content_layout(h);
             button(tr(C::Next),20+quarter*3,72,quarter,ContentNext,content_page+layout.rows<content_rows.size());
             std::string heading;
             if(!SettingsPanels::custom_content_scan().catalog_valid)heading=tr(C::CatalogError);
@@ -167,17 +167,17 @@
                     if(content_kind==CustomContent::Kind::Other)label=row.title;
                     if(!map.available)label="["+std::string(tr(C::Missing))+"] "+label;
                 }
-                button(label,8,116+i*24,inner,ContentRowBase+i,true,!row.group&&content_selected==content_page+i);
+                button(label,8,layout.list_top+i*ManagerUI::row_pitch,inner,ContentRowBase+i,true,!row.group&&content_selected==content_page+i);
             }
             if(content_rows.empty())line(tr(C::Empty),x+8,y+140,inner,muted);
             const bool selected=content_selected<content_rows.size()&&!content_rows[content_selected].group;
             const bool can_load=selected&&maps[content_rows[content_selected].map].available&&world_ready()&&server_type()==SERVER_NONE;
-            button(tr(content_confirm?C::Confirm:C::Load),8,layout.load_top+24,inner,ContentLoad,can_load,content_confirm);
-            if(selected)line(maps[content_rows[content_selected].map].code+".map",x+8,y+layout.code_top+24,inner,muted);
-            else line(tr(C::SelectMission),x+8,y+layout.code_top+24,inner,muted);
+            button(tr(content_confirm?C::Confirm:C::Load),8,layout.load_top,inner,ContentLoad,can_load,content_confirm);
+            if(selected)line(maps[content_rows[content_selected].map].code+".map",x+8,y+layout.code_top,inner,muted);
+            else line(tr(C::SelectMission),x+8,y+layout.code_top,inner,muted);
             const auto font_label=custom_font_context_trusted()?C::FontsVerified:
                 custom_font_override_requested()?C::FontsOverride:C::FontsNative;
-            button(tr(font_label),8,layout.font_top+24,inner,ContentFonts,!custom_font_context_trusted(),custom_font_override_requested());
+            button(tr(font_label),8,layout.font_top,inner,ContentFonts,!custom_font_context_trusted(),custom_font_override_requested());
             }
         } else if(is_hud) {
             namespace V=VisualText;auto tr=[&](V::Key k){return V::get(k,language);};

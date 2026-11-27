@@ -29,6 +29,7 @@ namespace {
     constexpr std::uint32_t fixture_crc = 0x1234abcd;
     bool collections_fixture = false;
     bool sharing_fixture = false;
+    std::atomic_bool hold_catalog{false};
     std::shared_ptr<const ChimeraP2P::Catalog> sharing_catalog;
     std::set<std::string> offered_files;
     std::atomic_uint observed_limit{0};
@@ -90,6 +91,66 @@ namespace {
     std::string member_definition(std::string_view name) {
         return "{\"name\":\"" + std::string(name) + "\",\"blake2b\":\"" +
             ChimeraP2P::blake2b256_hex(map_bytes(name)) + "\"}";
+    }
+
+    void test_verify_all(const fs::path &root) {
+        using Stage = Maps::VerificationStage;
+        const auto primary = root/"maps";
+        const auto downloads = root/"downloads";
+        fs::create_directories(primary);
+        fs::create_directories(downloads);
+        auto interface_map = map_bytes("ui");
+        interface_map[0x60] = 2;
+        const std::vector<std::pair<fs::path, std::string>> files = {
+            {primary/"bloodgulch.map", map_bytes("bloodgulch")},
+            {primary/"ui.map", interface_map},
+            {primary/"bitmaps.map", "shared resource fixture"},
+            {primary/"corrupt.map", "incomplete map"},
+            {downloads/"a_conflict.map", map_bytes("a_conflict", fixture_crc, 1)},
+            {downloads/"z_installed.map", map_bytes("z_installed")},
+            {downloads/"unlisted.map", map_bytes("unlisted")}
+        };
+        for (const auto &[path, bytes] : files) write_fixture(path, bytes);
+
+        collections_fixture = true;
+        Maps::initialize(downloads, root, {}, false, primary, false);
+        std::string status;
+        // Hold the catalog worker so the cancellation and duplicate request
+        // checks are deterministic even with very small synthetic map files.
+        hold_catalog.store(true);
+        require(Maps::refresh_catalog(status), status);
+        wait_for([] { return Maps::snapshot()->refreshing; }, "catalog worker held before inventory");
+        require(Maps::verify_all_installed(status), status);
+        require(!Maps::verify_all_installed(status), "refuse a duplicate verification pass");
+        require(Maps::cancel_verify_all(status), status);
+        hold_catalog.store(false);
+        wait_for([] { return Maps::snapshot()->verification.stage == Stage::canceled; }, "cancel pending verification");
+        require(Maps::snapshot()->verification.processed == 0, "canceled pass did not check files");
+
+        require(Maps::verify_all_installed(status), status);
+        wait_for([] { return Maps::snapshot()->verification.stage == Stage::complete; }, "verify across both map roots");
+        const auto view = Maps::snapshot();
+        const auto &result = view->verification;
+        require(result.processed == files.size() && result.total == files.size() && result.failed == 2 && result.skipped == 2,
+                "count two unsupported assets and two map failures including a signed mismatch");
+        auto installed = [&](std::string_view name) -> const Maps::InstalledEntry & {
+            const auto row = std::find_if(view->installed().begin(), view->installed().end(),
+                [&](const auto &entry) { return entry.title == name; });
+            require(row != view->installed().end(), "verification result identifies a real installed file");
+            return *row;
+        };
+        require(installed("z_installed.map").verified && installed("z_installed.map").shareable &&
+                !installed("z_installed.map").sharing_active, "exact map identity can be verified without turning on sharing");
+        require(installed("bloodgulch.map").verified && !installed("bloodgulch.map").shareable &&
+                installed("unlisted.map").verified && !installed("unlisted.map").shareable,
+                "stock and uncataloged maps retain structural checks without signed authorization");
+        require(installed("a_conflict.map").verification_failed && !installed("a_conflict.map").verified &&
+                installed("corrupt.map").verification_failed, "a changed digest or invalid structure is not shown as verified");
+        for (const auto &[path, bytes] : files) require(read_fixture(path) == bytes, "verification never modifies a file");
+        require(Maps::take_removed().empty(), "no removal notifications after verification");
+        Maps::shutdown();
+        collections_fixture = false;
+        std::cout << "PASS batch Verify all, both roots, cancel, restart, exact and structural results, protected assets and unchanged file bytes\n";
     }
 
     void test_sharing(const fs::path &root) {
@@ -274,7 +335,8 @@ namespace ChimeraP2P {
         std::lock_guard guard(fixture_mutex);
         return sharing_fixture ? sharing_catalog : nullptr;
     }
-    std::shared_ptr<const Catalog> refresh_catalog(const std::atomic_bool &) {
+    std::shared_ptr<const Catalog> refresh_catalog(const std::atomic_bool &cancel) {
+        while (hold_catalog.load() && !cancel.load()) std::this_thread::sleep_for(5ms);
         auto catalog = std::make_shared<Catalog>();
         if (collections_fixture) {
             auto add = [&](const char *name, char torrent, std::uint32_t crc, char variant = 0) {
@@ -469,6 +531,7 @@ int main(int argc, char **argv) {
         std::cout << "PASS two slots, FIFO/priority, queued/active pause, resume, cancel, retry, telemetry, inventory revisions, batch quarantine and cleanup\n";
         test_collections(test_root/"collections");
         test_sharing(test_root/"sharing");
+        test_verify_all(test_root/"verify-all");
         return 0;
     } catch (const std::exception &error) {
         Maps::shutdown();

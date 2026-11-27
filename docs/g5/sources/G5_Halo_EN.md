@@ -222,6 +222,8 @@ Official Chimera retains its standard features, but not the Restored panels, lan
 
 ## 11 · Find maps and download collections
 
+Drag the lower-right corner downward to show more rows. Use **Prev page** and **Next page** for the remaining results.
+
 ### Single maps
 
 1. Open **Ctrl+F10 → Maps → Download maps → Single maps**.
@@ -243,6 +245,8 @@ Use **Play maps** to launch an installed mission. Use Halo's multiplayer menu to
 ### Check your library
 
 Under **Installed maps**, **Rescan files** rereads the two map directories. **Verify selected file** checks the selected file. After confirmation, **Move to recovery** moves eligible files to the `.chimera-map-quarantine` subfolder in their original directory. To recover a file, close Halo and move it back if the name is free.
+
+**Verify all** checks installed gameplay maps from both folders in the background, regardless of the current search. The summary shows progress, issues and skipped files. **Stop verification** keeps the results already obtained.
 
 In the standard portable configuration, downloads go to `My Games\Halo CE\chimera\maps`. The `download_map_path` key under `[halo]` in `chimera.ini` can set another location.
 

@@ -1,6 +1,6 @@
 {
-  "dll_sha256": "7599d8cc0f6b44930e13f0610268f0a2b28bfe68db94e70f13be00b1a23e4c01",
-  "kind": "Approved F10 Fonts, Cheats and Maps layout; eight-language help",
+  "dll_sha256": "88328ad30a311675e5bc7ac5efa1994129caa0ba30a06e34422febdc19ae059f",
+  "kind": "Resizable map lists and background installed map verification",
   "schema_version": 1,
   "source_files": [
     {
@@ -1449,7 +1449,7 @@
     },
     {
       "path": "src/chimera/font_categories/editor.cpp",
-      "sha256": "76c59cc7fe8b8d56969fb5231ebe23d79a58cf40f620c067e32a0c9cbe7cbc76"
+      "sha256": "5552bd4453f1de3fbc1632c9aed486ed999abd80826b6c4643123b92cc872535"
     },
     {
       "path": "src/chimera/font_categories/editor.hpp",
@@ -1457,7 +1457,7 @@
     },
     {
       "path": "src/chimera/font_categories/extra_panels.inc",
-      "sha256": "1081004b7bb418c910543c68d1ee0290ec13b7de7bfcc7524057ea3c9a5b20e0"
+      "sha256": "1daecd3fbe8aa1c728fadd5ad55d48c8ea7a922ae19ce57c1643059f91129a5f"
     },
     {
       "path": "src/chimera/font_categories/focus_hud.hpp",
@@ -1505,11 +1505,11 @@
     },
     {
       "path": "src/chimera/font_categories/map_manager_panel_draw.inc",
-      "sha256": "fad9b282f1389fbf9b7f94fa02160ff331ca9def914be0033bc143b410476422"
+      "sha256": "4dd377fceb69bd2d5fcb1fe6b3356eb3b9f55f56f7fc8006fff820286f634676"
     },
     {
       "path": "src/chimera/font_categories/map_manager_panel_state.inc",
-      "sha256": "92a2bb9e85d17e4e31784038ae25384a978a36b948c0dc8ffd55900a950714d3"
+      "sha256": "0d092712cf16d534bc4b47d2d590e7ad84adabb5b89518575283f878b9010152"
     },
     {
       "path": "src/chimera/font_categories/map_manager_search_input.inc",
@@ -2925,7 +2925,7 @@
     },
     {
       "path": "src/chimera/settings_panels/custom_content_layout.hpp",
-      "sha256": "0d19dc4a05e13748e800a0a8dc6c69df9b5b6270e7b0f8d42c92c2a96cf5ffe3"
+      "sha256": "462262e19a53e4a0e310ffe2b4dc398a8f1fdb22434a63a070b4b16d844327eb"
     },
     {
       "path": "src/chimera/settings_panels/custom_content_stock.inc",
@@ -2981,11 +2981,11 @@
     },
     {
       "path": "src/chimera/settings_panels/map_manager_layout.hpp",
-      "sha256": "b5ea9efe850cb22539ff0c5ab00b3e6f0f90ef463958be465625db8c7ced9b1f"
+      "sha256": "945536940d481806189b7f7c5c1af96ee9961925919143661c57b3bc8418c263"
     },
     {
       "path": "src/chimera/settings_panels/map_manager_text.hpp",
-      "sha256": "44e8c3d41767e16a2f80b99a3312dc406713a9c99a76d392de60e1c13ad49664"
+      "sha256": "ef21f74d00d4c2b2e0b580150268ccb1836ed1c93ae74cc6b80fd5b0d60492bd"
     },
     {
       "path": "src/chimera/settings_panels/model.hpp",
@@ -3521,15 +3521,15 @@
     },
     {
       "path": "src/map_downloader/installed_maps.cpp",
-      "sha256": "7666c11fa04c18edd82d9cce7f473eb27f25c294fa9c10f6f645d1e7e06ff49f"
+      "sha256": "87818545cf67aa4b1dfcd55419874ef7d140d9c676446ac7a4ce84335d8a3149"
     },
     {
       "path": "src/map_downloader/installed_maps.hpp",
-      "sha256": "1fd8b143a65debf44c3d1ad2862f410b149e704d9ccf4d5e0b816677e03bc00c"
+      "sha256": "76eb0dd5425f5ba2e77f64e45622884962f67e9eee2249c79d17a103a8507cc0"
     },
     {
       "path": "src/map_downloader/map_downloader.cmake",
-      "sha256": "fe90b2dcb442239af290d225277dbd0ffbef556ac75fd6c9a8fddbd8b9a10c2a"
+      "sha256": "81432f79eeb1fb1841b0f475ef926f040ba13f83a688a3b50e3573d1aaf68bde"
     },
     {
       "path": "src/map_downloader/map_downloader.cpp",
@@ -3541,11 +3541,11 @@
     },
     {
       "path": "src/map_downloader/map_manager.cpp",
-      "sha256": "4a4f5c5f1387cb83683050897b521c05979e984dda8b085d7b5de4d5353fc213"
+      "sha256": "5d1c77f3a2ae69f99dff0812c2492c85137f9d13ba683e2b7bc3068929336627"
     },
     {
       "path": "src/map_downloader/map_manager.hpp",
-      "sha256": "69c2e059f9cfad99de084de54e16122db227fd00f4fb2c8881af116e1f13229d"
+      "sha256": "5034f9ff798a62dce3c0552d0262ec5e245b0772ce9b823b8c42e90cd9b1145b"
     },
     {
       "path": "src/map_downloader/p2p/catalog.cpp",
@@ -3724,5 +3724,5 @@
       "sha256": "3836ec51b142f0068348d2d02d449af2655d3db82257adc9d35890be5f0bc583"
     }
   ],
-  "base_dll_sha256": "1e655dbcc41f42cbf3cef8de6e93661e7cbd26a477ece80c121e4210732d8a68"
+  "base_dll_sha256": "7599d8cc0f6b44930e13f0610268f0a2b28bfe68db94e70f13be00b1a23e4c01"
 }
